@@ -7,6 +7,24 @@
 <?php
 	global $template;
 ?>
+<script type="text/javascript" >
+<?php
+echo 'const regiondb = {};';
+SelectTreeNodeBoxScript();
+?>
+
+function setCities(chooser)
+{
+    const cityChooser = chooser.form.elements["node"];
+    const choice = chooser.value;
+    const db = regiondb[choice] || [];
+    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+    db.forEach(item => {
+        const option = new Option(item.text, item.value);
+        cityChooser.add(option);
+    });
+}
+</script>
         <table border="0" align="center" cellpadding="0" cellspacing="0" width="100%">
           <tr> 
             <td>
@@ -16,14 +34,22 @@
 				print
 				'
 					<form enctype="multipart/form-data" 
-					  action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'" method="post">
+					  action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'" method="post">
 					  <input type="hidden" name="MAX_FILE_SIZE" value="2000000" />
-					  <table width="600">
+					  <table>
 					  <tr>
 					  <td>Dosya adı:</td>
-					  <td><input type="file" name="file" /></td>
-					  <td><input type="submit" value="Organizasyon/Güzergah Kayıtlarını İçeri Aktar" /><input name="VALIDATE" type="hidden" id="VALIDATE" value="'.$URLPE["PageId"].'" /></td>
-					  
+					  <td colspan="2"><input type="file" name="xml_file" /></td>
+					  </tr>
+					  <tr>
+					  <td >Şema adı:</td>
+					  <td colspan="2">';
+					  SelectTreeBoxScript("tree");
+					echo '<select name="node">
+					<option value="0" selected >Bölüm seç...</option>
+					</select>
+					</td></tr>
+					  <tr><td colspan="3"><input type="submit" value="Organizasyon/Güzergah Kayıtlarını İçeri Aktar" /><input name="VALIDATE" type="hidden" id="VALIDATE" value="'.$URLPE["PageId"].'" /></td>
 					  </tr>
 					  </table>
 					  </form>

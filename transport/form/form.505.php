@@ -152,7 +152,7 @@ function setCities(chooser)
 		print "<table cellpadding='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong>Araç Gelir/Gider</strong></legend>";
 		print '';
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table>";
 		print "";
 		print "</tr><tr>";
@@ -1023,7 +1023,7 @@ function setCities(chooser)
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Number"]."</td>";
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Name"]."</td>";
 				print "<td ".$class.">".$ResultVehicle[$i]["VDName"]." ".$ResultVehicle[$i]["VDSirname"]."</td>";
-				print "<td ".$class.">"."<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
+				print "<td ".$class.">"."<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate1, ".")."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate2, ".")."</td>";
 				print "<td ".$class.">".$COATree["Node"]."</td>";
@@ -1031,7 +1031,7 @@ function setCities(chooser)
 				print "<td ".$class." align='center'>".$toplamgun."</td>";
 				print "<td ".$class." align='right'>".($amount)." ".$_LANG["MoneyUnit"]."</td>";
 				print "<td ".$class." align='right'>".($TOPLAM)." ".$_LANG["MoneyUnit"]."</td>";
-				print "<td ".$class." align='center'><img src='".$template."16-message-info.gif' width='16' height='16' border='0' title='".$gdt." ".$rdt."' alt='".$gdt." ".$rdt."'></td>";
+				print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.gif' width='16' height='16' border='0' title='".$gdt." ".$rdt."' alt='".$gdt." ".$rdt."'></td>";
 				print "</tr>";
 				
 				$classi++;
@@ -1044,7 +1044,7 @@ function setCities(chooser)
 		print "<table>";
 		print "<tr>";
 		print "<td>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		print '<input type="hidden" name="dayamount" value="'.$_POST["dayamount"].'">';
 		print '<input type="hidden" name="taxs" value="'.$_POST["taxs"].'">';
 		print '<input type="hidden" name="notday" value="'.$_POST["notday"].'">';
@@ -1061,7 +1061,7 @@ function setCities(chooser)
 		print "</form>";
 		print "</td>";
 		print "<td>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		print '<input type="hidden" name="dayamount" value="'.$_POST["dayamount"].'">';
 		print '<input type="hidden" name="taxs" value="'.$_POST["taxs"].'">';
 		print '<input type="hidden" name="notday" value="'.$_POST["notday"].'">';
@@ -1082,7 +1082,7 @@ function setCities(chooser)
 		print "<td>";
 		if($_POST["sday"] != "" && $_POST["eday"] != "" && $_POST["coatree1"] != 0 && $_POST["coanode1"] != 0 && $GENELTOPLAM != 0)
 		{
-			print '<form method="POST">';
+			print '<form method="post">';
 			print '<input type="hidden" name="sday" value="'.$_POST["sday"].'">';
 			print '<input type="hidden" name="eday" value="'.$_POST["eday"].'">';
 			
@@ -1894,7 +1894,7 @@ function setCities(chooser)
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Number"]."</td>";
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Name"]."</td>";
 				print "<td ".$class.">".$ResultVehicle[$i]["VDName"]." ".$ResultVehicle[$i]["VDSirname"]."</td>";
-				print "<td ".$class.">"."<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
+				print "<td ".$class.">"."<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate1, ".")."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate2, ".")."</td>";
 				print "<td ".$class.">".$COATree["Node"]."</td>";
@@ -1902,7 +1902,7 @@ function setCities(chooser)
 				print "<td ".$class." align='center'>".$toplamgun."</td>";
 				print "<td ".$class." align='right'>".($amount)." ".$_LANG["MoneyUnit"]."</td>";
 				print "<td ".$class." align='right'>".($TOPLAM)." ".$_LANG["MoneyUnit"]."</td>";
-				print "<td ".$class." align='center'><img src='".$template."16-message-info.gif' width='16' height='16' border='0' title='".$gdt." ".$rdt."' alt='".$gdt." ".$rdt."'></td>";
+				print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.gif' width='16' height='16' border='0' title='".$gdt." ".$rdt."' alt='".$gdt." ".$rdt."'></td>";
 				print "</tr>";
 				
 				$classi++;
@@ -1915,7 +1915,7 @@ function setCities(chooser)
 		print "<table>";
 		print "<tr>";
 		print "<td>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		print '<input type="hidden" name="dayamount" value="'.$_POST["dayamount"].'">';
 		print '<input type="hidden" name="taxs" value="'.$_POST["taxs"].'">';
 		print '<input type="hidden" name="notday" value="'.$_POST["notday"].'">';

@@ -163,7 +163,7 @@ function setCities(chooser)
 			<td>';			
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong>Yevmiye Güncelleme</strong></legend>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table  cellpadding='0' cellspacing='0' width='100%'><tr>";
 		print "<td colspan='2'>Organizasyonlarınızdaki araçların yevmiyelerini toplu olarak düzenleyin.<br/><br/>";
 		print "</td></tr>";
@@ -253,7 +253,7 @@ function setCities(chooser)
 		print "<table  cellpadding='0' cellspacing='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong>Yevmiye Güncelleme</strong></legend>";
 		
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table border='0' cellpadding='0' cellspacing='1' width='100%'>";
 		print "<tr>";
 		print "<td class='td1'>Organizasyon</td>";
@@ -320,7 +320,7 @@ function setCities(chooser)
 				print "<td ".$class." align='center'>".$TreeExpand[$ResultVehicle[$i]["Node"]]["Number"]."</td>";
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Name"]."</td>";
 				print "<td ".$class.">".$ResultVehicle[$i]["VDName"]." ".$ResultVehicle[$i]["VDSirname"]."</td>";
-				print "<td ".$class.">"."<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
+				print "<td ".$class.">"."<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate1, ".")."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate2, ".")."</td>";
 				print "<td ".$class." align='center'><input type='text' size='6' name='amount:".$ResultVehicle[$i]["ID"]."' value='".($amount)."'/> ".$_LANG["MoneyUnit"]."</td>";
@@ -354,8 +354,8 @@ function setCities(chooser)
 				';
 				
 				print "</td>";
-				if($ResultVehicle[$i]["VDescription"] != "")print "<td ".$class." align='center'><img src='".$template."16-message-info.gif' width='16' height='16' border='0' title='".$ResultVehicle[$i]["VDescription"]."' alt='".$ResultVehicle[$i]["VDescription"]."'></td>";
-				else print "<td ".$class." align='center'><img src='".$template."16-message-info.disabled.gif' width='16' height='16' border='0' title='' alt=''></td>";
+				if($ResultVehicle[$i]["VDescription"] != "")print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.gif' width='16' height='16' border='0' title='".$ResultVehicle[$i]["VDescription"]."' alt='".$ResultVehicle[$i]["VDescription"]."'></td>";
+				else print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.disabled.gif' width='16' height='16' border='0' title='' alt=''></td>";
 				print "</tr>";
 				
 				$classi++;
@@ -393,7 +393,7 @@ function setCities(chooser)
 		print "<table class='td1'  cellpadding='0' cellspacing='1' width='100%'>";
 		print "<tr>";
 		print "<td width='10%'>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		$temp = $_POST["Shema"];
 		foreach ( $temp as $postitem )
 		{
@@ -403,7 +403,7 @@ function setCities(chooser)
 		print "</form>";
 		print "</td>";
 		print "<td>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		$temp = $_POST["Shema"];
 		foreach ( $temp as $postitem )
 		{
@@ -469,7 +469,7 @@ function setCities(chooser)
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong>Araç Gelir/Gider</strong></legend>";
 		
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table border='0'  cellpadding='0' cellspacing='1' width='100%'>";
 		print "<tr>";
 		print "<td class='td1'>Organizasyon</td>";
@@ -563,7 +563,7 @@ function setCities(chooser)
 				print "<td ".$class." align='center'>".$TreeExpand[$ResultVehicle[$i]["Node"]]["Number"]."</td>";
 				print "<td ".$class.">".$TreeExpand[$ResultVehicle[$i]["Node"]]["Name"]."</td>";
 				print "<td ".$class.">".$ResultVehicle[$i]["VDName"]." ".$ResultVehicle[$i]["VDSirname"]."</td>";
-				print "<td ".$class.">"."<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
+				print "<td ".$class.">"."<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$ResultVehicle[$i]["ID"]."'>".$ResultVehicle[$i]["VNumberPlate"]."</a>"."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate1, ".")."</td>";
 				print "<td ".$class.">".ConvertMysqlToHtmlDate($taxdate2, ".")."</td>";
 				print "<td ".$class." align='center'>".($amount1)." ".$_LANG["MoneyUnit"]."</td>";
@@ -587,8 +587,8 @@ function setCities(chooser)
                 print $vatype;
 
 				print "</td>";
-				if($ResultVehicle[$i]["VDescription"] != "")print "<td ".$class." align='center'><img src='".$template."16-message-info.gif' width='16' height='16' border='0' title='".$ResultVehicle[$i]["VDescription"]."' alt='".$ResultVehicle[$i]["VDescription"]."'></td>";
-				else print "<td ".$class." align='center'><img src='".$template."16-message-info.disabled.gif' width='16' height='16' border='0' title='' alt=''></td>";
+				if($ResultVehicle[$i]["VDescription"] != "")print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.gif' width='16' height='16' border='0' title='".$ResultVehicle[$i]["VDescription"]."' alt='".$ResultVehicle[$i]["VDescription"]."'></td>";
+				else print "<td ".$class." align='center'><img src='".$HOSTNAME.$template."16-message-info.disabled.gif' width='16' height='16' border='0' title='' alt=''></td>";
 				print "</tr>";
 				
 				$classi++;
@@ -605,7 +605,7 @@ function setCities(chooser)
 		print "<table  cellpadding='0' cellspacing='1' width='100%' class='td1'>";
 		print "<tr>";
 		print "<td width='10%'>";
-		print '<form method="POST">';
+		print '<form method="post">';
 		$temp = $_POST["Shema"];
 		foreach ( $temp as $postitem )
 		{

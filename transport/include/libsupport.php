@@ -1,6 +1,7 @@
 <?php
+
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	global $URLPE, $template;
 ?>
@@ -16,16 +17,16 @@
 	$uname = $result1["UNAME"]." ".$result1["USIRNAME"];
 	$name = $result1["UNAME"];
 	$sirname = $result1["USIRNAME"];
-	$telephone = $_POST["telephone"];
+	if(isset($_POST["telephone"]))$telephone = $_POST["telephone"]; else $telephone = '';
 	$ip = $_SERVER['REMOTE_ADDR'];
 	
 	if(isset($_POST["controlkey"]))
 	{
-		$supportkey = rand(1000000000,9999999999); //$_POST["controlkey"];
+		$supportkey = rand(100000000,999999999); //$_POST["controlkey"];
 	}
 	else
 	{
-		$supportkey = rand(1000000000,9999999999);
+		$supportkey = rand(100000000,999999999);
 	}
 	
 	
@@ -75,11 +76,17 @@
 				$str = "insert into Transport_Support (SupportKey, ORGID, UID, Date, Time, Company, IP, Name, Sirname,  Email, Telephone, Text) 
 				values ('".$supportkey."', '".$ORGID."', '".$UID."', '".$date."', '".$time."', '".$organization."', '".$ip."', '".$name."', '".$sirname."', '".$email."',
 				'".$telephone."', '".$supporttext."')";
+				
+				//echo $str;
+				
 				$result4 = QueryDb($str);
+				
 
-$mailtext = "Sayın ".$name." ".$sirname.",\n\n".ConvertMysqlToHtmlDate($date, ".")." tarihinde ".$supportkey." numarasıyla iletmiş olduğunuz mesajınız destek merkezimize ulaşmış bulunmaktadır. Gerekli görüldüğü takdirde size en kısa sürede bilgi verilecektir.\n 
+/*
+				$mailtext = "Sayın ".$name." ".$sirname.",\n\n".ConvertMysqlToHtmlDate($date, ".")." tarihinde ".$supportkey." numarasıyla iletmiş olduğunuz mesajınız destek merkezimize ulaşmış bulunmaktadır. Gerekli görüldüğü takdirde size en kısa sürede bilgi verilecektir.\n 
 ========================================\nDESTEK MERKEZİ : TRANSPORT\nMESAJ ID : ".$supportkey."\nMESAJ DETAYI :\n----------------------------------------\n".$supporttext."\n========================================
 \n\nSaygılarımızla\n\n\n\nSupport\nPolimore";
+
 				
 				
 				
@@ -92,9 +99,11 @@ $mailtext = "Sayın ".$name." ".$sirname.",\n\n".ConvertMysqlToHtmlDate($date, "
 				."X-Mailer: PHP/"
 				. phpversion()
 				."\r\nX-originating-IP: ".$_SERVER["REMOTE_ADDR"]."\r\n");
+*/
 
+				$message = SendToSupportMessage($supportkey, $ORGID, $UID, $date, $time, $organization, $ip, $name, $sirname, $email, $telephone, $supporttext);
 				
-				
+				echo $message;
 				//print $mailtext;
 				$error = 0;
 				$message = "Mesajınız başarıyla iletildi.";
@@ -136,7 +145,7 @@ $mailtext = "Sayın ".$name." ".$sirname.",\n\n".ConvertMysqlToHtmlDate($date, "
 					</tr>
 					<tr>
 						<td valign="top">Telefon</td>
-						<td valign="top"><input name="telphone" type="text" id="telephone" maxlength="31" /></td>
+						<td valign="top"><input name="telephone" type="text" id="telephone" maxlength="31" /></td>
 					</tr>
 					<tr>
 						<td valign="top"> Talep Detayı *<br/>Arıza Detayı *</td>

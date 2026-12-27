@@ -8,7 +8,20 @@
 	global $template;
 ?>
 <?php
-	if(isset($_POST["tree"])  && isset($_POST["node"]))
+$message = '';
+//if(isset($queryvalues) && isset() && $queryvalues != '' && isset($querycount) > 0)
+	if(isset($_POST['queryvalues']) && isset($_POST['querycount']) && $_POST['queryvalues'] != '' && $_POST['querycount'] > 0)
+	{
+		ConnectDb();
+		echo $_POST['queryvalues']; exit();
+		//QueryDb($_POST['queryvalues']);
+
+		
+		$error = 0;
+		$message = $_POST['querycount']." adet kayıt içeriye başarı ile aktarıldı.";
+
+	}	
+	else if(isset($_POST["tree"])  && isset($_POST["node"]))
 	{
 		if($_POST["tree"] == 0  || $_POST["node"] == 0)
 		{
@@ -17,6 +30,7 @@
 		}
 		else
 		{
+			/*
 			ConnectDb();
 			
 			for($k = 0; $k < $_POST['querycount']; $k++)
@@ -26,11 +40,11 @@
 				
 				$queryn = str_replace("#", "'", $_POST['query'.($k+2)]);;
 				$query =
-						'INSERT INTO `Transport_Organization` ( `ID` , `ORGID` , `USERID` , `UIN` , `Tree` , `Node` , `Date` , `Time` , 
+						'INSERT INTO `Transport_Organization` ( `ORGID` , `USERID` , `UIN` , `Tree` , `Node` , `Date` , `Time` , 
 						`OrganizationName` , `ORoute` , `OAddress` , `OZipcode` ,  `OProvince` , `OState` , `OCity` , 
 						`OTelephone` , `OCRName` , `OCRSirname` , `OCRSSN` , `OCRTelephone` , `ODescription`)  
 						VALUES  ('
-						.'"", "'.$_SESSION['ORGID'].'", "'.$_SESSION['USRID'].'", "'.$_SESSION['USRNM'].'", "'.(-1)*$_POST['tree'].'",
+						.' "'.$_SESSION['ORGID'].'", "'.$_SESSION['USRID'].'", "'.$_SESSION['USRNM'].'", "'.(-1)*$_POST['tree'].'",
 						 "'.$_POST['node'].'", "'.$date.'", "'.$time.'", '.$queryn;
 				
 				//print_r($_POST);
@@ -40,6 +54,7 @@
 			}
 			$error = 0;
 			$message = "Kayıt işlemi başarıyla tamamlandı.";
+			*/
 		}
 	}
 	else
@@ -51,7 +66,7 @@
 	if($error == 0)
 	{
 		$style = 'class="success1"';
-		ReturnOldPage($_POST['request_uri']);
+		//ReturnOldPage($_POST['request_uri']);
 	}
 	else
 	{
@@ -71,7 +86,7 @@
                       <td> <table width="100%" border="0" cellspacing="0" cellpadding="0" >
                           <tr> 
                             <td <?php echo $style; ?>>
-							  <?php echo $message; ?>
+							  <?php echo $message; $error = 0; ?>
                             </td>
                           </tr>
                         </table><br/>
@@ -79,7 +94,7 @@
                           <tr> 
                             <td>
 							<?php if($error != 0){ ?>
-							<form  method="POST">
+							<form  method="post">
                             <input name="record" type="hidden" id="record" value="<?php echo $_POST["record"]; ?>" />
                             <input name="Input" type="submit" value="&lt;&lt; Geri" />
                             </form>

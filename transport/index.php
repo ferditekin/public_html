@@ -193,11 +193,59 @@
 	}
 	else if($URLPE["FileType"] == "rss")
 	{
+		/*
 		ob_start();
 		require_once("include/feed.php");
 		$outputhtml = ob_get_contents();
 		ob_end_clean();
 		print $outputhtml;
+		*/
+		ob_start();
+		require_once('include/feed.php');
+		$outputhtml = ob_get_contents();
+		ob_end_clean();
+		
+		$outputhtml = str_replace('&amp;', '&', $outputhtml);
+		$outputhtml = str_replace('&nbsp;', 'ÖÖÖÖ', $outputhtml);
+		$outputhtml = str_replace('&', '&amp;', $outputhtml);
+		$outputhtml = str_replace('ÖÖÖÖ', '&#160;', $outputhtml);		
+
+		$string = <<<XML
+		<?xml version="1.0" encoding="UTF-8"?>
+		$outputhtml
+		XML;
+
+		$xml = new SimpleXMLElement($string);
+
+		$dom = new DOMDocument();
+		$dom->formatOutput = true;	
+		$dom->loadXML($xml->asXML());
+
+		$filenametemp = mb_convert_case($page['Title'], MB_CASE_LOWER, 'UTF-8');
+		$filenametemp = str_replace('polimore | ', 'polimore.', $filenametemp);
+		$filenametemp = strtr($filenametemp, array('ç'=>'c','ğ'=>'g','ı'=>'i','ö'=>'o','ş'=>'s','ü'=>'u'));
+		$filenametemp = str_replace(' ', '.', $filenametemp);
+		$filenametemp = str_replace('..', '.', $filenametemp).'.xml';
+		$filenametemp = preg_replace('/[^a-z0-9\._\-]/', '', $filenametemp);
+		$filenametemp = str_replace('transport..', '', $filenametemp);
+		$filenametemp = str_replace('tasimacilik.sistemi..', '', $filenametemp);
+		$filenametemp = str_replace('polimore..', '', $filenametemp);
+		
+
+		header('Content-Disposition: attachment; filename="'.$filenametemp.'"');
+		header('Content-Type: application/xhtml+xml; charset=UTF-8');
+		header("Content-Type: application/download");
+		 
+		header('Content-Description: File Transfer'); 
+		header('Cache-Control: no-cache, must-revalidate');
+		header('Expires: 0');
+		$str = $dom->saveXML();
+		$size = strlen($str);
+		header('Content-Length: '.$size);
+		header('Pragma: public');
+		
+		echo $str;
+		//echo ' burası 01 '; exit();
 	}
 	else if($URLPE["FileType"] == "excel")
 	{
@@ -223,6 +271,130 @@
 		ob_end_clean();
 		print $outputhtml;
 	}
+	else if($URLPE["FileType"] == "xhtml")
+	{
+		 //echo ' burası 0.26 '; //exit();
+		
+		ob_start();
+		require_once("include/xhtml.php");
+		$outputhtml = ob_get_contents();
+		ob_end_clean();
+		//print $outputhtml;
+
+		//echo ' burası 0.27 '.exit();
+
+		$outputhtml = str_replace('&amp;', '&', $outputhtml);
+		$outputhtml = str_replace('&nbsp;', 'ÖÖÖÖ', $outputhtml);
+		$outputhtml = str_replace('&', '&amp;', $outputhtml);
+		$outputhtml = str_replace('ÖÖÖÖ', '&#160;', $outputhtml);
+
+		//$outputhtml =  mb_convert_encoding($outputhtml, "UTF-8");
+		//$outputhtml = iconv(mb_detect_encoding($outputhtml), "UTF-8", $outputhtml);
+				
+$string = <<<XHTML
+<?xml version="1.0" encoding="UTF-8"?>
+$outputhtml
+XHTML;
+
+		try
+		{
+			$xml = new SimpleXMLElement($string);
+ 
+			$dom = new DOMDocument();
+			$dom->formatOutput = true;	
+			$dom->loadXML($xml->asXML());
+    
+			$str = $dom->saveXML();
+    
+			$filenametemp = mb_convert_case($page['Title'], MB_CASE_LOWER, 'utf-8');
+			$filenametemp = str_replace('polimore | ', 'polimore.', $filenametemp);
+			$filenametemp = strtr($filenametemp, array('ç'=>'c','ğ'=>'g','ı'=>'i','ö'=>'o','ş'=>'s','ü'=>'u'));
+        	$filenametemp = str_replace(' ', '.', $filenametemp);
+			$filenametemp = str_replace('..', '.', $filenametemp) . '.xhtml';
+			//$filenametemp = str_replace('refund.', '', $filenametemp);
+			$filenametemp = preg_replace('/[^a-z0-9\._\-]/', '', $filenametemp);
+			$filenametemp = str_replace('transport..', 'transport.', $filenametemp);
+			$filenametemp = str_replace('tasimacilik.sistemi..', '', $filenametemp);
+
+		header('Content-Type: application/xhtml+xml; charset=utf-8');
+		header('Content-Disposition: attachment; filename="'.$filenametemp.'"');
+		header('Content-Description: File Transfer'); 
+		header('Cache-Control: no-cache, must-revalidate');
+		header('Pragma: public');
+		header('Expires: 0');
+		
+		$size = mb_strlen($str, '8bit');
+		
+		header('Content-Length: ' . $size);
+		
+		echo $str;
+		}
+		catch (Exception $e)
+		{
+			header('Content-Type: text/plain; charset=UTF-8');
+			echo $outputhtml;
+		}	
+		
+	}
+/*
+	else if($URLPE["FileType"] == "xhtml")
+	{
+		ob_start();
+		require_once("include/xhtml.php");
+		$outputhtml = ob_get_contents();
+		ob_end_clean();
+
+		$outputhtml = str_replace('&amp;', '&', $outputhtml);
+		$outputhtml = str_replace('&nbsp;', 'ÖÖÖÖ', $outputhtml);
+		$outputhtml = str_replace('&', '&amp;', $outputhtml);
+		$outputhtml = str_replace('ÖÖÖÖ', '&#160;', $outputhtml);
+				
+
+$string = <<<XHTML
+<?xml version="1.0" encoding="UTF-8"?>
+$outputhtml
+XHTML;
+
+		try
+		{
+			$xml = new SimpleXMLElement($string);
+ 			$dom = new DOMDocument();
+			$dom->formatOutput = true;	
+			$dom->loadXML($xml->asXML());
+    
+			$str = $dom->saveXML();
+    
+			$filenametemp = mb_convert_case($page['Title'], MB_CASE_LOWER, 'utf-8');
+			$filenametemp = str_replace('polimore | ', 'polimore.', $filenametemp);
+			$filenametemp = strtr($filenametemp, array('ç'=>'c','ğ'=>'g','ı'=>'i','ö'=>'o','ş'=>'s','ü'=>'u'));
+        	$filenametemp = str_replace(' ', '.', $filenametemp);
+			$filenametemp = str_replace('..', '.', $filenametemp) . '.xhtml';
+			$filenametemp = str_replace('transport.', '', $filenametemp);
+			$filenametemp = preg_replace('/[^a-z0-9\._\-]/', '', $filenametemp);
+			$filenametemp = str_replace('transport..', 'transport.', $filenametemp);
+			$filenametemp = str_replace('tasimacilik.sistemi..', '', $filenametemp);
+
+		header('Content-Type: application/xhtml+xml; charset=utf-8');
+		header('Content-Disposition: attachment; filename="'.$filenametemp.'"');
+		header('Content-Description: File Transfer'); 
+		header('Cache-Control: no-cache, must-revalidate');
+		header('Pragma: public');
+		header('Expires: 0');
+		
+		$size = mb_strlen($str, '8bit');
+		
+		header('Content-Length: ' . $size);
+		
+		echo $str;
+		}
+		catch (Exception $e)
+		{
+			header('Content-Type: text/plain; charset=UTF-8');
+			echo $outputhtml;
+		}	
+		
+	}
+*/
 	else
 	{
 		ob_start();

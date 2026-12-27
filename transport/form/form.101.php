@@ -22,12 +22,22 @@ window.onload = function ()
 		$RID="";
 		if(isset($_POST["recordid"]))
 		{
-			if($_POST["recordid"] != 0)
+			if($_POST["recordid"] != 0 && $_POST["recordid"] != '' && $_POST["recordid"] != '0000000000')
 			{
 				$EDIT = 1;
 				$RID = $_POST["recordid"];
 			}
+			else
+			{
+					 $_POST["recordid"] = 0;
+					 $recordid = 0;
+			} 
 		}
+		else
+		{
+			$_POST["recordid"] = 0;
+			$recordid = 0;
+		}		
 		  
 		  if(isset($_GET["EDIT"]) && (isset($_GET["ID"]) || isset($_GET["COPYID"])))
 		  {
@@ -95,6 +105,7 @@ window.onload = function ()
 			{
 				$cache = $_SESSION["CACHE"];
 				extract($cache, EXTR_SKIP);
+				//extract($cache);
 				$record = "New";
 				$recordid = "0";
 				
@@ -104,6 +115,7 @@ window.onload = function ()
 		  {
 				$cache = $_POST;
 				extract($cache, EXTR_SKIP);
+				//extract($cache);
 		  }
 
 
@@ -115,9 +127,21 @@ else $request_uri = "";
 
       <table width="100%" border="0" cellpadding="0" cellspacing="0" >
         <tr> 
-          <td> <form name="placeholder" id="placeholder"  method="post">
+          <td> <form name="form101_1" id="form101_1"  method="post">
               <fieldset>
-              <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; "; if($EDIT == 1)echo "Düzenle ".RecordIDGeneratorDe("A", $RID); else echo "Yeni"; ?></strong></legend>
+              <legend><strong>
+				<?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; "; 
+					if($EDIT == 1)
+					{
+						echo "Düzenle ".RecordIDGeneratorDe("A", $RID);
+					}
+					else 
+					{
+					echo "Yeni";
+					}
+				?>
+				</strong></legend>
+
                
               <table width="100%" border="0" cellpadding="0" cellspacing="0" >
               <tr><td>Eklemek istediğiniz organizasyon bilgilerini tamamladıktan sonra 

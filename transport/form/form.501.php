@@ -48,7 +48,7 @@
 				
 				$Result = QueryDb($str);
 
-				print "<fieldset><legend><strong><img src='".$template."status_offline.gif' width='16' height='16' border='0' align='absmiddle' /> Personel Yetkileri</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."status_offline.gif' width='16' height='16' border='0' align='absmiddle' /> Personel Yetkileri</strong></legend>";
 				print "\n\t<table align='center' cellpadding='0' cellspacing='1' border='0' width='100%'>";
 				print "\n\t\t<tr>";
 				print "\n\t\t\t<th class='tdtree1'>Adı Soyadı</th>";

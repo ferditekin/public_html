@@ -25,7 +25,7 @@
 				$Result = QueryDb($str);
 
 				print "<table cellpadding='0'  cellspacing='0' width='100%'><tr><td>";
-				print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Kayıtlı Rapor Listesi</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Kayıtlı Rapor Listesi</strong></legend>";
 
 				print "\n\t<table align='center' cellpadding='0' cellspacing='1' border='0' width='100%'>";
 				print "\n\t\t<tr>";
@@ -42,8 +42,8 @@
 					print "\n\t\t\t<td class='td2'>".$Row->Name."</td>";
 					print "\n\t\t\t<td class='td1'>".$WEB[$URLPE["Language"]][$Row->Node]["Title"]."</td>";
 					print "\n\t\t\t<td class='td2'>".ConvertMysqlToHtmlDate($Row->Date, ".")."</td>";
-					print "\n\t\t\t<td class='td1' align='center'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->Name."' alt='Sil &gt;&gt; ".$Row->Name."'></a></td>";
-					print "\n\t\t\t<td class='td1' align='center'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $Row->Node)."&EDIT=OK&SAVEDQUERY=".$Row->ID."'><img src='".$template."report_magnify.gif' width='16' height='16' border='0' title='Rapora Git &gt;&gt; ".$Row->Name."' alt='Rapora Git &gt;&gt; ".$Row->Name."'></a></td>";
+					print "\n\t\t\t<td class='td1' align='center'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$HOSTNAME.$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->Name."' alt='Sil &gt;&gt; ".$Row->Name."'></a></td>";
+					print "\n\t\t\t<td class='td1' align='center'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $Row->Node)."&EDIT=OK&SAVEDQUERY=".$Row->ID."'><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' title='Rapora Git &gt;&gt; ".$Row->Name."' alt='Rapora Git &gt;&gt; ".$Row->Name."'></a></td>";
 					print "\n\t\t</tr>";
 					$MTBF2 += 1;
 				}

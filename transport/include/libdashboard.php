@@ -1,18 +1,21 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	global $template, $URLPE;
 
+		if(isset($_SESSION["UNAME"]) && isset($_SESSION["USIRNAME"])) $USERLONGNAME = $_SESSION["UNAME"].' '.$_SESSION["USIRNAME"];
+		else $USERLONGNAME = '';
+
 		echo '
 			<table width="100%"><tr><td>
-			<fieldset><legend><strong><img src="'.$template.'polimore.24x24.gif" align="absmiddle" title="'.$_LANG['Dashboard'].'" alt="'.$_LANG['Dashboard'].'" /> '.$_LANG['Dashboard'].'</strong></legend><br/>
-			'.$_LANG['Dear'].' <strong>'.$_SESSION["UNAME"].' '.$_SESSION["USIRNAME"].'</strong>, '.$_LANG['WelcomeToDashboard'].'
+			<fieldset><legend><strong><img src="'.$HOSTNAME.$template.'polimore.24x24.gif" align="absmiddle" title="'.$_LANG['Dashboard'].'" alt="'.$_LANG['Dashboard'].'" /> '.$_LANG['Dashboard'].'</strong></legend><br/>
+			'.$_LANG['Dear'].' <b>'.$USERLONGNAME.'</b>, '.$_LANG['WelcomeToDashboard'].'
 			<br><br/>
 			<br/>
 			';
 
-		if($_SESSION["USRID"])
+		if(isset($_SESSION["USRID"]) && $_SESSION["USRID"])
 		{
 			$query = "select count(*) from Transport_Message where (UID='".$_SESSION["USRID"]."' AND UID != 0 AND Box='Receive' AND Readed='0')";
 			$ResultD = FetchDb($query);

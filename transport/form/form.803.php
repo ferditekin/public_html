@@ -278,9 +278,9 @@
 			<td >';			
 	
 		print "<table  width='100%' cellpadding='0' cellspacing='0'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Araç Raporu</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Araç Raporu</strong></legend>";
 		
-		print '<form target="_blank" method="POST">';
+		print '<form target="_blank" method="post">';
 		print "<table width='100%' cellpadding='0' cellspacing='0'><tr>";
 		print "<td>";
 		print 'Şema Seçimi:<br/><select name="Shema[]" size="5" multiple>';
@@ -361,7 +361,7 @@
 			if($FieldList[$i]["FieldType"] == "Number" || $FieldList[$i]["FieldType"] == "Date")
 			{
 				print "<select name='X".$FieldList[$i]["FieldName"]."'>";
-				if($us["X".$FieldList[$i]["FieldName"]] != "")
+				if(isset($us["X".$FieldList[$i]["FieldName"]]) && $us["X".$FieldList[$i]["FieldName"]] != "")
 				{
 					$temp = $us["X".$FieldList[$i]["FieldName"]];
 					if($temp == "Equal")print '<option value="Equal" selected>Eşit</option>';
@@ -415,7 +415,7 @@
 			else if($FieldList[$i]["FieldType"] == "Text")
 			{
 				print "<select name='X".$FieldList[$i]["FieldName"]."'>";
-				if($us["X".$FieldList[$i]["FieldName"]] != "")
+				if(isset($us["X".$FieldList[$i]["FieldName"]]) && $us["X".$FieldList[$i]["FieldName"]] != "")
 				{
 					$temp = $us["X".$FieldList[$i]["FieldName"]];
 					if($temp == "Equal")print '<option value="Equal" selected>Eşit</option>';
@@ -565,17 +565,20 @@
 		if($_POST["QueryHeader"] != "")$QueryHeader = $_POST["QueryHeader"];
 		else $QueryHeader = "Araç Raporu";
 		print "<table width='100%' cellpadding='0' cellspacing='0'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
 		print "<table width='100%' cellpadding='0' cellspacing='1'><thead><tr>";
 		
 		if($PostField[0] == 0)
 		{
+			$tempstring = '';
 			$i = 1;
 			while($i < $FC)
 			{
 				print '<th class="td1"><strong>'.$FieldList[$i]["FieldText"].'</strong></th>';
 				$i++;
+			//$tempstring .= 	', `'.$FieldList[$i]["FieldName"].'`';
 			}
+			//echo ' burası '.$tempstring; exit();
 		}
 		else
 		{
@@ -859,7 +862,7 @@
 				}
 			}
 			
-			$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]];
+			if(isset($_POST["YY".$FieldList[$i]["FieldName"]]))$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]]; else $temp2 = '';
 			if($temp2 != "")
 			{
 				$ytemp = $_POST["Y".$FieldList[$i]["FieldName"]];
@@ -907,7 +910,7 @@
 					if($where != "")$where2 = $where." AND ";
 					else $where2 = "";
 					
-					$query = "SELECT ".$querystar." 
+					$query = "SELECT * 
 							FROM ".$Transport_Vehicle." 
 							WHERE ((Tree='".$value."' OR Tree='".(-1*$value)."') AND  ".$where2." `Lock` >= 0 ) ";
 				}

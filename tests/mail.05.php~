@@ -1,0 +1,19 @@
+<?php
+$to = 'ferditekin@gmail.com';
+$subject = 'Test email from PHP';
+$message = "Hello,\r\n\r\nThis email was sent with PHP mail().";
+
+$headers = [
+    'From' => 'Website <no-reply@example.com>',
+    'Reply-To' => 'ferditekin@outlook.com',
+    'Content-Type' => 'text/plain; charset=UTF-8'
+];
+
+$mailAccepted = mail($to, $subject, $message, $headers);
+
+if ($mailAccepted) {
+    echo 'The server accepted the email for delivery.';
+} else {
+    echo 'The server could not accept the email.';
+}
+?>

@@ -1,19 +1,20 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
+	global $HOSTNAME, $URLPE, $WEB, $template;
 	header('Content-type: application/rss+xml');
-	global $HOSTNAME, $URLPE;
 ?>
 <?php
-	print "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+	if(isset($page["Title"]))$temptitle = $page["Title"]; else $temptitle = '';
+
 	print "<rss version=\"2.0\">\n";
 	print "\t<channel>\n";
 	print "\t\t<title>".$_LANG["Rss"]." | ".$page["Title"]."</title>\n";
 	$tempname = $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "rss", $page["Node"]);
 	$tempname = str_replace("&", "&amp;", $tempname);
     print "\t\t<link>".$tempname."</link>\n";
-    print "\t\t<description>".$title." site syndication.</description>\n";
+    print "\t\t<description>".$page["Title"]." site syndication.</description>\n";
 	if($_LANG["Language"] == "")$_LANG["Language"] = "en";
     if($_LANG["Language"] == "en" || $_LANG["Language"] == "us")print "\t\t<language>en-us</language>\n";
 	else print "\t\t<language>".$URLPE["Language"]."</language>\n";
@@ -35,8 +36,10 @@
 	$feedpage = getWebPage($URLPE["Language"], $page["Root"]);
 	
 	$title = $feedpage["Title"];
-	$description = utf8_substr($feedpage["Description"], 0, 200)."...";
-	$description = str_replace("\\", "", $description);
+	$description = utf8_substr($feedpage["Description"], 0, 50);
+	//if(isset($feedpage["Description"]))$description = utf8_substr($feedpage["Description"], 0, 200)."..."; else $description = '';
+	//if(isset($feedpage["Description"]))$description = utf8_substr($feedpage["Description"], 0, 200)."..."; else $description = '';
+	//$description = str_replace("\\", "", $description);
 	$link = str_replace("&", "&amp;", $feedpage["Link"]);
 	$description = str_replace("&", "&amp;", $description);
 	print "\t\t<item>\n";
@@ -57,8 +60,9 @@
 		$feedpage = getWebPage($URLPE["Language"], $value["Node"]);
 		
 		$title = $feedpage["Title"];
-		$description = utf8_substr($feedpage["Description"], 0, 200)."...";
-		$description = str_replace("\\", "", $description);
+		$description = utf8_substr($feedpage["Description"], 0, 50); //$feedpage["Description"];
+		//if(isset($feedpage["Description"]))$description = utf8_substr($feedpage["Description"], 0, 200)."..."; else $description = '';
+		//$description = str_replace("\\", "", $description);
 		$link = str_replace("&", "&amp;", $feedpage["Link"]);
 		$description = str_replace("&", "&amp;", $description);
 		print "\t\t<item>\n";

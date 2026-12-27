@@ -96,9 +96,9 @@ function setCOA(chooser) {
 			<td >';			
 	
 		print "<table  width='100%' cellpadding='0' cellspacing='0'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Hesap Planları (Geçici Mizan)</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Hesap Planları (Geçici Mizan)</strong></legend>";
 		
-		print '<form target="_blank" method="POST">';
+		print '<form target="_blank" method="post">';
 		print "<table  width='100%' cellpadding='0' cellspacing='0'>";
 		print '<tr>';
 		print '<td>Şema Seçimi:<br/>';
@@ -299,7 +299,7 @@ function setCOA(chooser) {
 		}
 		
 		print "<table cellpadding='0' width='100%'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Hesap Planları (Geçici Mizan)</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Hesap Planları (Geçici Mizan)</strong></legend>";
 		print "<table cellpadding='0' width='100%'>";
 		
 		print "<tr>";
@@ -364,34 +364,60 @@ function setCOA(chooser) {
 		print "<td class='td1'><strong>Alacak Bakiye</strong></td>";
 		print "</tr>";
 			
-		
-		$RX;
+		/*
+		$RX = []; // $RX; yerine boş dizi olarak tanımlanmalı
 		$RXC = 0;
-		if(isset($_POST["vehicle"]))
-		{
-			if($RA["COATEXT"]["Result"] == 1)
-			{
-				$temp = $RA["COA"];
-				foreach($temp as $key => $value)
-				{
-					$temp2 = $value;
-					foreach($temp2 as $key1 => $value1)
-					{
-						if($value1["In"] || $value1["Out"])
-						{
-							$RX[$value1["CoaNode"]]["TreeName"] = $value1["TreeName"];
-							$RX[$value1["CoaNode"]]["NodeNumber"] = $value1["NodeNumber"];
-							$RX[$value1["CoaNode"]]["NodeName"] = $value1["NodeName"];
-							if(isset($RX[$value1["CoaNode"]]["Out"]))$RX[$value1["CoaNode"]]["Out"] += $value1["Out"];
-							else $RX[$value1["CoaNode"]]["Out"] = $value1["Out"];
-							if(isset($RX[$value1["CoaNode"]]["In"]))$RX[$value1["CoaNode"]]["In"] += $value1["In"];
-							else $RX[$value1["CoaNode"]]["In"] = $value1["In"];
-							if(isset($RX[$value1["CoaNode"]]["ExOut"]))$RX[$value1["CoaNode"]]["ExOut"] += $value1["ExOut"];
-							else $RX[$value1["CoaNode"]]["ExOut"] = $value1["ExOut"];
-							if(isset($RX[$value1["CoaNode"]]["ExIn"]))$RX[$value1["CoaNode"]]["ExIn"] += $value1["ExIn"];
-							else $RX[$value1["CoaNode"]]["ExIn"] = $value1["ExIn"];
+
+		if (isset($_POST["vehicle"])) {
+			if (isset($RA["COATEXT"]["Result"]) && $RA["COATEXT"]["Result"] == 1) {
+				foreach ($RA["COA"] as $key => $value) {
+					foreach ($value as $key1 => $value1) {
+						if (!empty($value1["In"]) || !empty($value1["Out"])) {
+							$node = $value1["CoaNode"];
+
+							$RX[$node]["TreeName"]   = $value1["TreeName"];
+							$RX[$node]["NodeNumber"] = $value1["NodeNumber"];
+							$RX[$node]["NodeName"]   = $value1["NodeName"];
+
+							$RX[$node]["Out"]   = ($RX[$node]["Out"] ?? 0) + (float)$value1["Out"];
+							$RX[$node]["In"]    = ($RX[$node]["In"] ?? 0) + (float)$value1["In"];
+							$RX[$node]["ExOut"] = ($RX[$node]["ExOut"] ?? 0) + (float)$value1["ExOut"];
+							$RX[$node]["ExIn"]  = ($RX[$node]["ExIn"] ?? 0) + (float)$value1["ExIn"];
+
 							$RXC++;
 						}
+					}
+				}
+			}
+		}
+		*/
+		
+		if (isset($_POST["vehicle"]) && ($RA["COATEXT"]["Result"] ?? 0) == 1) {
+			$RX = [];
+			$RXC = 0;
+
+			foreach ($RA["COA"] ?? [] as $group) {
+				foreach ($group as $item) {
+					if (!empty($item["In"]) || !empty($item["Out"])) {
+						$node = $item["CoaNode"];
+
+						if (!isset($RX[$node])) {
+							$RX[$node] = [
+								"TreeName"   => $item["TreeName"],
+								"NodeNumber" => $item["NodeNumber"],
+								"NodeName"   => $item["NodeName"],
+								"Out"        => 0.0,
+								"In"         => 0.0,
+								"ExOut"      => 0.0,
+								"ExIn"       => 0.0,
+							];
+						}
+
+						$RX[$node]["Out"]   += (float)($item["Out"] ?? 0);
+						$RX[$node]["In"]    += (float)($item["In"] ?? 0);
+						$RX[$node]["ExOut"] += (float)($item["ExOut"] ?? 0);
+						$RX[$node]["ExIn"]  += (float)($item["ExIn"] ?? 0);
+						$RXC++;
 					}
 				}
 			}
@@ -525,7 +551,7 @@ function setCOA(chooser) {
 		if($xdetail > 0 && $RA["COATEXT"]["RowCount"] > 0)
 		{
 			print "<table cellpadding='0' width='100%'><tr><td>";
-			print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Araç Hesap Detayları</strong></legend>";
+			print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Araç Hesap Detayları</strong></legend>";
 			print "<table cellpadding='0' width='100%'>";
 			print "<thead>";
 			print "<tr>";
@@ -638,7 +664,7 @@ function setCOA(chooser) {
 		if($xdetail > 0 && $RB["COATEXT"]["RowCount"] > 0)
 		{
 			print "<table cellpadding='0' width='100%'><tr><td>";
-			print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon Hesap Detayları</strong></legend>";
+			print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon Hesap Detayları</strong></legend>";
 			print "<table cellpadding='0' width='100%'>";
 			print "<thead>";
 			print "<tr>";
@@ -751,7 +777,7 @@ function setCOA(chooser) {
 		if($xdetail > 0 && $RC["COATEXT"]["RowCount"] > 0)
 		{
 			print "<table cellpadding='0' width='100%'><tr><td>";
-			print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Yolcu Hesap Detayları</strong></legend>";
+			print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Yolcu Hesap Detayları</strong></legend>";
 			print "<table cellpadding='0' width='100%'>";
 			print "<thead>";
 			print "<tr>";

@@ -27,8 +27,8 @@ function setCities(chooser)
 </script>
 
 <?php
-	$check0 = '<img src="'.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
 
 
 	
@@ -42,7 +42,7 @@ function setCities(chooser)
                     <tr> 
                       <td colspan="2" align="center"> 
                         <br/> <table border="0" cellspacing="1" cellpadding="1">
-                          <tr></td> <form method="POST">
+                          <tr></td> <form method="post">
                                 <?php SelectTreeBoxScript("tree"); ?>
                                 <select name="node">
                                   <option value="0" selected >Bölüm seç...</option>

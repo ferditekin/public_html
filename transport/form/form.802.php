@@ -180,9 +180,9 @@
 			<td>';			
 	
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon/Güzergah Raporu</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon/Güzergah Raporu</strong></legend>";
 		
-		print '<form  target="_blank" method="POST">';
+		print '<form  target="_blank" method="post">';
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr>";
 		print "<td>";
 		print 'Şema Seçimi:<br/><select name="Shema[]" size="5" multiple>';
@@ -263,7 +263,7 @@
 			if($FieldList[$i]["FieldType"] == "Number")
 			{
 				print "<select name='X".$FieldList[$i]["FieldName"]."'>";
-				if($us["X".$FieldList[$i]["FieldName"]] != "")
+				if(isset($us["X".$FieldList[$i]["FieldName"]]) && $us["X".$FieldList[$i]["FieldName"]] != "")
 				{
 					$temp = $us["X".$FieldList[$i]["FieldName"]];
 					if($temp == "Equal")print '<option value="Equal" selected>Eşit</option>';
@@ -317,7 +317,7 @@
 			else if($FieldList[$i]["FieldType"] == "Text")
 			{
 				print "<select name='X".$FieldList[$i]["FieldName"]."'>";
-				if($us["X".$FieldList[$i]["FieldName"]] != "")
+				if(isset($us["X".$FieldList[$i]["FieldName"]]) && $us["X".$FieldList[$i]["FieldName"]] != "")
 				{
 					$temp = $us["X".$FieldList[$i]["FieldName"]];
 					if($temp == "Equal")print '<option value="Equal" selected>Eşit</option>';
@@ -469,7 +469,7 @@
 		if($_POST["QueryHeader"] != "")$QueryHeader = $_POST["QueryHeader"];
 		else $QueryHeader = "Organizasyon/Güzergah Raporu";
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
 		print "<table cellpadding='0' cellspacing='1' width='100%'><thead><tr>";
 		
 		if($PostField[0] == 0)
@@ -739,7 +739,7 @@
 				}
 			}
 
-			$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]];
+			if(isset($_POST["YY".$FieldList[$i]["FieldName"]]))$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]]; else $temp2 = '';
 			if($temp2 != "")
 			{
 				$ytemp = $_POST["Y".$FieldList[$i]["FieldName"]];

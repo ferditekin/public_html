@@ -1,6 +1,6 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	$extra = "";
 	require_once("include/libsql.php");
@@ -10,7 +10,7 @@
 			$SessionQuery	= "select * from Mtbf_User where UID='".$_SESSION["USRID"]."'";
 			$SessionRow	= FetchDb($SessionQuery);
 
-			if(($SessionRow["UIIP"] === $_SERVER["REMOTE_ADDR"]) AND ($SessionRow["UILA"] === $_SESSION["UILA"]) AND ($SessionRow["UIS"] === $_SESSION["UIS"]))
+			if((isset($SessionRow["UIIP"]) != '' && $SessionRow["UIIP"] === $_SERVER["REMOTE_ADDR"]) AND ($SessionRow["UILA"] === $_SESSION["UILA"]) AND ($SessionRow["UIS"] === $_SESSION["UIS"]))
 			{
 				;
 			}
@@ -22,7 +22,13 @@
 					$securityok = 4;
 					session_destroy();
 					$extra = "login.php";
-					if($tempbasecontrol != ""){session_register("BASECONTROL"); $_SESSION["BASECONTROL"] = $tempbasecontrol;}
+					if($tempbasecontrol != "")
+					{
+						session_start();
+						//session_register("BASECONTROL");
+						$_SESSION["BASECONTROL"] = $tempbasecontrol;
+
+					}
 				}
 			}
 	}
@@ -41,17 +47,17 @@
 		else
 		{
 			$securityok = 0;
-			sleep(2);
+			//sleep(2);
 		}
 
-		if(($SessionRow["UIN"]==$_POST["UIN"]) AND ($_POST["UIN"]!="") AND ($_POST["UIP"]!="") AND ($SessionRow["UIA"] == 0))
+		if((isset($SessionRow["UIN"]) && isset($SessionRow["UIA"]) && $SessionRow["UIN"] == $_POST["UIN"]) AND ($_POST["UIN"] != "") AND ($_POST["UIP"]!="") AND ($SessionRow["UIA"] == 0))
 		{
 			$securityok = 5;
 			session_destroy();
-			sleep(2);
+			//sleep(2);
 			$extra = "login.php";
 		}
-		if(($SessionRow["UIN"]==$_POST["UIN"]) AND $securityok AND $_POST["UIN"] != "" AND $_POST["UIP"] != "")
+		if((isset($SessionRow["UIN"]) && $SessionRow["UIN"] == $_POST["UIN"]) AND $securityok AND $_POST["UIN"] != "" AND $_POST["UIP"] != "")
 		{
 			$_SESSION["USRNM"]	= $SessionRow["UNAME"];
 			$_SESSION["USRID"]	= $SessionRow["UID"];
@@ -76,11 +82,11 @@
 			}
 
 		}
-		else if(($SessionRow["UIN"]==$_POST["UIN"]) AND ($_POST["UIN"]!="") AND ($_POST["UIP"]!=""))
+		else if((isset($SessionRow["UIN"]) && $SessionRow["UIN"]==$_POST["UIN"]) AND ($_POST["UIN"]!="") AND ($_POST["UIP"]!=""))
 		{
 			$securityok = 2;
 			session_destroy();
-			sleep(2);
+			//sleep(2);
 			$extra =  "login.php";
 		}
 		else
@@ -89,14 +95,14 @@
 			{
 				$securityok = 6;
 				session_destroy();
-				sleep(2);
+				//sleep(2);
 				$extra = "login.php";
 			}
 			else
 			{
 				$securityok = 3;
 				session_destroy();
-				sleep(2);
+				//sleep(2);
 				$extra = "login.php";
 			}
 		}

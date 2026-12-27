@@ -121,16 +121,16 @@ else if(isset($_GET["DID"]))
 					
 					$QMessage = substr($ResultM[$i]["Message"],0,50);
 					
-					if($ResultM[$i]["Readed"] == 0)echo '<td><img src="'.$template.'mail.send.gif" width="16" height="16" alt="Okunmadı" title="Okunmadı"></td>';
-					else echo '<td><img src="'.$template.'mail.read.black.gif" width="16" height="16" alt="Okundu" title="Okundu"></td>';
+					if($ResultM[$i]["Readed"] == 0)echo '<td><img src="'.$HOSTNAME.$template.'mail.send.gif" width="16" height="16" alt="Okunmadı" title="Okunmadı"></td>';
+					else echo '<td><img src="'.$HOSTNAME.$template.'mail.read.black.gif" width="16" height="16" alt="Okundu" title="Okundu"></td>';
 					echo '<td>'.$ULIST[$ResultM[$i]["MFrom"]]["Name"].'</td>';
 					echo '<td>'.$ULIST[$ResultM[$i]["MTo"]]["Name"].'</td>';
 					if(strlen($ResultM[$i]["Subject"]) > 30)$Sub = substr($ResultM[$i]["Subject"], 0, 27)."...";
 					else $Sub = $ResultM[$i]["Subject"];
 					echo '<td>'.$Sub.'</td>';
 					echo '<td>'.ConvertMysqlToHtmlDate($ResultM[$i]["MDate"], ".").' '.$ResultM[$i]["MTime"].'</td>';
-					echo '<td><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&DID='.$ResultM[$i]["ID"].'"><img src="'.$template.'16-em-cross.gif" width="16" height="16" border="0" alt="Sil >> '.$QMessage.'" title="Sil >> '.$QMessage.'"></a></td>';
-					echo '<td><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&MID='.$ResultM[$i]["ID"].'"><img src="'.$template.'newspaper_go.gif" width="16" height="16" border="0" alt="Oku >> '.$QMessage.'" title="Oku >> '.$QMessage.'"></a></td>';
+					echo '<td><a href="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&DID='.$ResultM[$i]["ID"].'"><img src="'.$HOSTNAME.$template.'16-em-cross.gif" width="16" height="16" border="0" alt="Sil >> '.$QMessage.'" title="Sil >> '.$QMessage.'"></a></td>';
+					echo '<td><a href="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&MID='.$ResultM[$i]["ID"].'"><img src="'.$HOSTNAME.$template.'newspaper_go.gif" width="16" height="16" border="0" alt="Oku >> '.$QMessage.'" title="Oku >> '.$QMessage.'"></a></td>';
 					echo '</tr>';
 					$i++;
 			  }

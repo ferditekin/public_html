@@ -1,6 +1,6 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	global $URLPE, $template;
 ?>
@@ -286,19 +286,19 @@ else
 		';		
 	}
 	
-	if($_POST["RecordType"]== "A" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
+	if(isset($_POST["RecordType"]) && $_POST["RecordType"]== "A" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
 	{
 		$sql = "update `Transport_VehicleExpense` set VEType = '', VPCollect=(-1 * VPCollect) where ID='".$_POST["RID2"]."' AND VehicleID='".$_POST["RID1"]."' AND VEType='".$_POST["Random"]."'";
 		QueryDb($sql);
 		print "<font color='#00FF00'><h2>İŞLEM ONAYLANDI</h2><font>";
 	}
-	else if($_POST["RecordType"]== "B" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
+	else if(isset($_POST["RecordType"]) && $_POST["RecordType"]== "B" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
 	{
 		$sql = "update `Transport_OrganizationExpense` set OType = '', OPCollect=(-1 * OPCollect) where ID='".$_POST["RID2"]."' AND OrganizationID='".$_POST["RID1"]."' AND OType='".$_POST["Random"]."'";
 		QueryDb($sql);
 		print "<font color='#00FF00'><h2>İŞLEM ONAYLANDI</h2><font>";
 	}
-	else if($_POST["RecordType"]== "C" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
+	else if(isset($_POST["RecordType"]) && $_POST["RecordType"]== "C" && $_POST["RID1"] && $_POST["RID2"] && $_POST["Random"])
 	{
 		$sql = "update `Transport_Payment` set CTRL = '' where ID='".$_POST["RID2"]."' AND PassengerID='".$_POST["RID1"]."' AND CTRL='".$_POST["Random"]."'";
 		QueryDb($sql);

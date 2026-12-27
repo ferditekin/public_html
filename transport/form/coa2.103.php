@@ -19,7 +19,7 @@ if($_SESSION["ORGID"] == $_SESSION["USRID"]
 <?php
 if($_POST["PaymentID"] && $_POST["PassengerID"] && $_POST["Type"] && (!isset($_POST["taxserialno"]) || !isset($_POST["taxorderno"])))
 {
-	print "<form action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+	print "<form action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 	print "<table align='center'>";
 	print "<tr>";
 	print "<td> Fatura Seri No:";
@@ -185,8 +185,8 @@ $money = DoubleToTaxs($totalamount, $taxs);
 $username = $ResultU["UNAME"]." ".$ResultU["USIRNAME"];
 $company = $ResultO["UCOMPANY"]."<br/>".$ResultO["CompanyAddress"]."<br/>Tel: ".$ResultO["CompanyTelephone"]." Faks: ".$ResultO["CompanyFaxs"]."<br/>".$ResultO["CompanyTaxsPlace"]." : ".$ResultO["CompanyTaxsNo"];
 if($ResultO["UCOMPANYSITE"])$company .= "<br/>".$ResultO["UCOMPANYSITE"];
-$companytaxslogo = $template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
-$companyetaxslogo = $template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
+$companytaxslogo = $HOSTNAME.$template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
+$companyetaxslogo = $HOSTNAME.$template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
 if(file_exists($companytaxslogo))
 {
 	$taxslogo = '<img style="border: 0px solid;" alt="Taxs" title="Taxs" src="'.$companytaxslogo.'" align="middle">';

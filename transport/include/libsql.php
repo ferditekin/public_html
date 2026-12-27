@@ -1,4 +1,9 @@
 <?php
+	use PHPMailer\PHPMailer\PHPMailer;
+	use PHPMailer\PHPMailer\Exception;
+	use PHPMailer\PHPMailer\SMTP;
+	require 'phpmailer/vendor/autoload.php';
+
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
 	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
@@ -2099,9 +2104,10 @@ function GetPageCount($Section, $Part, $Name)
 	//return $Row["sum(Visit)"]." / ".$Row2["sum(Visit)"];
 }
 
+/*
 function CreateNewAccountMail($mail, $emailconfirm, $password, $passwordconfirm, $key, $uname, $usirname)
 {
-	global $_LANG, $template;
+	global $_LANG, $template, $HOSTNAME, $LINK ;
 	ConnectDb();
 	$str = "select UIN from Mtbf_User where (UIN='$mail')";
 	$Row = FetchDb($str);
@@ -2232,13 +2238,160 @@ mail($mail, "Yeni Hesap Bilgileri", $message,
 		return $warningicon.$_LANG['Notice'][16].$returnlink;
 	}
 }
+*/
+
+
+function CreateNewAccountMail($mail, $emailconfirm, $password, $passwordconfirm, $key, $uname, $usirname)
+{
+	global $_LANG, $template, $HOSTNAME, $LINK;
+	ConnectDb();
+
+	$str = "select UIN from Mtbf_User where (UIN='$mail')";
+	$Row = FetchDb($str);
+
+	$check = -1;
+	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br />';
+	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br />';
+	$returnlink = "<br><a href='".$HOSTNAME."?Register=OK&amp;email=".$mail."&amp;emailconfirm=".$emailconfirm."&amp;uname=".$uname."&amp;usirname=".$usirname."'><br /><br />".$_LANG["Return"]."</a>";
+
+	if($mail == "" OR $password == "")
+	{
+		$check = 3;
+		return $warningicon.$_LANG['Notice'][11].$returnlink;
+	}
+	else if($mail != $emailconfirm)
+	{
+		$check = 4;
+		return $warningicon.$_LANG['Notice'][12].$returnlink;
+	}
+	else if($password != $passwordconfirm)
+	{
+		$check = 5;
+		return $warningicon.$_LANG['Notice'][13].$returnlink;
+	}
+	else if($uname == "" OR $usirname == "")
+	{
+		$check = 6;
+		return $warningicon.$_LANG['Notice'][14].$returnlink;
+	}
+	else if(strlen($password) < 4)
+	{
+		$check = 7;
+		return $warningicon.$_LANG['Notice'][15].$returnlink;
+	}
+	else if(strspn($mail, "@") != 0)
+	{
+		$check = 8;
+		return $warningicon.$_LANG['Notice'][16].$returnlink;
+	}
+	else if(strspn($mail, ".") != 0)
+	{
+		$check = 8;
+		return $warningicon.$_LANG['Notice'][16].$returnlink;
+	}
+	else
+	{
+		if(isset($Row['UIN']) && $Row['UIN'] == $mail)
+		{
+			$check = 1;
+			return $warningicon.$mail.", ".$_LANG['Notice']['10'].$returnlink;
+		}
+		else
+		{
+			$check = 2;
+			$security = md5($mail.$key);
+		}
+	}
+
+	if($check == 2)
+	{
+		$ip = $_SERVER["REMOTE_ADDR"];
+		$date = date("Y.m.d H:m:s");
+		$security = md5($mail.$key);
+		$str = "insert into Mtbf_User (UIN, UIP, UIL, UIS, UIA, UILA, UIIP, UNAME, USIRNAME) values ('$mail', password('$password'), 'All+One', '$security', '0', '$date', '$ip', '$uname', '$usirname')";
+		$Row2 = QueryDb($str);
+
+
+$message =
+'
+Sayın '.$uname.' '.$usirname.',\n
+\n
+Polimore Transport\'a kayıt olduğunuz için teşekkür ederiz. Transport sözleşmeli ve düzenli taşımacılığı özendirici bir ağ yazılımıdır. Size gönderilmiş olan bu e-posta \'Yeni Hesap Bilgilerinizi\' içermektedir, henüz herhangi bir uygulamaya dahil olduğunuzu göstermez. Aktivasyon işlemini tamamladıktan sonra hizmet aldığınız firma ile irtibata geçiniz "(Transport -> Bilgi Değişikliği)". Eğer Transport ağ sistemini kullanarak hizmet vermek istiyorsanız firma hizmet aktivasyonunuz için bizimle irtibata geçmeniz gerekmektedir (Translate -> Destek Merkezi).\n
+\n
+Sisteme giriş için kayıt detaylarınız:\n
+Kullanıcı Adı: '.$mail.'\n
+Şifre: '.$password.'\n
+\n
+Hesabınızı aktive etmek için aşağıdaki doğrulama linkini tıklayın:\n
+\n
+1. Aşama:\n
+'.$HOSTNAME.'?Register=OK&amp;Registered='.$security.'\n
+\n
+2. Aşama.\n
+Transport kullanıcı hesabınız aktif edilmiş olacak.\n
+\n
+\n
+Saygılarımızla,\n
+\n
+Polimore Team
+';
+			
+			$safe_email = $mail; 
+			
+			
+			$safe_mailmessage = $message;
+			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_subject = 'Transport: Üyelik Sistemi'; 
+			
+			$postmail = new PHPMailer(true);
+			$postmail -> CharSet = 'utf-8';
+			$postmail->isSMTP();
+			$postmail->Host       = 'smtp.gmail.com';
+			$postmail->SMTPAuth   = true;
+			$postmail->Username   = 'ferditekin@gmail.com';
+			$postmail->Password   = 'pdhi hfqw xchi gczv';
+			$postmail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+			$postmail->Port       = 587;
+			$postmail->setFrom('ferditekin@gmail.com', 'Ferdi Tekin');
+			$postmail->addAddress($safe_email); // Add a recipient
+			$postmail->addReplyTo('ferditekin@gmail.com');
+			$postmail->addBCC("ferditekin@outlook.com"); 
+			$postmail->addCC("ferditekin@gmail.com");
+			
+			$postmail->isHTML(true);
+			$postmail->Subject = html_entity_decode($safe_subject);
+			$postmail->Body    = $safe_message;
+			$postmail->AltBody = $safe_mailmessage;
+
+			if (!$postmail->send())
+			{
+				return $warningicon.' Üyelik işlemi başarısız oldu!!! <br />'.$returnlink;
+			}
+			else
+			{
+				return $okicon.'<br />
+					<span class="blink6">
+					<b>LÜTFEN BEYAN ETTİĞİNİZ E-POSTA ADRESİNİ KONTROL EDİNİNİZ. 
+					İLGİLİ ÜYELİK TALEBİNİZ E-POSTA ADRESİNİZE GÖNDERİLMİŞTİR.<br /><br /></b>
+					</span>
+				'.$returnlink.'<br /><br />';
+			}
+	}
+	else
+	{
+		return $warningicon.' Üyelik işlemi başarısız oldu!!! <br />'.$returnlink;
+	}
+	return $warningicon.' Üyelik işlemi başarısız oldu!!! <br />'.$returnlink;
+}
+
 
 function ActivateNewAccount($key)
 {
-	global $_LANG, $template;
+	global $_LANG, $template, $HOSTNAME, $LINK;
 	ConnectDb();
 	$str = "select * from Mtbf_User where (UIS='$key' AND UIA='0')";
 	$Row = FetchDb($str);
+
 	$check = -1;
 	$uname = "";
 	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
@@ -2262,7 +2415,7 @@ function ActivateNewAccount($key)
 
 	if($check == 0)
 	{
-		echo $okicon.$_LANG["Dear"]." ".$uname.",<br/>".$_LANG['Notice']['17']."<a href='http://transport.polimore.com'><br/><br/><br/>".$_LANG["Login"]."</a>";
+		echo $okicon.$_LANG["Dear"]." ".$uname.",<br/>".$_LANG['Notice']['17']."<a href='".$HOSTNAME."'><br/><br/><br/>".$_LANG["Login"]."</a>";
 	}
 	else if($check == 1)
 	{
@@ -2274,23 +2427,25 @@ function ActivateNewAccount($key)
 	}
 }
 
+/*
 function ResetAccountPassword($mail)
 {
-	global $_LANG, $template;
+	global $_LANG, $template, $HOSTNAME, $LINK;
 	ConnectDb();
 	$str = "select * from Mtbf_User where (UIN='$mail')";
 	$Row = FetchDb($str);
+
 	$check = -1;
 	$uname = "";
 	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16"  alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
 	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
 	$returnlink = '<br/><br/><br/><a href="?Passport=OK&LANGUAGE='.$_LANG["Lang"].'">'.$_LANG['ForgotPassword'].'</a>';
 	$udate = date("Y.m.d");
-	if($Row["UIN"] == "")
+	if(isset($Row["UIN"]) && $Row["UIN"] == "")
 	{
 		$check = 0;
 	}
-	else if($Row["UIN"] == $mail)
+	else if(isset($Row["UIN"]) && $Row["UIN"] == $mail)
 	{
 		$check = 1;
 	}
@@ -2338,7 +2493,8 @@ mail($mail, "Hesap Bilgileri", $message,
 	}
 }
 
-function SendToFriend($mailu, $mail,$url)
+
+function SendToFriend($mailu, $mail, $url)
 {
 	global $_LANG;
 	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
@@ -2378,6 +2534,206 @@ mail($mail, "Davetiye", $message,
 . phpversion()
 ."\r\nX-originating-IP: ".$_SERVER["REMOTE_ADDR"]."\r\n");
 
+}
+*/
+
+function SendToFriend($mailu, $mail, $url)
+{
+	global $_LANG, $template, $HOSTNAME;
+	//ConnectDb();
+
+	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br />';
+	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16"  alt="'.$_LANG["Ok"].'" /><br />';
+	$returnlink = '<br /><br /><br /><a href="'.$HOSTNAME.'?Share=OK&LANGUAGE='.$_LANG["Lang"].'">'.$_LANG["Return"].'</a>';
+
+	$extra = $okicon.'<br/ >'.$_LANG['Notice']['27'];
+
+	$subject = "Transport: Arkadaşınız Size Davetiye Gönderdi";
+	$SERVER_NAME = $HOSTNAME;
+	$message = 'Sayın '.$mail.',
+
+Arkadaşınız sizi Taşımacılık Sistemine davet ediyor.
+
+Taşımacılık Sistemi:
+TRANSPORT Türkçe anlamıyla taşımacılık anlamına gelmektedir. Günümüz koşullarında, mevcut internet olanaklarından yararlanarak hem ulaşım hizmeti almak isteyenleri hemde ulaşım hizmeti verenleri aynı ortamda buluşturuyoruz. Bu sayede uzun dönemli veya kısa dönemli taşımacılıkta hızlı ve etkin hizmet ortamı yaratmış olacağız. Boşa geçen araştırma zamanınızı burada değerledirerek taşımacılık hizmet alımlarınıza teklif alabilecek veya verilen tekliflere cevap verebileceksiniz.
+
+Taşımacılık Sistemi iki ana bölümden oluşmaktadır. Birincisi: Ulaşım hizmeti almak isteyenler kişisel olarak organizasyonlarını belirleyip teklif alabilirler. İkincisi: Toplu taşımacılık hizmeti veren kuruluşlar burada bulunan teklifleri değerlendirip cevaplayabilir yada servis verdiği organizasyonları buradan takip ve kontrol edebilir. 
+
+'.$HOSTNAME.'
+
+
+Saygılarımızla,
+
+Polimore Team
+';
+
+	{
+		$ip = $_SERVER["REMOTE_ADDR"];
+		$date = date("Y.m.d H:m:s");
+		//$security = md5($mail.$key);
+
+			$safe_email = $mail; 
+			$safe_your_email = $mailu; 
+			$safe_mailmessage = $message;
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
+			//$safe_message = ($safe_mailmessage);
+			$safe_subject = $subject; 
+		
+			$postmail = new PHPMailer(true);
+			$postmail -> CharSet = 'utf-8';
+			$postmail->isSMTP();
+			$postmail->Host       = 'smtp.gmail.com';
+			$postmail->SMTPAuth   = true;
+			$postmail->Username   = 'ferditekin@gmail.com';
+			$postmail->Password   = 'pdhi hfqw xchi gczv';
+			$postmail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+			$postmail->Port       = 587;
+			$postmail->setFrom('ferditekin@gmail.com', 'Ferdi Tekin');
+			$postmail->addAddress($safe_email); // Add a recipient
+			$postmail->addReplyTo($safe_your_email);
+			$postmail->addBCC("ferditekin@outlook.com"); 
+			$postmail->addCC($safe_your_email);
+			
+			$postmail->isHTML(true);
+			$postmail->Subject = html_entity_decode($safe_subject);
+			$postmail->Body    = $safe_message;
+			$postmail->AltBody = $safe_mailmessage;
+
+			if (!$postmail->send())
+			{
+				return $warningicon.' Üyelik işlemi başarısız oldu!!! <br />'.$returnlink;
+			}
+			else
+			{
+				return $extra.'<br /><br />
+					<span class="blink6">
+					<b>LÜTFEN BEYAN ETTİĞİNİZ E-POSTA ADRESİNİ KONTROL EDİNİNİZ. 
+					İLGİLİ PAYLAŞMA TALEBİNİZ E-POSTA ADRESİNİZE GÖNDERİLMİŞTİR.<br /><br /></b>
+					</span>
+				'.$returnlink.'<br /><br />';
+			}
+	}
+
+}
+
+function ResetAccountPassword($mail)
+{
+	global $_LANG, $template, $HOSTNAME, $LINK;
+	ConnectDb();
+
+	$str = "select * from Mtbf_User where (UIN='$mail')";
+	$Row = FetchDb($str);
+
+	$check = -1;
+	$uname = "";
+	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16"  alt="'.$_LANG["Warning"].'" /><br />';
+	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br />';
+	$returnlink = '<br /><br /><br /><a href="'.$HOSTNAME.'?Passport=OK&amp;LANGUAGE='.$_LANG["Lang"].'">'.$_LANG['ForgotPassword'].'</a>';
+	$udate = date("Y.m.d");
+	if(isset($Row['UIN']) && $Row['UIN'] == "")
+	{
+		$check = 0;
+	}
+	else if(isset($Row['UIN']) && $Row['UIN'] == $mail)
+	{
+		$check = 1;
+	}
+
+
+	
+	if($check == 1)
+	{
+		$security = $Row['UIS'];
+		$activation = $Row['UIA'];
+		$SERVER_NAME = $HOSTNAME;
+
+			if($activation == 0)
+			{
+				$subject = "Transport: Mevcut Kullanıcı Hesabı Aktivasyonu";
+$message = 'Hesabınızı aktive etmek için aşağıdaki doğrulama linkini tıklayın:\n
+\n
+1. Aşama:\n
+'.$HOSTNAME.'?Register=OK&amp;Registered='.$security.'\n
+\n
+2. Aşama.\n
+Transport kullanıcı hesabınız aktif edilmiş olacak.\n
+\n
+\n
+Saygılarımızla,\n
+\n
+Polimore Team\n
+';
+			}
+			else
+			{
+				$key = rand(10000000,99999999);
+				$str = "update Mtbf_User set UIP=password('$key') where (UIN='$mail')";
+				$Row2 = QueryDb($str);
+				echo $okicon.' '.$_LANG['Notice']['20'].'<br /><br /><br />';
+
+				$subject = "Transport: Mevcut Kullanıcı Hesabı Şifre Resetleme";
+$message = 'Sayın '.$Row['UNAME'].' '.$Row['USIRNAME'].',\n
+\n
+Polimore Transport\'u kullandığınız için teşekkür ederiz. Size gönderilmiş olan bu e-posta \'Hesap Bilgilerinizi\' içermektedir, henüz herhangi bir uygulamaya dahil olduğunuzu göstermez. Aktivasyon işlemini tamamladıktan sonra hizmet aldığınız firma ile irtibata geçiniz "(Transport -> Bilgi Değişikliği)". Eğer Transport ağ sistemini kullanarak hizmet vermek istiyorsanız firma hizmet aktivasyonunuz için bizimle irtibata geçmeniz gerekmektedir (Transport -> Destek Merkezi).\n
+\n
+Yeni şifre detaylarınız:\n
+Kullanıcı Adı: '.$Row['UIN'].'\n
+Şifre: '.$key.'\n
+\n
+\n
+Saygılarımızla,\n
+\n
+Polimore Team\n
+';
+			}
+
+			$safe_email = $mail; //$_POST['email'];
+			$safe_mailmessage = $message;
+			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_subject = $subject; //'Refund Üyelik Sistemi'; 
+		
+			$postmail = new PHPMailer(true);
+			$postmail -> CharSet = 'utf-8';
+			$postmail->isSMTP();
+			$postmail->Host       = 'smtp.gmail.com';
+			$postmail->SMTPAuth   = true;
+			$postmail->Username   = 'ferditekin@gmail.com';
+			$postmail->Password   = 'pdhi hfqw xchi gczv';
+			$postmail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+			$postmail->Port       = 587;
+			$postmail->setFrom('ferditekin@gmail.com', 'Ferdi Tekin');
+			$postmail->addAddress($safe_email); // Add a recipient
+			$postmail->addReplyTo('ferditekin@gmail.com');
+			$postmail->addBCC("ferditekin@outlook.com"); 
+			$postmail->addCC("ferditekin@gmail.com");
+			
+			$postmail->isHTML(true);
+			$postmail->Subject = html_entity_decode($safe_subject);
+			$postmail->Body    = $safe_message;
+			$postmail->AltBody = $safe_mailmessage;
+
+			if (!$postmail->send())
+			{
+				if($check == 1)
+				{
+					echo $warningicon.$mail.",".$_LANG['Notice']['10'].$returnlink;
+				}
+				else echo $warningicon.' RESETLEME İŞLEMİ BAŞARISIZ, EMAIL GEÇERSİZ. '.$postmail->ErrorInfo.'<br />'.$returnlink;
+			}
+			else
+			{
+				echo $okicon.'<br />
+					<span class="blink6">
+					<b>LÜTFEN BEYAN ETTİĞİNİZ E-POSTA ADRESİNİ KONTROL EDİNİNİZ. 
+					İLGİLİ ŞİFRE RESETLEME TALEBİNİZ E-POSTA ADRESİNİZE GÖNDERİLMİŞTİR.<br /><br /></b>
+					</span>
+				'.$returnlink.'<br /><br />';
+			}
+	}		
+	else if($check == 0)
+	{
+		echo $warningicon.$_LANG['Notice']['21'].$returnlink;
+	}
 }
 
 function ChangeInformation($mail, $password, $passwordconfirm, $uname, $usirname, $ucompany, $ucompanysite)
@@ -2454,7 +2810,7 @@ function ChangeInformation($mail, $password, $passwordconfirm, $uname, $usirname
 
 function ChangeInformation2($mail, $password, $passwordconfirm, $uname, $usirname, $ucompany, $ucompanysite, $companyaddress, $companytelephone, $companyfaxs, $companybankname, $companybankno, $companytaxsplace, $companytaxsno, $companybillserial, $companybillno)
 {
-	global $_LANG, $_SESSION, $template, $URLPE;
+	global $_LANG, $_SESSION, $template, $URLPE, $HOSTNAME, $LINK;
 	ConnectDb();
 	//$str = "select UIN from Mtbf_User where (UIN='$mail')";
 	//$Row = FetchDb($str);
@@ -2480,7 +2836,7 @@ function ChangeInformation2($mail, $password, $passwordconfirm, $uname, $usirnam
 	{
 		$check = 4;
 	}
-	else if(strlen($password) < 8)
+	else if(strlen($password) < 4)
 	{
 		$check = 5;
 	}
@@ -2938,33 +3294,33 @@ function RecordIDGeneratorDe($SET, $ID)
 	ConnectDb();
 	$YMD = "";
 	if(isset($ID) && $ID >0)
-{
-	if($SET == 'A')
 	{
-		$str = "select * from Transport_Organization where (ID=".$ID.")";
-		$Row = FetchDb($str);
-		$YMD = $Row["Date"]."A"; 
-	}
-	else if($SET == 'B')
-	{
-		$str = "select * from Transport_Vehicle where (ID=".$ID.")";
-		$Row = FetchDb($str);
-		$YMD = $Row["Date"]."B"; 
-	}
-	else if($SET == 'C')
-	{
-		$str = "select * from Transport_Passenger where (ID=".$ID.")";
-		$Row = FetchDb($str);
-		$YMD = $Row["Date"]."C"; 
-	}
-	else if($SET == 'T')
-	{
-		$str = "select * from Transport_Payment where (ID=".$ID.")";
-		$Row = FetchDb($str);
-		$YMD = $Row["PRDate"]."T"; 
-	}
-}	
-else $ID = 0;
+		if($SET == 'A')
+		{
+			$str = "select * from Transport_Organization where (ID=".$ID.")";
+			$Row = FetchDb($str);
+			$YMD = $Row["Date"]."A"; 
+		}
+		else if($SET == 'B')
+		{
+			$str = "select * from Transport_Vehicle where (ID=".$ID.")";
+			$Row = FetchDb($str);
+			$YMD = $Row["Date"]."B"; 
+		}
+		else if($SET == 'C')
+		{
+			$str = "select * from Transport_Passenger where (ID=".$ID.")";
+			$Row = FetchDb($str);
+			$YMD = $Row["Date"]."C"; 
+		}
+		else if($SET == 'T')
+		{
+			$str = "select * from Transport_Payment where (ID=".$ID.")";
+			$Row = FetchDb($str);
+			$YMD = $Row["PRDate"]."T"; 
+		}
+	}	
+	else $ID = 0;
 	
 	$newid = str_replace("-", "", $YMD);
 	$strlen = strlen($ID);
@@ -4273,10 +4629,15 @@ function GetTotalOfCOA($xtree, $xnode, $xtreeorder, $xcoatree, $xcoanode, $xcoao
 						$keyssn .= $ResultAll[$i]["VNumberPlate"];
 						if($keyssn == "")$keyssn = "Belirsiz";
 
-						$COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["In"] += $ResultAll[$i]["VEAmount"];
+						if(isset($ResultAll[$i]["VEAmount"]))$tempvemount = $ResultAll[$i]["VEAmount"]; else $tempvemount = 0;
+						if(isset($COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["In"]));
+						else $COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["In"] = 0;
+
+						if($ResultAll[$i]["CoaTree"] != '' && $ResultAll[$i]["CoaNode"] != '')$COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["In"] += (0 + intval($tempvemount));
 		
-						if($COAAMOUNT3[$keyssn]["_count"] == "")$COAAMOUNT3[$keyssn]["_count"] = 1;
+						if(!isset($COAAMOUNT3[$keyssn]["_count"]))$COAAMOUNT3[$keyssn]["_count"] = 1;
 						else $COAAMOUNT3[$keyssn]["_count"]++; 
+
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["Name"] = $ResultAll[$i]["VNumberPlate"];
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["Sirname"] = $ResultAll[$i]["VDSSN"];
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["PName"] = $ResultAll[$i]["VDName"];
@@ -4294,10 +4655,15 @@ function GetTotalOfCOA($xtree, $xnode, $xtreeorder, $xcoatree, $xcoanode, $xcoao
 						$keyssn .= $ResultAll[$i]["VNumberPlate"];
 						if($keyssn == "")$keyssn = "Belirsiz";
 						
-						$COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["Out"] += $ResultAll[$i]["VEAmount"];
+						if(isset($ResultAll[$i]["VEAmount"]))$tempvemount = $ResultAll[$i]["VEAmount"]; else $tempvemount = 0;
+						if(isset($COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["Out"]));
+						else $COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["Out"] = 0;
+
+						if($ResultAll[$i]["CoaTree"] != '' && $ResultAll[$i]["CoaNode"] != '')$COAAMOUNT1[$ResultAll[$i]["CoaTree"]][$ResultAll[$i]["CoaNode"]]["Out"] += (0 + intval($tempvemount));
 						
-						if($COAAMOUNT3[$keyssn]["_count"] == "")$COAAMOUNT3[$keyssn]["_count"] = 1;
+						if(!isset($COAAMOUNT3[$keyssn]["_count"]))$COAAMOUNT3[$keyssn]["_count"] = 1;
 						else $COAAMOUNT3[$keyssn]["_count"]++; 
+
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["Name"] = $ResultAll[$i]["VNumberPlate"];
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["Sirname"] = $ResultAll[$i]["VDSSN"];
 						$COAAMOUNT3[$keyssn]["Record"][$COAAMOUNT3[$keyssn]["_count"]]["PName"] = $ResultAll[$i]["VDName"];
@@ -4511,16 +4877,25 @@ function GetTotalOfCOA($xtree, $xnode, $xtreeorder, $xcoatree, $xcoanode, $xcoao
 						if(isset($Result2["Number"]))$nodenumber = $Result2["Number"]; else $nodenumber = '';
 						if($nodename != "" && $treename != "")
 						{
-							if($value1["In"] > $value1["Out"])
+							if(isset($value1["In"]) && isset($value1["Out"]) && $value1["In"] > $value1["Out"])
 							{
-								if($COAAMOUNT1[$key][$key1]["Out"] == "")$COAAMOUNT1[$key][$key1]["Out"] = 0;
-								$COAAMOUNT1[$key][$key1]["ExIn"] = ($COAAMOUNT1[$key][$key1]["In"]-$COAAMOUNT1[$key][$key1]["Out"]);
+								if(!isset($COAAMOUNT1[$key][$key1]["Out"]))$COAAMOUNT1[$key][$key1]["Out"] = 0;
+
+								if(isset($COAAMOUNT1[$key][$key1]["Out"])) $tempamountout = intval($COAAMOUNT1[$key][$key1]["Out"]);  else $tempamountout = 0;
+								if(isset($COAAMOUNT1[$key][$key1]["In"])) $tempamountin = intval($COAAMOUNT1[$key][$key1]["In"]);  else $tempamountin = 0;
+
+								$COAAMOUNT1[$key][$key1]["ExIn"] = $tempamountin - $tempamountout;
 								$COAAMOUNT1[$key][$key1]["ExOut"] = 0;
 							}
 							else
 							{
-								if($COAAMOUNT1[$key][$key1]["In"] == "")$COAAMOUNT1[$key][$key1]["In"] = 0;
-								$COAAMOUNT1[$key][$key1]["ExOut"] = ($COAAMOUNT1[$key][$key1]["Out"]-$COAAMOUNT1[$key][$key1]["In"]);
+								if(!isset($COAAMOUNT1[$key][$key1]["In"]))$COAAMOUNT1[$key][$key1]["In"] = 0;
+								
+								if(isset($COAAMOUNT1[$key][$key1]["Out"])) $tempamountout = intval($COAAMOUNT1[$key][$key1]["Out"]);  else $tempamountout = 0;
+								if(isset($COAAMOUNT1[$key][$key1]["In"])) $tempamountin = intval($COAAMOUNT1[$key][$key1]["In"]);  else $tempamountin = 0;
+								
+								//$COAAMOUNT1[$key][$key1]["ExOut"] = intval(($COAAMOUNT1[$key][$key1]["Out"])-intval($COAAMOUNT1[$key][$key1]["In"]));
+								$COAAMOUNT1[$key][$key1]["ExOut"] = $tempamountout - $tempamountin;
 								$COAAMOUNT1[$key][$key1]["ExIn"] = 0;
 							}
 							$COAAMOUNT1[$key][$key1]["TreeName"] = $treename;
@@ -4635,7 +5010,7 @@ function encodeBarcode($urlapp = 3, $urllang = 'tr', $filetype = 'html', $record
 	$file["html"]	= "1";
 	$file["pdf"]	= "2";
 	$file["print"]	= "3";
-	$file["text"]	= "4";
+	$file["xhtml"]	= "4";
 	$file["excel"]	= "5";
 	$file["rss"]	= "6";
 
@@ -4643,6 +5018,7 @@ function encodeBarcode($urlapp = 3, $urllang = 'tr', $filetype = 'html', $record
 	$app["mtbf"]		= "2";
 	$app["transport"]	= "3";
 	$app["news"]		= "4";
+	$app["refund"]		= "5";
 	
 	$record["A"] = "10";
 	$record["ATA+"] = "11";
@@ -4838,6 +5214,62 @@ function decodeBarcode($value)
 	$url["Result1"] = $result2;
 	
 	return $url;
+}
+
+function SendToSupportMessage($supportkey, $ORGID, $UID, $date, $time, $organization, $ip, $name, $sirname, $email, $telephone, $supporttext)
+{
+	global $_LANG, $template, $HOSTNAME, $mysqli;
+
+	$supporttext2 = str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br />", $supporttext);
+	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
+	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
+	//$returnlink = "<br><a href='".$HOSTNAME."?Register=OK&amp;email=".$mail."&amp;emailconfirm=".$emailconfirm."&amp;uname=".$uname."&amp;usirname=".$usirname."'><br /><br />".$_LANG["Return"]."</a>";
+
+	$mailtext = "Sayın ".$name." ".$sirname.",<br /><br />".ConvertMysqlToHtmlDate($date, ".")." tarihinde ".$supportkey." numarasıyla iletmiş olduğunuz mesajınız destek merkezimize ulaşmış bulunmaktadır. Gerekli görüldüğü takdirde size en kısa sürede bilgi verilecektir.<br /><br /> 
+========================================<br />DESTEK MERKEZİ : TRANSPORT<br />MESAJ ID : ".$supportkey."<br />TELEFON : ".$telephone."<br />MESAJ DETAYI :<br />----------------------------------------<br />".$supporttext2."<br />========================================
+<br /><br />Saygılarımızla<br /><br /><br /><br />Support<br />Polimore";
+
+	$message = $mailtext;
+	$safe_email = $email;
+	$safe_mailmessage = $message;
+	$safe_message = $safe_mailmessage;
+	$safe_subject = "Transport: Destek Merkezi (No:".$supportkey.")"; 
+	
+	$postmail = new PHPMailer(true);
+	$postmail -> CharSet = 'utf-8';
+
+	$postmail->isSMTP();
+	$postmail->Host       = 'smtp.gmail.com';
+	$postmail->SMTPAuth   = true;
+	$postmail->Username   = 'ferditekin@gmail.com';
+	$postmail->Password   = 'pdhi hfqw xchi gczv';
+	$postmail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+	$postmail->Port       = 587;
+	$postmail->setFrom('ferditekin@gmail.com', 'Ferdi Tekin');
+	$postmail->addAddress($safe_email);
+	$postmail->addReplyTo('ferditekin@gmail.com');
+	$postmail->addBCC("ferditekin@outlook.com"); 
+	$postmail->addCC("ferditekin@gmail.com");
+			
+	$postmail->isHTML(true);
+	$postmail->Subject = html_entity_decode($safe_subject);
+	$postmail->Body    = $safe_message;
+	$postmail->AltBody = $safe_mailmessage;
+
+	//return $safe_message;
+	if (!$postmail->send())
+	{
+		return $warningicon.' Destek merkezi mesajınız başarısız oldu!!!<br />Lütfen TEKRAR deneyiniz. ';
+	}
+	else
+	{
+		return $okicon.'<br />
+		<span class="blink6">
+		<b>LÜTFEN E-POSTA ADRESİNİ KONTROL EDİNİNİZ. 
+		İLGİLİ DESTEK TALEBİNİZ E-POSTA ADRESİNİZE GÖNDERİLMİŞTİR.<br /><br /></b>
+		</span>
+		<br /><br />';
+	}
 }
 
 function strip_html_tags($text)

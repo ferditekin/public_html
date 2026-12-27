@@ -37,7 +37,7 @@
 				$Result = QueryDb($str);
 
 				print "<table cellpadding='0' width='100%'><tr><td>";
-				print "<fieldset><legend><strong><img src='".$template."list_users.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon Listesi</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."list_users.gif' width='16' height='16' border='0' align='absmiddle'> Organizasyon Listesi</strong></legend>";
 
 				print "\n\t<table align='center' cellpadding='0' cellspacing='1' border='0' width='100%'>";
 				print "\n\t\t<tr>";
@@ -80,17 +80,17 @@
 					print "\n\t\t\t<td class='".$temclass."'>".$Row->OState."</td>";
 					print "\n\t\t\t<td class='".$temclass."'>".$Row->OCity."</td>";
 					print "\n\t\t\t<td class='".$temclass."'>".$Row->OTelephone."</td>";
-					if($Row->ODescription != "")print "\n\t\t\t<td class='".$temclass."' align='center'>"."<img src='".$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->ODescription."' title='".$Row->ODescription."' />"."</td>";
-					else print "\n\t\t\t<td class='".$temclass."' align='center'>"."<img src='".$template."info.disabled.gif' width='16' height='16' border='0' alt='".$Row->ODescription."' title='".$Row->ODescription."' />"."</td>";
-					print "\n\t\t\t<td class='".$temclass."' align='center'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->OrganizationName."' alt='Sil &gt;&gt; ".$Row->OrganizationName."'></a></td>";
-					print "\n\t\t\t<td class='".$temclass."' align='center'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 301)."&EDIT=OK&ID=".$Row->ID."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0'  title='Düzenle &gt;&gt; ".$Row->OrganizationName."' alt='Düzenle &gt;&gt; ".$Row->OrganizationName."'></a></td>";
+					if($Row->ODescription != "")print "\n\t\t\t<td class='".$temclass."' align='center'>"."<img src='".$HOSTNAME.$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->ODescription."' title='".$Row->ODescription."' />"."</td>";
+					else print "\n\t\t\t<td class='".$temclass."' align='center'>"."<img src='".$HOSTNAME.$template."info.disabled.gif' width='16' height='16' border='0' alt='".$Row->ODescription."' title='".$Row->ODescription."' />"."</td>";
+					print "\n\t\t\t<td class='".$temclass."' align='center'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$HOSTNAME.$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->OrganizationName."' alt='Sil &gt;&gt; ".$Row->OrganizationName."'></a></td>";
+					print "\n\t\t\t<td class='".$temclass."' align='center'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 301)."&EDIT=OK&ID=".$Row->ID."'><img src='".$HOSTNAME.$template."layout_edit.gif' width='16' height='16' border='0'  title='Düzenle &gt;&gt; ".$Row->OrganizationName."' alt='Düzenle &gt;&gt; ".$Row->OrganizationName."'></a></td>";
 					print "\n\t\t</tr>";
 					$MTBF2 += 1;
 				}
 				
 				$MTBF = $MTBF2;
 				echo "<tr><td colspan='14' class='tdtree1' align='center'>Toplam Organizasyon Sayısı = ".$MTBF." <br/>";
-				print "<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excellist", $URLPE["PageId"])."&COMPONENT=ORGANIZATION'><img src='".$template."page_white_excel.gif' width='16' height='16' border='0' title='Organizasyon Tanımları >> Excel' alt='Organizasyon Tanımları >> Excel' ></a>";
+				print "<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excellist", $URLPE["PageId"])."&COMPONENT=ORGANIZATION'><img src='".$HOSTNAME.$template."page_white_excel.gif' width='16' height='16' border='0' title='Organizasyon Tanımları >> Excel' alt='Organizasyon Tanımları >> Excel' ></a>";
 				echo "</td></tr>";
 				print "\n</table>";
 				print "</fieldset>";

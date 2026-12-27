@@ -646,7 +646,7 @@ if($COUNT == 0 AND $coacontrol
 )
 { // first bill order form
 ?>
-<form action="<?php echo 'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&EDIT=OK&ID='.$_GET["ID"]; ?>#MESSAGE" method="POST" name="bill.l.1" id="bill.1.1">
+<form action="<?php echo $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&EDIT=OK&ID='.$_GET["ID"]; ?>#MESSAGE" method="post" name="bill.l.1" id="bill.1.1">
       <table width="100%" border="0" cellpadding="0" cellspacing="0" >
         <tr> 
           <td> 
@@ -982,7 +982,7 @@ else if($coacontrol)
 								else
 								{
 									$detaylibilgi = "Açıklama: ".$Result4[0]["PDescription"]." \nÖdemeyi Yapan: ".$bname." ".$bsirname." \nHesap Planı: ".$Result4[0]["TreeName"]." \nHesap Türü: ".$Result4[0]["NodeName"]." \nOnay No: ".$Result4[0]["PNo"];
-									$taksittables .= "<td align='right' class='td4' colspan='3'><img src='".$template."page_white_text.gif' title='".$detaylibilgi."' alt='".$detaylibilgi."' /></td>";
+									$taksittables .= "<td align='right' class='td4' colspan='3'><img src='".$HOSTNAME.$template."page_white_text.gif' title='".$detaylibilgi."' alt='".$detaylibilgi."' /></td>";
 								}
 								if(!$Result4[0]["PCheck"])
 								{
@@ -1000,13 +1000,13 @@ else if($coacontrol)
 										
 										$taksittables .= "<td align='center' class='td4'>";
 										$taksittables .= "<table border='0' cellpadding='0' cellspacing='0'><tr><td>";
-										$taksittables .= "<form style='margin: 0px;' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.1' id='bill.1.1'>";
+										$taksittables .= "<form style='margin: 0px;' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.1' id='bill.1.1'>";
 										$taksittables .= "<input name='taksitiptal' type='submit' value='İşlem\n İptal' />";
 										$taksittables .= "<input name='passengerid' type='hidden' value='".$_GET["ID"]."' />";
 										$taksittables .= "<input name='paymentid' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "</form>";
 										$taksittables .= "</td><td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1014,7 +1014,7 @@ else if($coacontrol)
 										$taksittables .= "<input name='odememakbuzu' type='submit' value='Tahsilat\n Fişi' /></form>";
 										$taksittables .= "</td>";
 										$taksittables .= "<td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1022,7 +1022,7 @@ else if($coacontrol)
 										$taksittables .= "<input name='odememakbuzu' type='submit' value='Mahsup\n Fişi' /></form>";
 										$taksittables .= "</td>";
 										$taksittables .= "<td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1036,13 +1036,13 @@ else if($coacontrol)
 									{
 										$taksittables .= "<td align='center' class='td4'>";
 										$taksittables .= "<table border='0' cellpadding='0' cellspacing='0'><tr><td>";
-										$taksittables .= "<form style='margin: 0px;' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.1' id='bill.1.1'>";
+										$taksittables .= "<form style='margin: 0px;' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.1' id='bill.1.1'>";
 										$taksittables .= "<input name='taksitiptal' type='submit' value='İşlem\n İptal' />";
 										$taksittables .= "<input name='passengerid' type='hidden' value='".$_GET["ID"]."' />";
 										$taksittables .= "<input name='paymentid' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "</form>";
 										$taksittables .= "</td><td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1050,7 +1050,7 @@ else if($coacontrol)
 										$taksittables .= "<input name='odememakbuzu' type='submit' value='Tahsilat\n Fişi' /></form>";
 										$taksittables .= "</td>";
 										$taksittables .= "<td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1058,7 +1058,7 @@ else if($coacontrol)
 										$taksittables .= "<input name='odememakbuzu' type='submit' value='Mahsup\n Fişi' /></form>";
 										$taksittables .= "</td>";
 										$taksittables .= "<td>";
-										$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+										$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 										$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[0]["ID"]."' />";
 										$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[0]["PassengerID"]."' />";
 										$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1161,7 +1161,7 @@ else if($coacontrol)
 									else
 									{
 										$detaylibilgi = "Açıklama: ".$Result4[$i]["PDescription"]." \nÖdemeyi Yapan: ".$bname." ".$bsirname." \nHesap Planı: ".$Result4[$i]["TreeName"]." \nHesap Türü: ".$Result4[$i]["NodeName"]." \nOnay No: ".$Result4[$i]["PNo"];
-										if($Result4[$i]["PCheck"] == 1 || $Result4[$i]["PCancel"] == 1)$taksittables .= "<td align='right' class='td4' colspan='3'><img src='".$template."page_white_text.gif' title='".$detaylibilgi."' alt='".$detaylibilgi."' /></td>";
+										if($Result4[$i]["PCheck"] == 1 || $Result4[$i]["PCancel"] == 1)$taksittables .= "<td align='right' class='td4' colspan='3'><img src='".$HOSTNAME.$template."page_white_text.gif' title='".$detaylibilgi."' alt='".$detaylibilgi."' /></td>";
 										else $taksittables .= "<td align='right' class='td4' colspan='3'> </td>";
 									}
 									if($Result4[$i]["PCheck"] == 1 || $Result4[$i]["PCancel"] == 1)
@@ -1185,13 +1185,13 @@ else if($coacontrol)
 												{
 													$taksittables .= "<td align='center' class='td4'>";
 													$taksittables .= "<table border='0' cellpadding='0' cellspacing='0'><tr><td>";
-													$taksittables .= "<form style='margin: 0px;' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.1' id='bill.1.1'>";
+													$taksittables .= "<form style='margin: 0px;' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.1' id='bill.1.1'>";
 													$taksittables .= "<input name='taksitiptal' type='submit' value='İşlem\n İptal' />";
 													$taksittables .= "<input name='passengerid' type='hidden' value='".$_GET["ID"]."' />";
 													$taksittables .= "<input name='paymentid' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "</form>";
 													$taksittables .= "</td><td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1199,7 +1199,7 @@ else if($coacontrol)
 													$taksittables .= "<input name='odememakbuzu' type='submit' value='Tahsilat\n Fişi' /></form>";
 													$taksittables .= "</td>";
 													$taksittables .= "<td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1207,7 +1207,7 @@ else if($coacontrol)
 													$taksittables .= "<input name='odememakbuzu' type='submit' value='Mahsup\n Fişi' /></form>";
 													$taksittables .= "</td>";
 													$taksittables .= "<td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1221,13 +1221,13 @@ else if($coacontrol)
 												{
 													$taksittables .= "<td align='center' class='td4'>";
 													$taksittables .= "<table border='0' cellpadding='0' cellspacing='0'><tr><td>";
-													$taksittables .= "<form style='margin: 0px;' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.1' id='bill.1.1'>";
+													$taksittables .= "<form style='margin: 0px;' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&DELETE=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.1' id='bill.1.1'>";
 													$taksittables .= "<input name='taksitiptal' type='submit' value='İşlem\n İptal' />";
 													$taksittables .= "<input name='passengerid' type='hidden' value='".$_GET["ID"]."' />";
 													$taksittables .= "<input name='paymentid' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "</form>";
 													$taksittables .= "</td><td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1235,7 +1235,7 @@ else if($coacontrol)
 													$taksittables .= "<input name='odememakbuzu' type='submit' value='Tahsilat\n Fişi' /></form>";
 													$taksittables .= "</td>";
 													$taksittables .= "<td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"])."&COA1=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1243,7 +1243,7 @@ else if($coacontrol)
 													$taksittables .= "<input name='odememakbuzu' type='submit' value='Mahsup\n Fişi' /></form>";
 													$taksittables .= "</td>";
 													$taksittables .= "<td>";
-													$taksittables .= "<form style='margin: 0px;' target='_blank' action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='POST' name='bill.l.6' id='bill.1.6'>";
+													$taksittables .= "<form style='margin: 0px;' target='_blank' action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA2=OK&EDIT=OK&ID=".$_GET["ID"]."' method='post' name='bill.l.6' id='bill.1.6'>";
 													$taksittables .= "<input name='PaymentID' type='hidden' value='".$Result4[$i]["ID"]."' />";
 													$taksittables .= "<input name='PassengerID' type='hidden' value='".$Result4[$i]["PassengerID"]."' />";
 													$taksittables .= "<input name='TAHSILATMAKBUZU' type='hidden' value='OK' />";
@@ -1430,7 +1430,7 @@ else if($coacontrol)
 								
 								if($billcancel == 0)
 								{
-									$BillCancel = '<form action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&EDIT=OK&ID='.$_GET["ID"].'&PID='.$Result4[0]["PassengerID"].'#MESSAGE" method="POST" name="bill.l.1" id="bill.1.1">';
+									$BillCancel = '<form action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&EDIT=OK&ID='.$_GET["ID"].'&PID='.$Result4[0]["PassengerID"].'#MESSAGE" method="post" name="bill.l.1" id="bill.1.1">';
 									$BillCancel .= "<input name='BillCancel' type='submit' value='Taksitleri İptal Et' />";
 									$BillCancel .= '</form>';
 								}
@@ -1439,48 +1439,48 @@ else if($coacontrol)
 								{
 									if($_SESSION["ORGID"] == "9")$disabled="disabled";
 									else $disabled = "";
-									$coaform3 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA3=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform3 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA3=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform3 .= "<input name='BillContract' type='submit' value='Sözleşmesi Hazırla' ".$disabled."/>";
 									$coaform3 .= '</form>';
 								}
 								
 								if($Result4[0]["PCheck"] && (!$Result4[1]["PCheck"] && !$Result4[1]["PCancel"]) && $Result4[0]["PRType"] == "Senet")
 								{
-									$coaform4 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "blank", $URLPE["PageId"]).'&COA4=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform4 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "blank", $URLPE["PageId"]).'&COA4=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform4 .= "<input name='BillPayment' type='submit' value='Senet Ödeme Planı Hazırla' />";
 									$coaform4 .= '</form>';
 								}
 
 								if($Result4[0]["PCheck"] && (!$Result4[1]["PCheck"] && !$Result4[1]["PCancel"]) && $Result4[0]["PRType"] == "Mailorder")
 								{
-									$coaform5 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA5=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform5 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA5=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform5 .= "<input name='BillCreditCard' type='submit' value='Mailorder Ödeme Planı Hazırla' />";
 									$coaform5 .= '</form>';
 								}
 								
 								if($Result4[0]["PCheck"] && (!$Result4[1]["PCheck"] && !$Result4[1]["PCancel"]) && $Result4[0]["PRType"] == "Nakit")
 								{
-									$coaform4 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA4=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform4 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA4=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform4 .= "<input name='BillCreditCard' type='submit' value='Nakit Ödeme Planı Hazırla' />";
 									$coaform4 .= '</form>';
 								}
 								
 								if($Result4[0]["PCheck"] && (!$Result4[1]["PCheck"] && !$Result4[1]["PCancel"]) && $Result4[0]["PRType"] == "Kredi Kartı")
 								{
-									$coaform5 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA5=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform5 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA5=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform5 .= "<input name='BillCreditCard' type='submit' value='Kredi Kartı Ödeme Planı Hazırla' />";
 									$coaform5 .= '</form>';
 								}
 
 								if(($Result4[0]["PCheck"] || $Result4[0]["PCancel"]) && ($Result4[0]["PRType"] == "Kredi Kartı" || $Result4[0]["PRType"] == "Mailorder"))
 								{
-									$coaform6 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA8=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform6 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA8=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform6 .= "<input name='BillCreditCard' type='submit' value='Ödeme Planı Örneği' />";
 									$coaform6 .= '</form>';
 								}
 								else if (($Result4[0]["PCheck"] || $Result4[0]["PCancel"]))
 								{
-									$coaform6 = '<form target="_blank" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA6=OK&EDIT=OK&ID='.$_GET["ID"].'" method="POST" name="bill.l.1" id="bill.1.1">';
+									$coaform6 = '<form target="_blank" action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA6=OK&EDIT=OK&ID='.$_GET["ID"].'" method="post" name="bill.l.1" id="bill.1.1">';
 									$coaform6 .= "<input name='BillCreditCard' type='submit' value='Ödeme Planı Örneği' />";
 									$coaform6 .= '</form>';
 								}
@@ -1510,7 +1510,7 @@ else if($coacontrol)
 	
 	if($pesinattables1["OK"])
 	{
-		print "<form action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&ID=".$_GET["ID"]."#MESSAGE' method='POST' name='bill.l.1.1' id='bill.1.1.1'>";	
+		print "<form action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&ID=".$_GET["ID"]."#MESSAGE' method='post' name='bill.l.1.1' id='bill.1.1.1'>";	
 		print "<fieldset><legend><strong>Bekleyen İşlem (Peşinat)</strong></legend>";
 		print "<table width='100%'><tr>";
 		print "<td colspan='3'><h2>Ödeme Tutarı: ".$pesinattables1["PPayment"]." ".$_LANG["MoneyUnit"]."</h2></td></tr><tr>";
@@ -1543,7 +1543,7 @@ else if($coacontrol)
 	}
 	else if($pesinattables2["OK"])
 	{
-		print "<form action='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&ID=".$_GET["ID"]."#MESSAGE' method='POST' name='bill.l.1.1.".$i."' id='bill.1.1.1.".$i."'>";
+		print "<form action='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&COA=OK&EDIT=OK&ID=".$_GET["ID"]."#MESSAGE' method='post' name='bill.l.1.1.".$i."' id='bill.1.1.1.".$i."'>";
 		print "<fieldset><legend><strong>Bekleyen İşlem (".$pesinattables2["PNo"].". Taksit)</strong></legend>";
 		print "<table width='100%'><tr>";
 		print "<td colspan='3'><h2>Ödenecek Tutar: ".$pesinattables2["PPayment"]." ".$_LANG["MoneyUnit"]."</h2></td></tr><tr>";

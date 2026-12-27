@@ -124,7 +124,7 @@ OR $_SESSION["USERLEVEL"] == "All+Management")
 		print "<table cellpadding='0' cellpadding='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong> Kar/Zarar Similasyonu</strong></legend>";
 		
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table cellpadding='0' cellpadding='0' width='100%'>";
 		
 		print "<tr>";
@@ -251,7 +251,7 @@ OR $_SESSION["USERLEVEL"] == "All+Management")
 		if(isset($_POST["QueryHeader"]) && $_POST["QueryHeader"] != "")$QueryHeader = $_POST["QueryHeader"];
 		else $QueryHeader = "Kar/Zarar Similasyonu";
 		
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
 		print "<fieldset><legend><strong> ".$QueryHeader."</strong></legend>";
 
@@ -601,7 +601,7 @@ OR $_SESSION["USERLEVEL"] == "All+Management")
 		print "<table width='100%'>";
 		print '<tr>';
 		print '<td align="center" colspan="5" class="td1">';
-		print '<form method="POST">';
+		print '<form method="post">';
 
 		$temp = $_POST["Shema"];
 		foreach ( $temp as $postitem )
@@ -632,7 +632,7 @@ OR $_SESSION["USERLEVEL"] == "All+Management")
 		if(isset($_POST["QueryHeader"]) && $_POST["QueryHeader"] != "")$QueryHeader = $_POST["QueryHeader"];
 		else $QueryHeader = "Kar/Zarar Similasyonu";
 		
-		print '<form method="POST">';
+		print '<form method="post">';
 		print "<table cellpadding='0' width='100%' cellspacing='0'><tr><td>";
 		print "<fieldset><legend><strong> ".$QueryHeader."</strong></legend>";
 

@@ -325,9 +325,9 @@
 			<td>';			
 	
 		print "<table width='100%' cellpadding='0' cellspacing='0'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Org. Araç Yolcu Raporu</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> Org. Araç Yolcu Raporu</strong></legend>";
 		
-		print '<form target="_blank" method="POST">';
+		print '<form target="_blank" method="post">';
 		print "<table width='100%' cellpadding='0' cellspacing='1'><tr>";
 		print "<td>";
 		print 'Şema Seçimi:<br/><select name="Shema[]" size="5" multiple>';
@@ -615,7 +615,7 @@
 		if($_POST["QueryHeader"] != "")$QueryHeader = $_POST["QueryHeader"];
 		else $QueryHeader = "Yolcu Raporu";
 		print "<table width='100%' cellpadding='0' cellspacing='0'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."report_magnify.gif' width='16' height='16' border='0' align='absmiddle'> ".$QueryHeader."</strong></legend>";
 		print "<table width='100%' cellpadding='0' cellspacing='1'><thead><tr>";
 		
 		if($PostField[0] == 0)
@@ -1000,7 +1000,7 @@
 				}
 			}
 			
-			$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]];
+			if(isset($_POST["YY".$FieldList[$i]["FieldName"]]))$temp2 = $_POST["YY".$FieldList[$i]["FieldName"]]; else $temp2 = '';
 			if($temp2 != "")
 			{
 				$ytemp = $_POST["Y".$FieldList[$i]["FieldName"]];
@@ -1052,7 +1052,7 @@
 					if($where != "")$where2 = $where." AND ";
 					else $where2 = "";
 					
-					$query = "SELECT Node, ".$querystar." 
+					$query = "SELECT * 
 							FROM ".$Transport_Passenger." 
 							WHERE ((Tree='".$value."' OR Tree='".(-1*$value)."') AND  ".$where2." `Lock` >= 0 ) ";
 					$ResultList = FetchDb2($query);

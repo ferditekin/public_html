@@ -3,6 +3,7 @@
 	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	global $URLPE, $template;
+	//echo ' burası '; exit();
 ?>
 <?php
 if(isset($_GET['Registered']))
@@ -32,7 +33,7 @@ else if( isset($_POST['submit']))
 			<table align="center" class="FormWhite">
 			  <tr>
 				<td> <fieldset>
-				  <legend><strong><img title="'.$_LANG["SignUp"].'" src="'.$template.'lock_add.gif" width="16" height="16" alt="'.$_LANG["SignUp"].'" align="absmiddle"/> 
+				  <legend><strong><imgl title="'.$_LANG["SignUp"].'" src="'.$template.'lock_add.gif" width="16" height="16" alt="'.$_LANG["SignUp"].'" align="absmiddle"/> 
 				  '.$_LANG["SignUp"].'</strong></legend>
 		';
 		echo '<br/><table width="100%" border="0" align="center"><tr><td align="center">';

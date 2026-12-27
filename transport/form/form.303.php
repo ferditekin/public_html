@@ -19,7 +19,7 @@ if($_SESSION["USRID"] == $_SESSION["ORGID"] && $_SESSION["ORGID"]>0)
 <form name="form1" id="form1" method="post">
         <table cellpadding="0" width="100%"><tr><td valign="top">
 		<fieldset><legend><strong>			
-			<img src="<?php print $template; ?>coins_add.gif" width="16" height="16" title="Yeni Hesap Planı Ekle" alt="Yeni Hesap Planı Ekle" align="absmiddle" /> Yeni Hesap Planı Ekle</strong></legend>
+			<img src="<?php print $HOSTNAME.$template; ?>coins_add.gif" width="16" height="16" title="Yeni Hesap Planı Ekle" alt="Yeni Hesap Planı Ekle" align="absmiddle" /> Yeni Hesap Planı Ekle</strong></legend>
 		<table width="100%" border="0" cellpadding="0" cellspacing="0" >
           <tr> 
                   <td colspan="2" > 
@@ -58,8 +58,8 @@ if($_SESSION["USRID"] == $_SESSION["ORGID"] && $_SESSION["ORGID"]>0)
 			}
 			
 			$style = "";
-			$successtreeicon = '<br/><img src="'.$template.'coins_add.gif" width="16" height="16" alt"'.$_LANG['Success'].'" align="absmiddle" /><br/>';
-			$warningtreeicon = '<br/><img src="'.$template.'coins_delete.gif" width="16" height="16" alt"'.$_LANG['Warning'].'" align="absmiddle" /><br/>';
+			$successtreeicon = '<br/><img src="'.$HOSTNAME.$template.'coins_add.gif" width="16" height="16" alt"'.$_LANG['Success'].'" align="absmiddle" /><br/>';
+			$warningtreeicon = '<br/><img src="'.$HOSTNAME.$template.'coins_delete.gif" width="16" height="16" alt"'.$_LANG['Warning'].'" align="absmiddle" /><br/>';
 			if(isset($check1))
 			{
 				 if($check1 != 1) $style = "class='attension1'";
@@ -113,7 +113,7 @@ if($_SESSION["USRID"] == $_SESSION["ORGID"] && $_SESSION["ORGID"]>0)
       <form name="form2" id="form2" method="post">
 	  <table cellpadding="0" width="100%" ><tr><td>
 	  <fieldset><legend><strong>			
-			<img src="<?php print $template ?>coins.gif" width="16" height="16" title="<?php echo "Hesap Planı Seç veya Sil"; ?>" alt="<?php echo "Hesap Planı Seç veya Sil"; ?>" align="absmiddle" /> <?php echo "Hesap Planı Seç veya Sil"; ?></strong></legend>
+			<img src="<?php print $HOSTNAME.$template ?>coins.gif" width="16" height="16" title="<?php echo "Hesap Planı Seç veya Sil"; ?>" alt="<?php echo "Hesap Planı Seç veya Sil"; ?>" align="absmiddle" /> <?php echo "Hesap Planı Seç veya Sil"; ?></strong></legend>
         <table width="100%" border="0" cellpadding="0" cellspacing="0" >
           <tr> 
             <td colspan="2"> 
@@ -197,7 +197,7 @@ if((isset($_POST["Submit3"]) AND isset($_POST["SelectTreeBox"])) OR isset($_POST
 <form name="form3" id="form3" method="post">
 <table cellpadding="0" width="100%" ><tr><td>
 	  <fieldset>
-              <legend><strong><img src="<?php print $template; ?>coins_add.2.gif" width="16" height="16" title="<?php echo "Hesap Planına Alt Hesap Planı Ekle/Değiştir/Sil"; ?>" alt="<?php echo "Hesap Planına Alt Hesap Planı Ekle/Değiştir/Sil"; ?>" align="absmiddle" /> 
+              <legend><strong><img src="<?php print $HOSTNAME.$template; ?>coins_add.2.gif" width="16" height="16" title="<?php echo "Hesap Planına Alt Hesap Planı Ekle/Değiştir/Sil"; ?>" alt="<?php echo "Hesap Planına Alt Hesap Planı Ekle/Değiştir/Sil"; ?>" align="absmiddle" /> 
               <?php echo "Hesap Planına Alt Hesap Planı Ekle/Değiştir/Sil"; ?></strong></legend>
         <table width="100%" border="0" cellpadding="0" cellspacing="0">
           <tr> 
@@ -239,6 +239,8 @@ if((isset($_POST["Submit3"]) AND isset($_POST["SelectTreeBox"])) OR isset($_POST
 			$str = "select * from Transport_COA where (Name!='".$_POST["SelectTreeBox"]."' AND Name='".$_POST["AddNode"]."' AND (Tree = '".$_POST["SelectTreeBox"]."' OR Tree = '".(-1)*$_POST["SelectTreeBox"]."') AND User='".$_SESSION["USRID"]."')";
 			$Row = FetchDb($str);
 
+			if(isset($Row["Name"]) != '')$tempname = $Row["Name"]; else $tempname =  '';
+
 			$strcount = substr_count($_POST["AddNode"], " ");
 			$strlen = strlen($_POST["AddNode"]);
 
@@ -247,7 +249,7 @@ if((isset($_POST["Submit3"]) AND isset($_POST["SelectTreeBox"])) OR isset($_POST
 				$message = "Alt hesap adı boş geçilemez. Lütfen yeniden deneyiniz.";
 				$check = 0;
 			}		
-			else if($Row["Name"] != $_POST["AddNode"])
+			else if( $tempname != $_POST["AddNode"])
 			{
 				$str = "select * from Transport_COA where (Node='".$_POST["SelectTreeNodeBox"]."' AND  User='".$_SESSION["USRID"]."')";
 				$RowOld = FetchDb($str);
@@ -315,7 +317,9 @@ if((isset($_POST["Submit3"]) AND isset($_POST["SelectTreeBox"])) OR isset($_POST
 				$str1 = "select * from Transport_COA where (Root='".$_POST["SelectTreeNodeBox"]."' AND User='".$_SESSION["USRID"]."')";
 				$Row2 = FetchDb($str1);
 
-				if($Row2['Root'] != $_POST["SelectTreeNodeBox"])
+				if(isset($Row["Root"]) != '')$temproot = $Row["Root"]; else $temproot =  '';
+
+				if($temproot != $_POST["SelectTreeNodeBox"])
 				{
 					$str = "delete from Transport_COA where ((Node='".$_POST["SelectTreeNodeBox"]."' OR Tree='".-$_POST["SelectTreeNodeBox"]."' OR Tree='".$_POST["SelectTreeNodeBox"]."') AND User='".$_SESSION["USRID"]."')";
 					$Result = QueryDb($str);
@@ -481,7 +485,7 @@ if((isset($_POST["Submit3"]) || isset($_POST["Submit4"]) || isset($_POST["Submit
 			}
 			
 			print "<table cellpadding='0' width='100%'><tr><td>";
-			print "<fieldset><legend><strong><img src='".$template."coins.gif' width='16' height='16' border='0' title='".$TREENAME["Name"]." Hesap Planı' alt='".$TREENAME["Name"]." Hesap Planı' align='absmiddle'> ".$TREENAME["Name"]." Hesap Planı</strong></legend>";
+			print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."coins.gif' width='16' height='16' border='0' title='".$TREENAME["Name"]." Hesap Planı' alt='".$TREENAME["Name"]." Hesap Planı' align='absmiddle'> ".$TREENAME["Name"]." Hesap Planı</strong></legend>";
 			
 			print "<table border='0' cellpadding='0' cellspacing='0'>";
 			print "<tr>";

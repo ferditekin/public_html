@@ -24,7 +24,12 @@
 					$securityok = 4;
 					session_destroy();
 					$extra = "login.php"; //echo " burası 2.0 "; exit();
-					if($tempbasecontrol != ""){session_register("BASECONTROL"); $_SESSION["BASECONTROL"] = $tempbasecontrol;}
+					if($tempbasecontrol != "")
+					{
+						session_start();
+						//session_register("BASECONTROL"); 
+						$_SESSION["BASECONTROL"] = $tempbasecontrol;
+					}
 				}
 			}
 	}

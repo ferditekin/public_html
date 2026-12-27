@@ -39,7 +39,7 @@
 			{
 				$str = "select * from Mtbf_User where (ORGID=0 AND UCOMPANY = '".$_SESSION["ORGID"]."') order by UNAME";
 				$Result = QueryDb($str);
-				print "<fieldset><legend><strong><img src='".$template."status_offline.gif' width='16' height='16' border='0' align='absmiddle'> Personel Kabul</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."status_offline.gif' width='16' height='16' border='0' align='absmiddle'> Personel Kabul</strong></legend>";
 				print "\n\t<table align='center' cellpadding='0' cellspacing='1' border='0' width='100%'>";
 				print "\n\t\t<tr>";
 				print "\n\t\t\t<th class='tdtree1'>Adı Soyadı</th>";

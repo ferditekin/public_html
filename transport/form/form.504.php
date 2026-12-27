@@ -71,7 +71,7 @@
 				$str = "select * from Mtbf_User where (ORGID='".$_SESSION["ORGID"]."') order by UNAME";
 				
 				$Result = QueryDb($str);
-				print "<fieldset><legend><strong><img src='".$template."tree_component.gif' width='16' height='16' border='0' align='absmiddle'> Şema Taşıma İşlemi</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."tree_component.gif' width='16' height='16' border='0' align='absmiddle'> Şema Taşıma İşlemi</strong></legend>";
 
 				print "\n\t<table align='center' cellpadding='0' cellspacing='1' border='0' width='100%'>";
 				print "\n\t\t<tr>";
@@ -99,8 +99,8 @@
 							  </tr>
 							</table>
 							</td>';
-					print "\n\t\t\t<td class='td4' align='center'><img src='".$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->UIN."' title='".$Row->UIN."' /></td>";
-					print "\n\t\t\t<td class='td1' align='center'><img src='".$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->UILA."' title='".$Row->UILA."' /></td>";
+					print "\n\t\t\t<td class='td4' align='center'><img src='".$HOSTNAME.$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->UIN."' title='".$Row->UIN."' /></td>";
+					print "\n\t\t\t<td class='td1' align='center'><img src='".$HOSTNAME.$template."info.enabled.gif' width='16' height='16' border='0' alt='".$Row->UILA."' title='".$Row->UILA."' /></td>";
 
 					
 					$TempTree = SelectUserTreeBox("usertree", $Row->UID);

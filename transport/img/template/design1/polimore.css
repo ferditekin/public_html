@@ -1,3 +1,11 @@
+@MEDIA print
+{
+ html, body 
+ {
+  display: none; 
+ }
+}
+
 fieldset 
 {
 	-moz-border-radius: 5px 5px 5px 5px;
@@ -142,7 +150,7 @@ width: 953px;
 ; text-shadow:2px 2px 2px #c1c1c1 }
 .table_a_rthv2
 {
-//background-image: url("hv.2.gif");
+/*background-image: url("hv.2.gif");*/
 background-repeat: repeat-x;
 height: 0px;
 width: 953px;
@@ -155,7 +163,7 @@ height: 60px;
 ; text-shadow:2px 2px 2px #c1c1c1 }
 .table_a_rthl2
 {
-//background-image: url("hl.2.gif");
+/*background-image: url("hl.2.gif");*/
 background-repeat: no-repeat;
 height: 0px;
 ; text-shadow:2px 2px 2px #c1c1c1 }
@@ -296,11 +304,11 @@ text-decoration: none;
 .AraBaslik1 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; background-color: #aecbe7; color: #666666; text-indent: 5px; border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; text-shadow:2px 2px 2px #c1c1c1 }
 .AraBaslik2 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold; background-color: #c0d8ef; color: #777777; border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; text-shadow:2px 2px 2px #c1c1c1 }
 .Yazi1 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; color: #333333; background-color: #FFFFFF; ; text-shadow:2px 2px 2px #c1c1c1 }
-//.Button1 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #666699; height: 25px; background-color: #FFFFFF;  border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; text-shadow:2px 2px 2px #c1c1c1 }
-//.Button2 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; background-color: #E9E9E9; color: #000000; border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px ; margin-top: 3px; margin-right: 3px; margin-bottom: 3px; margin-left: 3px; text-shadow:2px 2px 2px #c1c1c1 }
+/* .Button1 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #666699; height: 25px; background-color: #FFFFFF;  border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; text-shadow:2px 2px 2px #c1c1c1 } */
+/* .Button2 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; background-color: #E9E9E9; color: #000000; border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px ; margin-top: 3px; margin-right: 3px; margin-bottom: 3px; margin-left: 3px; text-shadow:2px 2px 2px #c1c1c1 } */
 .Degisken { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold; background-color: #EEEEEE; color: #000000; border-style: groove; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; text-shadow:2px 2px 2px #c1c1c1 }
 .back {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold; color: #003399; background-color: #999999; border-color: #FFFFFF black black #FFFFFF; border-style: groove; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; text-shadow:2px 2px 2px #c1c1c1 }
-.//FlatButton { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #0066CC; border-style: none; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px; background-color: #E4E4E4; text-shadow:2px 2px 2px #c1c1c1 }
+/* .FlatButton { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; color: #0066CC; border-style: none; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px; background-color: #E4E4E4; text-shadow:2px 2px 2px #c1c1c1 } */
 .SectionLink {  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; color: #333333; border-color: #FFFFFF black black #FFFFFF; border-style: none; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; text-shadow:2px 2px 2px #c1c1c1 }
 .SubSectionLink { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10px; font-weight: bold; text-transform: capitalize; color: #666666; text-shadow:2px 2px 2px #c1c1c1 }
 .AraBaslik11 { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; background-color: #AAAAAA; color: #333333; border-style: groove; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px ; text-shadow:2px 2px 2px #c1c1c1 }

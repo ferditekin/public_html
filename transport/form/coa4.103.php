@@ -365,8 +365,8 @@ else if($coacontrol)
 <head>
   <meta content="text/html; charset=utf-8" http-equiv="content-type">
   <title>Print | Taşımacılık Sistemi</title>
-  <link href="img/template/design1/favicon.ico" rel="shortcut icon" />
-  <link type="text/css" href="img/template/design1/polimore.css" rel="stylesheet" />
+  <link href="<?php echo $HOSTNAME; ?>img/template/design1/favicon.ico" rel="shortcut icon" />
+  <link type="text/css" href="<?php echo $HOSTNAME; ?>img/template/design1/polimore.css" rel="stylesheet" />
 </head>
 <body >
 						<?php
@@ -400,8 +400,8 @@ else if($coacontrol)
 								}
 								if($addr != "")$addr .= "<br/>";
 								
-								$companytaxslogo = $template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
-								$companyetaxslogo = $template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
+								$companytaxslogo = $HOSTNAME.$template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
+								$companyetaxslogo = $HOSTNAME.$template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
 								if(file_exists($companytaxslogo))
 								{
 									$taxslogo = '<img style="border: 0px solid;" alt="Taxs" title="Taxs" src="'.$companytaxslogo.'">';

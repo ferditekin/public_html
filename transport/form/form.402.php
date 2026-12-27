@@ -37,7 +37,7 @@
 				$Result = QueryDb($str);
 
 				print "<table cellpadding='0' width='100%'><tr><td>";
-				print "<fieldset><legend><strong><img src='".$template."car.gif' width='16' height='16' border='0' align='absmiddle'> Araç Listesi</strong></legend>";
+				print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."car.gif' width='16' height='16' border='0' align='absmiddle'> Araç Listesi</strong></legend>";
 				print "\n\t<table align='center' cellpadding='0' cellspacing='0' border='0' width='100%'>";
 				print "\n\t\t<tr>";
 				print "\n\t\t\t<th class='tdtree1'>Plaka No</th>";
@@ -77,16 +77,16 @@
 					print "\n\t\t\t<td class='$temclass'>".$Row->VDependent."</td>";
 					print "\n\t\t\t<td class='$temclass'>".$Row->VMark."</td>";			
 					print "\n\t\t\t<td class='$temclass'>".$Row->VCapacity1." + ".$Row->VCapacity2."</td>";
-					if($Row->VDescription != "")print "\n\t\t\t<td class='".$temclass."' align='center'><img src='".$template."info.enabled.gif' width='16' height='16' border='0' title='".$Row->VDescription."' alt='".$Row->VDescription."' /></td>";
-					else print "\n\t\t\t<td class='".$temclass."' align='center'><img src='".$template."info.disabled.gif' width='16' height='16' border='0' title='".$Row->VDescription."' alt='".$Row->VDescription."' /></td>";
-					print "\n\t\t\t<td class='$temclass'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->VNumberPlate."' alt='Sil &gt;&gt; ".$Row->VNumberPlate."'></a></td>";
-					print "\n\t\t\t<td class='$temclass'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 302)."&EDIT=OK&ID=".$Row->ID."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row->VNumberPlate."' alt='Düzenle &gt;&gt; ".$Row->VNumberPlate."'></a></td>";
+					if($Row->VDescription != "")print "\n\t\t\t<td class='".$temclass."' align='center'><img src='".$HOSTNAME.$template."info.enabled.gif' width='16' height='16' border='0' title='".$Row->VDescription."' alt='".$Row->VDescription."' /></td>";
+					else print "\n\t\t\t<td class='".$temclass."' align='center'><img src='".$HOSTNAME.$template."info.disabled.gif' width='16' height='16' border='0' title='".$Row->VDescription."' alt='".$Row->VDescription."' /></td>";
+					print "\n\t\t\t<td class='$temclass'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&DELETE=OK&ID=".$Row->ID."'><img src='".$HOSTNAME.$template."layout_delete.gif' width='16' height='16' border='0' title='Sil &gt;&gt; ".$Row->VNumberPlate."' alt='Sil &gt;&gt; ".$Row->VNumberPlate."'></a></td>";
+					print "\n\t\t\t<td class='$temclass'><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 302)."&EDIT=OK&ID=".$Row->ID."'><img src='".$HOSTNAME.$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row->VNumberPlate."' alt='Düzenle &gt;&gt; ".$Row->VNumberPlate."'></a></td>";
 					print "\n\t\t</tr>";
 					$MTBF2 += 1;
 				}
 				$MTBF = $MTBF2;
 				echo "<tr><th colspan='14' class='tdtree1'>Toplam Araç Sayısı = ".$MTBF." <br/>";
-				print "<a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excellist", $URLPE["PageId"])."&USERID=".$_SESSION['USRID']."&COMPONENT=VEHICLE'><img src='".$template."page_white_excel.gif' width='16' height='16' border='0' title='Araç Tanımları >> Excel' alt='Araç Tanımları >> Excel' ></a>";
+				print "<a target='_blank' href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excellist", $URLPE["PageId"])."&USERID=".$_SESSION['USRID']."&COMPONENT=VEHICLE'><img src='".$HOSTNAME.$template."page_white_excel.gif' width='16' height='16' border='0' title='Araç Tanımları >> Excel' alt='Araç Tanımları >> Excel' ></a>";
 				echo "</th></tr>";
 				print "\n</table>";
 

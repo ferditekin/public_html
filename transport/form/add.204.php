@@ -25,8 +25,8 @@ function setCities(chooser)
 </script>
 
 <?php
-	$check0 = '<img src="'.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
   if(isset($_POST['tree']))$temptree = $_POST['tree']; else $temptree = '';
   if(isset($_POST['tree0']))$temptree2 = $_POST['tree0']; else $temptree2 = '';
 	if(isset($_POST['node']))$tempnode = $_POST['node']; else $tempnode = '';
@@ -61,7 +61,7 @@ function setCities(chooser)
 			
 			$querymoveO =
 						'UPDATE Transport_Organization set  
-						 Tree="'.((-1) * $temptree).'" , Node="'.$temptree.'"
+						 Tree="'.((-1) * $temptree).'" , Node="'.$tempnode.'"
 						 where USERID="'.$_SESSION['USRID'].'" AND
 						 Tree="'.((-1) * $temptree2).'" AND Node="'.$tempnode2.'"
 						 ';
@@ -102,7 +102,7 @@ function setCities(chooser)
                           <tr>
                           <td>
                           <?php if($error == 1){ ?>
-                          <form method="POST">
+                          <form method="post">
                           		<input name="tree" type="hidden" value="<?php if(isset($_POST["tree0"]))echo $_POST["tree0"];  ?>" />
                                 <input name="node" type="hidden" value="<?php if(isset($_POST["node0"]))echo $_POST["node0"];  ?>" />
                                 <input name="VALIDATE" type="hidden" id="VALIDATE" value="<?php print $URLPE["PageId"]; ?>" />

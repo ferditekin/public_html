@@ -27,7 +27,7 @@ function decodeUrlAttribute($name = "P", $value = 0)
 	$filetype[1] = "html";
 	$filetype[2] = "pdf";
 	$filetype[3] = "print";
-	$filetype[4] = "text";
+	$filetype[4] = "xhtml";
 	$filetype[5] = "excel";
 	$filetype[6] = "rss";
 	$filetype[7] = "invoice";
@@ -38,6 +38,7 @@ function decodeUrlAttribute($name = "P", $value = 0)
 	$app[2] = "mtbf";
 	$app[3] = "transport";
 	$app[4] = "news";
+	$app[5] = "refund";
 
 
 	if($name == "P")
@@ -88,7 +89,7 @@ function encodeUrlAttribute($name = "P", $urlapp = '3', $urllang = 'tr', $urlfil
 	$file["html"]	= "1";
 	$file["pdf"]	= "2";
 	$file["print"]	= "3";
-	$file["text"]	= "4";
+	$file["xhtml"]	= "4";
 	$file["excel"]	= "5";
 	$file["rss"]	= "6";
 	$file["invoice"]= "7";
@@ -99,6 +100,7 @@ function encodeUrlAttribute($name = "P", $urlapp = '3', $urllang = 'tr', $urlfil
 	$app["mtbf"]		= "2";
 	$app["transport"]	= "3";
 	$app["news"]		= "4";
+	$app["refund"]		= "5";
 
 	//if($name == "P")
 	{
@@ -113,8 +115,11 @@ function encodeUrlAttribute($name = "P", $urlapp = '3', $urllang = 'tr', $urlfil
 	}
 	
 	global $WEB;
+
 	$File = strtolower($WEB[$urllang][$url["PageId"]]["Title"]);
-	if($File != "")$File = "&F=".str_replace(" ", ".", $File).".html";
+	$File = mb_convert_case($File, MB_CASE_LOWER, 'UTF-8');
+	$File = strtr($File, array('ç'=>'c','ğ'=>'g','ı'=>'i','ö'=>'o','ş'=>'s','ü'=>'u'));
+	if($File != "")$File = "&amp;F=".str_replace(" ", ".", $File).".xhtml";
 
 	if($name == "")
 	{
@@ -123,6 +128,7 @@ function encodeUrlAttribute($name = "P", $urlapp = '3', $urllang = 'tr', $urlfil
 	}
 	else $result = $name."=".$url["Application"].$url["Language"].$url["FileType"].$url["PageId"];
 	
+	$result = str_replace("&", "&amp;", $result);
 	return $result.$File;
 }
 

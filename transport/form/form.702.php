@@ -122,8 +122,8 @@ else if(isset($_GET["DID"]))
 					else $Sub = $ResultM[$i]["Subject"];
 					echo '<td>'.$Sub.'</td>';
 					echo '<td>'.ConvertMysqlToHtmlDate($ResultM[$i]["MDate"], ".").' '.$ResultM[$i]["MTime"].'</td>';
-					echo '<td><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&DID='.$ResultM[$i]["ID"].'"><img src="'.$template.'16-em-cross.gif" width="16" height="16" border="0" alt="Sil >> '.$QMessage.'" title="Sil >> '.$QMessage.'"></a></td>';
-					echo '<td><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&MID='.$ResultM[$i]["ID"].'"><img src="'.$template.'newspaper_go.gif" width="16" height="16" border="0" alt="Oku >> '.$QMessage.'" title="Oku >> '.$QMessage.'"></a></td>';
+					echo '<td><a href="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&DID='.$ResultM[$i]["ID"].'"><img src="'.$HOSTNAME.$template.'16-em-cross.gif" width="16" height="16" border="0" alt="Sil >> '.$QMessage.'" title="Sil >> '.$QMessage.'"></a></td>';
+					echo '<td><a href="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&MID='.$ResultM[$i]["ID"].'"><img src="'.$HOSTNAME.$template.'newspaper_go.gif" width="16" height="16" border="0" alt="Oku >> '.$QMessage.'" title="Oku >> '.$QMessage.'"></a></td>';
 					echo '</tr>';
 					$i++;
 			  }

@@ -1880,12 +1880,12 @@ Polimore Team\n
 	{
 		$ip = $_SERVER["REMOTE_ADDR"];
 		$date = date("Y.m.d H:m:s");
-		$security = md5($mail.$key);
+		//$security = md5($mail.$key);
 
 			$safe_email = $mail; 
 			$safe_your_email = $mailu; 
 			$safe_mailmessage = $message;
-			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
 			$safe_subject = $subject; 
 		
 			$postmail = new PHPMailer(true);
@@ -1910,7 +1910,7 @@ Polimore Team\n
 
 			if (!$postmail->send())
 			{
-				return $warningicon.' Üyelik işlemi başarısız oldu!!! <br />'.$returnlink;
+				return $warningicon.' Davetiye işlemi başarısız oldu!!! <br />'.$returnlink;
 			}
 			else
 			{
@@ -4064,7 +4064,7 @@ function SendToSupportMessage($supportkey, $ORGID, $UID, $date, $time, $organiza
 	$postmail->Host       = 'smtp.gmail.com';
 	$postmail->SMTPAuth   = true;
 	$postmail->Username   = 'ferditekin@gmail.com';
-	$postmail->Password   = 'ushh qxkr dkgq mwea';
+	$postmail->Password   = 'pdhi hfqw xchi gczv';
 	$postmail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 	$postmail->Port       = 587;
 	$postmail->setFrom('ferditekin@gmail.com', 'Ferdi Tekin');

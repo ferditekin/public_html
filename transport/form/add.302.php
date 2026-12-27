@@ -136,7 +136,7 @@
                             <td>
 							
 							<?php if($error != 0){ ?>
-							<form method="POST">
+							<form method="post">
                             <input name="record" type="hidden" id="record" value="<?php echo $_POST["record"]; ?>" />
                             <?php 
 								$excluded = ["node", "SAVE", "SAVEAS"];

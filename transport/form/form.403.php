@@ -100,9 +100,9 @@
 			<td>';			
 	
 		print "<table cellpadding='0'  width='100%'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."money.gif' width='16' height='16' border='0' align='absmiddle'> Nakit Akışı Parametreleri</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."money.gif' width='16' height='16' border='0' align='absmiddle'> Nakit Akışı Parametreleri</strong></legend>";
 		
-		print '<form action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "blank", $URLPE["PageId"]).'" target="_blank" method="POST">';
+		print '<form action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "blank", $URLPE["PageId"]).'" target="_blank" method="post">';
 		print "<table  width='100%'><tr>";
 		print "<td>";
 		print 'Şema Seçimi:<br/><select name="Shema[]" size="5" multiple>';
@@ -211,7 +211,7 @@
 		
 		//NAKIT AKISI SORGUSU BEGIN
 		print "<table cellpadding='0' width='100%'><tr><td>";
-		print "<fieldset><legend><strong><img src='".$template."money.gif' width='16' height='16' border='0' align='absmiddle'> Nakit Akışı Listesi</strong></legend>";
+		print "<fieldset><legend><strong><img src='".$HOSTNAME.$template."money.gif' width='16' height='16' border='0' align='absmiddle'> Nakit Akışı Listesi</strong></legend>";
 		print '<table width="100%"><thead><tr>';
 		print '<th class="td1"><strong>Referans No</strong></th>';
 		print '<th class="td1"><strong>Ödemeyi Yapan</strong></th>';

@@ -5,8 +5,8 @@
 	require_once("include/libsql.php");
 ?>
 <?php
-	$check0 = '<img src="img/16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="img/16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
 
 	$message = "Devam etmek için bir sonraki açamaya geçebilirsiniz.";
 	$error = 0;
@@ -157,7 +157,7 @@
                         <br/> 
                         <table border="0" cellspacing="1" cellpadding="1">
                           <tr> 
-                            <td> <form method="POST">
+                            <td> <form method="post">
                                 <input name="record" type="hidden" id="record" value="Edit" />
                                 <?php 
                                   $inputs = '';
@@ -194,7 +194,7 @@
 							$_POST["record"] = "Edit";
 						  }
 						  ?>
-                              <form method="POST">
+                              <form method="post">
                                 <?php 
 						  	print $inputs;
 						  ?>

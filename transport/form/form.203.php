@@ -3,7 +3,7 @@
 	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	require_once("include/libsql.php");
-	global $template;
+	global $template, $HOSTNAME;
 ?>
 <script type="text/javascript" >
 <?php
@@ -61,8 +61,8 @@ if((isset($_GET["MOVE"]) && isset($_GET["ID"])))
 ?>
 
 <?php
-	$check0 = '<img src="'.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
 
 	$message = "Devam etmek için bir sonraki aşamaya geçebilirsiniz.";
 	$error = 0;
@@ -524,7 +524,7 @@ else $request_uri = "";
 							$record = "MoveAs";
 						  }
 						  ?>
-                              <form method="POST">
+                              <form method="post">
                           <?php 
 						  	//print $inputs;
 						  ?>

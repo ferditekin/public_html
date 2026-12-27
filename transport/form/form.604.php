@@ -1,6 +1,6 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	require_once("include/libsql.php");
 ?>
@@ -14,17 +14,22 @@
 				print "<table cellpadding='0' cellspacing='0' width='100%'><tr><td>";
 				print "<fieldset><legend><strong> ".$WEB[$URLPE["Language"]][$WEB[$URLPE["Language"]][$URLPE["PageId"]]["Root"]]["Title"]." &gt;&gt; ".$WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]."</strong></legend>";
 
+				print "İçeri aktarılacak olan dosya uzantısı <strong>'.CSV'</strong> ve içeriği CSV formatına uygun olmalıdır. 
+				EXCEL dosyanızı 'CSV' formatında farklı kaydederken alan ayıracı olarak ';' kullanınız, metinler için herhangi bir ayıraç kullanmayınız.<br/><br/>
+				İçeri aktarım sırasında satırlarda görünen renkler, ilgili satırın aktarıma uygun olup olmadığını göstermektedir.<br/><br/>
+				Satır Renkleri:<br/>
+				* [ GREEN ] Aktarıma <strong>UYGUN</strong>.<br>
+				* [ KIRMIZI ] Aktarıma <strong>UYGUN DEĞİL</strong>. Bu satır mevcut araç tanımlarınız arasında var.<br/>";
 				print
 				'
 					<form enctype="multipart/form-data" 
-					  action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'" method="post">
+					  action="'.$HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'" method="post">
 					  <input type="hidden" name="MAX_FILE_SIZE" value="2000000" />
 					  <table width="600">
 					  <tr>
 					  <td>Dosya adı:</td>
-					  <td><input type="file" name="file" /></td>
+					  <td colspan=><input type="file" name="xml_file" /></td>
 					  <td><input type="submit" value="Organizasyon Tanımlarını İçeri Aktar" /><input name="VALIDATE" type="hidden" id="VALIDATE" value="'.$URLPE["PageId"].'" /></td>
-					  
 					  </tr>
 					  </table>
 					  </form>

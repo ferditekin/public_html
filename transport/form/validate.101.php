@@ -25,8 +25,8 @@ function setCities(chooser)
 </script>
 
 <?php
-	$check0 = '<img src="img/16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="img/16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
 
 	$message = "Devam etmek için bir sonraki aşamaya geçebilirsiniz.";
 	$error = 0;
@@ -200,7 +200,7 @@ function setCities(chooser)
                         </table>
                         <br/> <table border="0" cellspacing="1" cellpadding="1">
                           <tr> 
-                            <td> <form method="post">
+                            <td> <form name="validate101_1" id="validate101_1" method="post">
                                 <input name="record" type="hidden" id="record" value="Edit" />
                                 <?php 
                                   $inputs = '';
@@ -237,7 +237,7 @@ function setCities(chooser)
                               $_POST["record"] = "Edit";
                               }
                               ?>
-                              <form method="post">
+                              <form name="validate101_2" id="validate101_2" method="post">
                               <?php 
                                 print $inputs;
                               ?>
@@ -259,7 +259,7 @@ function setCities(chooser)
                               </form></td>
                             <?php } ?>
                             <?php if($_POST["recordid"] != 0 && $error == 0){ ?>
-                            <td> <form method="post">
+                            <td> <form name="validate101_3" id="validate101_3" method="post">
                                 <?php 
 						  	print $inputs;
 						  ?>

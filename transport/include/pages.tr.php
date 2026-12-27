@@ -152,25 +152,25 @@ $WEB["tr"][203]["Icon"] = "arac.".rand(1,4).".17x16.gif";
 $WEB["tr"][203]["Text"][0] = "Yolcu ekle ana sayfası.";
 $WEB["tr"][203]["Text"][1] = "Yolcu ekle ana sayfası.";
 
-$WEB["tr"][204]["Name"] = "Org. Arac Yolcu Taşı";
-$WEB["tr"][204]["Title"] = "Org. Arac Yolcu Taşı";
+$WEB["tr"][204]["Name"] = "Org Arac Yolcu Taşı";
+$WEB["tr"][204]["Title"] = "Org Arac Yolcu Taşı";
 $WEB["tr"][204]["Root"] = 2;
 $WEB["tr"][204]["Node"] = 204;
 $WEB["tr"][204]["Order"] = 4;
 $WEB["tr"][204]["Type"] = "Form";
 $WEB["tr"][204]["Icon"] = "arac.".rand(1,4).".17x16.gif";
-$WEB["tr"][204]["Text"][0] = "Org. Arac Yolcu Taşı ana sayfası.";
-$WEB["tr"][204]["Text"][1] = "Org. Arac Yolcu Taşı ana sayfası.";
+$WEB["tr"][204]["Text"][0] = "Org Arac Yolcu Taşı ana sayfası.";
+$WEB["tr"][204]["Text"][1] = "Org Arac Yolcu Taşı ana sayfası.";
 
-$WEB["tr"][205]["Name"] = "Org. Arac Yolcu kopyala";
-$WEB["tr"][205]["Title"] = "Org. Arac Yolcu kopyala";
+$WEB["tr"][205]["Name"] = "Org Arac Yolcu kopyala";
+$WEB["tr"][205]["Title"] = "Org Arac Yolcu kopyala";
 $WEB["tr"][205]["Root"] = 2;
 $WEB["tr"][205]["Node"] = 205;
 $WEB["tr"][205]["Order"] = 5;
 $WEB["tr"][205]["Type"] = "Form";
 $WEB["tr"][205]["Icon"] = "arac.".rand(1,4).".17x16.gif";
-$WEB["tr"][205]["Text"][0] = "Org. Arac Yolcu kopyala ana sayfası.";
-$WEB["tr"][205]["Text"][1] = "Org. Arac Yolcu kopyala ana sayfası.";
+$WEB["tr"][205]["Text"][0] = "Org Arac Yolcu kopyala ana sayfası.";
+$WEB["tr"][205]["Text"][1] = "Org Arac Yolcu kopyala ana sayfası.";
 
 $WEB["tr"][301]["Name"] = "Organizasyon";
 $WEB["tr"][301]["Title"] = "Organizasyon";
@@ -342,15 +342,15 @@ $WEB["tr"][603]["Icon"] = "arac.".rand(1,4).".17x16.gif";
 $WEB["tr"][603]["Text"][0] = "Yolcu ana sayfası.";
 $WEB["tr"][603]["Text"][1] = "Yolcu ana sayfası.";
 
-$WEB["tr"][604]["Name"] = "Organizasyon Tanımları";
-$WEB["tr"][604]["Title"] = "Organizasyon Tanımları";
+$WEB["tr"][604]["Name"] = "Organizasyon Tanımları CSV";
+$WEB["tr"][604]["Title"] = "Organizasyon Tanımları CSV";
 $WEB["tr"][604]["Root"] = 6;
 $WEB["tr"][604]["Node"] = 604;
 $WEB["tr"][604]["Order"] = 4;
 $WEB["tr"][604]["Type"] = "Form";
 $WEB["tr"][604]["Icon"] = "arac.".rand(1,4).".17x16.gif";
-$WEB["tr"][604]["Text"][0] = "Organizasyon Tanımları ana sayfası.";
-$WEB["tr"][604]["Text"][1] = "Organizasyon Tanımları ana sayfası.";
+$WEB["tr"][604]["Text"][0] = "Organizasyon Tanımları CSV ana sayfası.";
+$WEB["tr"][604]["Text"][1] = "Organizasyon Tanımları CSV ana sayfası.";
 
 $WEB["tr"][605]["Name"] = "Araç Tanımları";
 $WEB["tr"][605]["Title"] = "Araç Tanımları";
@@ -372,15 +372,15 @@ $WEB["tr"][606]["Icon"] = "arac.".rand(1,4).".17x16.gif";
 $WEB["tr"][606]["Text"][0] = "Araç Tanımları CSV ana sayfası.";
 $WEB["tr"][606]["Text"][1] = "Araç Tanımları CSV ana sayfası.";
 
-$WEB["tr"][607]["Name"] = "Şema Org. Araç CSV";
-$WEB["tr"][607]["Title"] = "Şema Org. Araç CSV";
+$WEB["tr"][607]["Name"] = "Araç CSV";
+$WEB["tr"][607]["Title"] = "Araç CSV";
 $WEB["tr"][607]["Root"] = 6;
 $WEB["tr"][607]["Node"] = 607;
 $WEB["tr"][607]["Order"] = 7;
 $WEB["tr"][607]["Type"] = "Form";
 $WEB["tr"][607]["Icon"] = "arac.".rand(1,4).".17x16.gif";
-$WEB["tr"][607]["Text"][0] = "Şema Org. Araç CSV ana sayfası.";
-$WEB["tr"][607]["Text"][1] = "Şema Org. Araç CSV ana sayfası.";
+$WEB["tr"][607]["Text"][0] = "Araç CSV ana sayfası.";
+$WEB["tr"][607]["Text"][1] = "Araç CSV ana sayfası.";
 
 $WEB["tr"][701]["Name"] = "Yeni Mesaj";
 $WEB["tr"][701]["Title"] = "Yeni Mesaj";
@@ -462,15 +462,15 @@ $WEB["tr"][804]["Icon"] = "arac.".rand(1,4).".17x16.gif";
 $WEB["tr"][804]["Text"][0] = "Yolcu ana sayfası.";
 $WEB["tr"][804]["Text"][1] = "Yolcu ana sayfası.";
 
-$WEB["tr"][805]["Name"] = "Org. Araç Yolcu";
-$WEB["tr"][805]["Title"] = "Org. Araç Yolcu";
+$WEB["tr"][805]["Name"] = "Org Araç Yolcu";
+$WEB["tr"][805]["Title"] = "Org Araç Yolcu";
 $WEB["tr"][805]["Root"] = 8;
 $WEB["tr"][805]["Node"] = 805;
 $WEB["tr"][805]["Order"] = 5;
 $WEB["tr"][805]["Type"] = "Form";
 $WEB["tr"][805]["Icon"] = "arac.".rand(1,4).".17x16.gif";
-$WEB["tr"][805]["Text"][0] = "Org. Araç Yolcu ana sayfası.";
-$WEB["tr"][805]["Text"][1] = "Org. Araç Yolcu ana sayfası.";
+$WEB["tr"][805]["Text"][0] = "Org Araç Yolcu ana sayfası.";
+$WEB["tr"][805]["Text"][1] = "Org Araç Yolcu ana sayfası.";
 
 $WEB["tr"][806]["Name"] = "Hesap Planları";
 $WEB["tr"][806]["Title"] = "Hesap Planları";

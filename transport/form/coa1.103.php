@@ -109,7 +109,7 @@ if($ResultV["PName"] != "" || $ResultV["PSirname"] != "")$ordered = $ResultV["PN
 $numberssn = $ResultV["PSSN"];
 $description = $ResultVE["PDescription"];
 $description1 = $ResultVE["PName"]." ".$ResultVE["PSirname"];
-if($ResultOrg["OrganizationName"] != "")$description2 = $ResultOrg["OrganizationName"]." ".$ResultOrg["ORoute"];
+if(isset($ResultOrg["OrganizationName"]) && $ResultOrg["OrganizationName"] != "")$description2 = $ResultOrg["OrganizationName"]." ".$ResultOrg["ORoute"];
 else $description2 = "";
 if($ResultVE["POrder"] == 0)$description3 = "Peşinat tutarı, ";
 else $description3 = $ResultVE["POrder"].". Taksit ödemesi, ";
@@ -124,8 +124,8 @@ $money = DoubleToTaxs($totalamount, $taxs);
 $username = $ResultU["UNAME"]." ".$ResultU["USIRNAME"];
 $company = $ResultO["UCOMPANY"]."<br/>".$ResultO["CompanyAddress"]."<br/>Tel: ".$ResultO["CompanyTelephone"]." Faks: ".$ResultO["CompanyFaxs"]."<br/>".$ResultO["CompanyTaxsPlace"]." : ".$ResultO["CompanyTaxsNo"];
 if($ResultO["UCOMPANYSITE"])$company .= "<br/>".$ResultO["UCOMPANYSITE"];
-$companytaxslogo = $template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
-$companyetaxslogo = $template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
+$companytaxslogo = $HOSTNAME.$template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
+$companyetaxslogo = $HOSTNAME.$template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
 if(file_exists($companytaxslogo))
 {
 	$taxslogo = '<img style="border: 0px solid;" alt="Taxs" title="Taxs" src="'.$companytaxslogo.'" align="middle">';

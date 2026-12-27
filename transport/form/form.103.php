@@ -23,11 +23,21 @@ window.onload = function ()
 		$RID="";
 		if(isset($_POST["recordid"]))
 		{
-			if($_POST["recordid"] != 0)
+			if($_POST["recordid"] != 0 && $_POST["recordid"] != '' && $_POST["recordid"] != '0000000000')
 			{
 				$EDIT = 1;
 				$RID = $_POST["recordid"];
 			}
+			else
+      {
+          $_POST["recordid"] = 0;
+          $recordid = 0;
+      } 
+		}
+		else
+		{
+			$_POST["recordid"] = 0;
+      $recordid = 0;
 		}
 
 		  if(isset($_GET["EDIT"]) && (isset($_GET["ID"]) || isset($_GET["COPYID"])))
@@ -141,6 +151,7 @@ window.onload = function ()
       {
         $cache = $_SESSION["CACHE"];
         extract($cache, EXTR_SKIP);
+        //extract($cache);
         $record = "New";
         $recordid = "0";
       }
@@ -149,6 +160,7 @@ window.onload = function ()
 	  {
 			$cache = $_POST;
 			extract($cache, EXTR_SKIP);
+      //extract($cache);
 	  }
 
 
@@ -159,7 +171,7 @@ else $request_uri = "";
 
       <table width="100%" border="0" cellpadding="0" cellspacing="0" >
         <tr> 
-          <td> <form name="placeholder" id="placeholder" method="post">
+          <td> <form name="form103_1" id="form103_1" method="post">
               <fieldset>
               <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; "; if($EDIT == 1)echo "Düzenle ".RecordIDGeneratorDe("C", $RID); else echo "Yeni"; ?></strong></legend>
                
@@ -417,12 +429,12 @@ else $request_uri = "";
                             </tr>
                             <tr> 
                               <td>Başlangıç Tarihi</td>
-                              <td> <input id="popup_container" name="gfdate" type="text" value="<?php if(isset($gfdate))echo $gfdate; ?>" /> 
+                              <td> <input id="popup_container" name="gfdate" type="text" value="<?php if(isset($gfdate) && $gfdate != '')echo $gfdate; else echo date('d.m.Y'); ?>" /> 
                               </td>
                             </tr>
                             <tr> 
                               <td>Bitiş Tarihi</td>
-                              <td><input id="popup_container2" name="gsdate" type="text" maxlength="10"  value="<?php if(isset($gsdate))echo $gsdate; ?>" /></td>
+                              <td><input id="popup_container2" name="gsdate" type="text" maxlength="10"  value="<?php if(isset($gsdate) && $gsdate != '')echo $gsdate; else echo date('d.m.Y'); ?>" /></td>
                             </tr>
                             <tr> 
                               <td colspan="2">Pts 
@@ -493,11 +505,11 @@ else $request_uri = "";
                             </tr>
                             <tr> 
                               <td>Başlangıç Tarihi</td>
-                              <td><input name="rfdate" type="text" id="popup_container3" maxlength="10"  value="<?php if(isset($rfdate))echo $rfdate; ?>" /></td>
+                              <td><input name="rfdate" type="text" id="popup_container3" maxlength="10"  value="<?php if(isset($rfdate) && $rfdate != '')echo $rfdate; else echo date('d.m.Y'); ?>" /></td>
                             </tr>
                             <tr> 
                               <td>Bitiş Tarihi</td>
-                              <td><input name="rsdate" type="text" id="popup_container4" maxlength="10"  value="<?php if(isset($rsdate))echo $rsdate; ?>" /></td>
+                              <td><input name="rsdate" type="text" id="popup_container4" maxlength="10"  value="<?php if(isset($rsdate) && $rsdate != '')echo $rsdate; else echo date('d.m.Y'); ?>" /></td>
                             </tr>
                             <tr> 
                               <td colspan="2">Pts 

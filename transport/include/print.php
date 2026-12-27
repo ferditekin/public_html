@@ -1,24 +1,42 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
-?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html lang="<?php print $DOCTYPELang; ?>" dir="<?php print $DOCTYPEDir; ?>" xmlns="http://www.w3.org/1999/xhtml">
-<html>
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
+?><?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html version="-//W3C//DTD XHTML 1.1//EN" 
+lang="<?php echo $DOCTYPELang; ?>" 
+dir="<?php echo $DOCTYPEDir; ?>" 
+xml:lang="<?php echo $DOCTYPELang; ?>" 
+xmlns="http://www.w3.org/1999/xhtml" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.w3.org/1999/xhtml http://www.w3.org/MarkUp/SCHEMA/xhtml11.xsd" 
+>
 <head>
-  <meta content="text/html; charset=utf-8" http-equiv="content-type">
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
   <title><?php print $_LANG["Print"]." | ".$page["Title"]; ?></title>
-  <meta name="keywords" content="<?php print $page["Key"]; ?>" />
-  <meta name="description" content="<?php print $page["Description"]; ?>" />
+  <meta name="keywords" content="<?php
+   $fromtemp = array('/  /', '/\t/', '/\n/');
+   $totemp = array('', '', '');
+   $pagekeys1 = (preg_replace($fromtemp, $totemp, $page["Key"]));
+   echo $pagekeys1;
+   ?>" />
+  <meta name="description" content="<?php
+   $fromtemp = array('/  /', '/\t/', '/\n/');
+   $totemp = array('', '', '');
+   $pagekeys2 = (preg_replace($fromtemp, $totemp, $page["Description"]));
+   echo $pagekeys2;
+  ?>" />
   <meta name="copyright" content="&copy; <?php print date("Y"); ?> Polimore" />
   <meta name="pragma" content="no-cache">
   <meta http-equiv="cache-control" content="no-cache">
   <meta http-equiv="expires" content="<?php echo date("D, d M Y H:m:s \G\M\T"); ?>" />
   <meta name="date" content="<?php echo date("Y-m-d\TH:m:s")."+0100"; ?>" />
-  <link href="<?php print $template; ?>favicon.ico" rel="shortcut icon" />
-  <link type="text/css" href="<?php print $template; ?>polimore.css" rel="stylesheet" />
+  <link type="image/x-icon" href="<?php print $HOSTNAME.$template; ?>favicon.ico" rel="shortcut icon" />
+  <link type="text/css" href="<?php print $HOSTNAME.$template; ?>polimore.print.css" rel="stylesheet" />
+  <link rel="canonical" href="<?php echo $HOSTNAME.$_LANG['Canonical']; ?>" />
 <?php
-if($_GET["SESSION"] == "CLOSE")
+if(isset($_GET["SESSION"]) == "CLOSE")
 {
 	if(isset($_SESSION["USRID"]) OR isset($_SESSION["USRNM"]))
 	{
@@ -96,8 +114,52 @@ if(isset($_SESSION["USRID"]))
     <tr>
       <td></td>
       <td>
-      <hr size='1' noshade='noshade' /><a href="#" onclick="window.print();return false;"><img src="<?php print $template; ?>printer.gif" border="0" align="right" /></a><a href="javascript:history.back(1);"><img src="<?php print $template; ?>16-arrow-left.gif" border="0" align="right" /></a>
-      <img src="<?php print $template; $timeblock = substr("".time()."",0,8); $_SESSION["BASECONTROLBARCODE".$timeblock] = true; ?>PolimoreBarcodeImage.php?code=<?php print encodeUrlAttribute("", $URLPE["Application"], $URLPE["Language"], $URLPE["FileType"], $URLPE["PageId"]); ?>" align="right" alt="Barcode" title="Barcode" /><a href='http://www.polimore.com'><span class="poli">Poli</span><span class="more">more</span></a><span class="copyright"> &copy; <a href='http://transport.polimore.com' class='copyright'><?php print $_LANG["Product"]; ?></a> <?php print date("Y"); ?></span><span class="copyright"> <?php print $_LANG["AllRightsReserved"]; ?></span></td>
+      <hr /><a href="#" onclick="window.print();return false;"><img src="<?php print $HOSTNAME.$template; ?>printer.gif" style="border: 0px; float:right; text-align: right;" alt="Yazdır" /></a><a href="javascript:history.back(1);"><img src="<?php print $HOSTNAME.$template; ?>16-arrow-left.gif" style="border: 0px; float:right; text-align: right;" alt="Geri" /></a>
+
+      		<?php
+            $currentSessionId = session_id();
+            $timeblock = substr(''.time().'',0,8);
+            $_SESSION['BASECONTROLBARCODE'.$timeblock] = true;
+            $_SESSION['BASECONTROLPAGEID'] = $URLPE['PageId'];
+
+            $TEMP = encodeUrlAttribute('P', $URLPE['Application'], $URLPE['Language'], 'html', $URLPE['PageId']);
+            parse_str($TEMP, $output);
+            if(isset($output['amp;F'])){ $output['F'] = $output['amp;F']; unset($output['amp;F']); }
+
+            $cut1 = mb_substr($output['P'], 0, 1, 'UTF-8');
+            $cut2 = mb_substr($output['P'], 1, 4, 'UTF-8');
+            $cut3 = mb_substr($output['P'], 5, 1, 'UTF-8');
+            $cut4 = mb_substr($output['P'], 6, null, 'UTF-8');
+            $output['C'] = $currentSessionId ?? '';
+            $output['PLAN']['P'] = $cut1;
+            $output['PLAN']['L'] = $cut2;
+            $output['PLAN']['A'] = $cut3;
+            $output['PLAN']['N'] = $cut4;
+            $_SESSION['PLAN'] = $output['PLAN'];
+            $EAN_13_Code = '8690000000000';
+            $injection_to_get_php = ''.$cut1.''.$cut2.''.$cut3.''.$cut4.'';
+            $countcutting = strlen($injection_to_get_php);
+            $countcurrent1 = 13 - $countcutting;
+            $countcurrent2 = 0;
+            if($countcutting<13)
+            {
+                $countcurrent1 = 13 - $countcutting;
+                $cut5 = mb_substr($EAN_13_Code, $countcurrent2, $countcurrent1, 'UTF-8');
+                $injection_to_get_php = ''.$cut5.''.$injection_to_get_php;
+            } 
+            else
+            {
+                $injection_to_get_php = $EAN_13_Code;
+            } 
+            $injection_to_get_php2 = 'P'.$cut1.'.L'.$cut2.'.A'.$cut3.'.N'.$cut4;
+            $barcodeHTMLCSSLIB = $HOSTNAME.$template.'PolimoreBarcodeImage.v4.ean13.php';
+          ?>
+
+          <div>
+          <img src="<?php echo $barcodeHTMLCSSLIB.'?C='.$currentSessionId.'&amp;code='.$injection_to_get_php.'" title="'.$injection_to_get_php2; ?>" style="border: 0px; float:right; text-align: right;" alt="Barcode" /><a href='<?php echo $BASENAME; ?>'><span class="poli">Poli</span><span class="more">more</span></a><span class="copyright"> &copy; <a href='<?php echo $HOSTNAME; ?>' class='copyright'><?php print $_LANG["Product"]; ?></a> <?php print date("Y"); ?></span><span class="copyright"> <?php print $_LANG["AllRightsReserved"]; ?></span>
+          </div>
+      
+          </td>
       <td></td>
     </tr>
     </tfoot>

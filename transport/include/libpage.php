@@ -211,7 +211,8 @@ function getWebMenuPath($language = "tr", $page = 0)
 
 function getWebPage($language = "en", $page = 0)
 {
-	global $WEB, $HOSTNAME, $_LANG, $_POST, $_SESSION, $PG, $extra, $_GET, $HOST, $USER, $PASS, $DB, $URLPE;
+	//global $WEB, $HOSTNAME, $_LANG, $_POST, $_SESSION, $PG, $extra, $_GET, $HOST, $USER, $PASS, $DB, $URLPE;
+	global $WEB, $HOSTNAME, $_LANG, $_POST, $_SESSION, $PG, $extra, $_GET, $HOST, $USER, $PASS, $DB, $URLPE, $mysqli;
 	if($page == "")$page = 0;
 	if($page < 0)$page = 0;
 	$T1WEB = $WEB[$language][$page];
@@ -243,7 +244,7 @@ function getWebPage($language = "en", $page = 0)
 		) && 
 		(
 			isset($_SESSION["USRID"]) &&
-			$_SESSION["USRID"]
+			$_SESSION["USRID"] != ''
 		)
 	)
 	{
@@ -526,7 +527,7 @@ function getWebPage($language = "en", $page = 0)
 
 function getWebPageRelated($language = "tr", $page = 0)
 {
-	global $WEB, $_LANG, $URLPE;
+	global $WEB, $_LANG, $URLPE, $HOSTNAME;
 	if($page == "")$page = 0;
 	$T1WEB = $WEB[$language][$page];
 	$root = $T1WEB["Root"];
@@ -541,7 +542,7 @@ function getWebPageRelated($language = "tr", $page = 0)
 		$RELATED = "<br/><hr size=1 no shade /><strong>".$_LANG["RelatedPages"].":</strong><br/>";
 		while($i < $related[0]["_count"])
 		{
-			if($related[$i]["Node"] != $page)$RELATED .= "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $related[$i]["Node"])."' class='table_a_ttext1lb'>".$related[$i]["Name"]."</a> ";
+			if($related[$i]["Node"] != $page)$RELATED .= "<a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $related[$i]["Node"])."' class='table_a_ttext1lb'>".$related[$i]["Name"]."</a> ";
 			$i++;
 		}
 	}
@@ -551,7 +552,7 @@ function getWebPageRelated($language = "tr", $page = 0)
 
 function getWebTopLink($language = "tr", $pages = 0)
 {
-	global $WEB, $URLPE;
+	global $WEB, $URLPE, $HOSTNAME;
 	$TEMPWEB = $WEB[$language];
 	$LINKS = "";
 	if($pages[0] < 0)
@@ -565,7 +566,7 @@ function getWebTopLink($language = "tr", $pages = 0)
 			if(isset($TEMPWEB[$value]["Node"]))
 			{
 
-				$LINKS .= "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $TEMPWEB[$value]["Node"])."' class='table_b_ttext2lb'>".$TEMPWEB[$value]["Name"]."</a> | ";
+				$LINKS .= "<a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $TEMPWEB[$value]["Node"])."' class='table_b_ttext2lb'>".$TEMPWEB[$value]["Name"]."</a> | ";
 			}
 		}
 	}
@@ -574,7 +575,7 @@ function getWebTopLink($language = "tr", $pages = 0)
 
 function getWebUpLink($language = "tr", $pages = 0)
 {
-	global $WEB;
+	global $WEB,$URLPE;
 	$TEMPWEB = $WEB[$language];
 	$ROOT = $TEMPWEB[$pages]["Root"];
 	
@@ -631,7 +632,7 @@ function getWebFlags($language = "tr")
 			if($language != $files[$i]["Language"])
 			{
 				$files[$i]["Link"] = $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $files[$i]["Language"], "html", 0);
-				$links .= "<a href='".$files[$i]["Link"]."'><img src='".$template.$files[$i]["Language"].".gif' style='border: 0px;' /></a> ";
+				$links .= "<a href='".$HOSTNAME.$files[$i]["Link"]."'><img src='".$template.$files[$i]["Language"].".gif' style='border: 0px;' /></a> ";
 			}
 			$i++;
 		}
@@ -644,7 +645,7 @@ function getWebFlags($language = "tr")
 			if($language != $files[$i]["Language"])
 			{
 				$files[$i]["Link"] = $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $files[$i]["Language"], "html", $URLPE["PageId"]);
-				$links .= "<a href='".$files[$i]["Link"]."'><img src='".$template.$files[$i]["Language"].".gif' style='border: 0px;' /></a> ";
+				$links .= "<a href='".$HOSTNAME.$files[$i]["Link"]."'><img src='".$template.$files[$i]["Language"].".gif' style='border: 0px;' /></a> ";
 			}
 			$i++;
 		}
@@ -654,6 +655,7 @@ function getWebFlags($language = "tr")
 
 function getSponsor()
 {
+	global $HOSTNAME;
 	require_once("include/libsponsor.php");
 	$arraycount = count($sponsor)-1;
 

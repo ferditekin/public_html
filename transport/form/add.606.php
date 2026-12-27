@@ -1,6 +1,6 @@
 <?php
 	$baseURL = $_SERVER["SERVER_NAME"].$_SERVER["REQUEST_URI"];
-	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = 'http://transport.polimore.com/'; </script>");
+	if($baseURL != $_SESSION["BASECONTROL"]) die("<script type='text/javascript'>window.location = '".$HOSTNAME."'; </script>");
 
 	require_once("include/libsql.php");
 ?>
@@ -93,7 +93,7 @@
                           <tr> 
                             <td>
 							<?php if($error != 0){ ?>
-							<form method="POST">
+							<form method="post">
                             <input name="record" type="hidden" id="record" value="<?php echo $_POST["record"]; ?>" />
                             <input name="Input" type="submit" value="&lt;&lt; Geri" />
                             </form>
