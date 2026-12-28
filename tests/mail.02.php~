@@ -1,8 +1,0 @@
-<?php
-$to = "recipient@example.com";
-$subject = "Contact Form Submission";
-$message = "Hello! Someone filled out your website form.";
-$headers = "From: sender@yourdomain.com";
-
-mail($to, $subject, $message, $headers);
-?>
