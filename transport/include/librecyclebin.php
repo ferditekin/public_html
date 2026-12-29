@@ -163,7 +163,7 @@
 				if(isset($_GET["COMPONENTNAME"]))
 				{
 					$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-					$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+					$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 				}
 				else
 				{
@@ -196,8 +196,8 @@
 						print "\n\t\t\t<th class='td4'>Güzergah</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Tree"]]."</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Node"]]."</th>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&RECOVERY=ORGANIZATION&ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["OrganizationName"]." - ".$Row["ORoute"]."'></a></td>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&DELETE=ORGANIZATION&ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["OrganizationName"]." - ".$Row["ORoute"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;RECOVERY=ORGANIZATION&amp;ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["OrganizationName"]." - ".$Row["ORoute"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;DELETE=ORGANIZATION&amp;ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["OrganizationName"]." - ".$Row["ORoute"]."'></a></td>";
 						print "\n\t\t</tr>";
 						$recyclecount++;
 
@@ -211,7 +211,7 @@
 				if(isset($_GET["COMPONENTNAME"]))
 				{
 					$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-					$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+					$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 				}
 				else
 				{
@@ -242,8 +242,8 @@
 						print "\n\t\t\t<th class='td4'>Araç</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Tree"]]."</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Node"]]."</th>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&RECOVERY=VEHICLE&ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&DELETE=VEHICLE&ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;RECOVERY=VEHICLE&amp;ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;DELETE=VEHICLE&amp;ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 						print "\n\t\t</tr>";
 						$recyclecount++;
 						
@@ -258,7 +258,7 @@
 				if(isset($_GET["COMPONENTNAME"]))
 				{
 					$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-					$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+					$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 				}
 				else
 				{
@@ -289,8 +289,8 @@
 						print "\n\t\t\t<th class='td4'>Yolcu</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Tree"]]."</th>";
 						print "\n\t\t\t<th class='td4'>".$NODELIST[$Row["Node"]]."</th>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&RECOVERY=PASSENGER&ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
-						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&DELETE=PASSENGER&ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;RECOVERY=PASSENGER&amp;ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+						print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;DELETE=PASSENGER&amp;ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 						print "\n\t\t</tr>";
 						$recyclecount++;
 					}
@@ -306,7 +306,7 @@
 			if(isset($_GET["COMPONENTNAME"]))
 			{
 				$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-				$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+				$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 			}
 			else
 			{
@@ -336,8 +336,8 @@
 					print "\n\t\t\t<th class='td4'>Organizasyon Tanımı</th>";
 					print "\n\t\t\t<th class='td4'> - </th>";
 					print "\n\t\t\t<th class='td4'> - </th>";
-					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&RECOVERY=ORGANIZATIONSTATIC&ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
-					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&DELETE=ORGANIZATIONSTATIC&ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;RECOVERY=ORGANIZATIONSTATIC&amp;ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;DELETE=ORGANIZATIONSTATIC&amp;ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 					print "\n\t\t</tr>";
 					$recyclecount++;
 				}
@@ -350,7 +350,7 @@
 			if(isset($_GET["COMPONENTNAME"]))
 			{
 				$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-				$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+				$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 			}
 			else
 			{
@@ -380,8 +380,8 @@
 					print "\n\t\t\t<th class='td4'>Araç Tanımı</th>";
 					print "\n\t\t\t<th class='td4'> - </th>";
 					print "\n\t\t\t<th class='td4'> - </th>";
-					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&RECOVERY=VEHICLESTATIC&ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
-					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&RECYCLEBIN=OK&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."&DELETE=VEHICLESTATIC&ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;RECOVERY=VEHICLESTATIC&amp;ID=".$Row["ID"]."'><img src='".$template."layout_recovery.gif' width='16' height='16' border='0' alt='Kurtar &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+					print "\n\t\t\t<th class='td1'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;RECYCLEBIN=OK&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."&amp;DELETE=VEHICLESTATIC&amp;ID=".$Row["ID"]."'><img src='".$template."layout_delete.gif' width='16' height='16' border='0' alt='Sil &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 					print "\n\t\t</tr>";
 					$recyclecount++;
 				}

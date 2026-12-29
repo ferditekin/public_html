@@ -1235,7 +1235,7 @@ function  GetTreeUserID($TreeNameNumber)
 
 function SelectTreeBox($STBName)
   {
-  	global $_SESSION, $_LANG;
+  	global $_SESSION, $_LANG, $LINK ;
   	ConnectDb();
 	$str = "select count(*) from Mtbf_Tree where (Tree < 0 AND User ='".$_SESSION["USRID"]."')";
 	$Row = FetchDb($str);
@@ -1248,6 +1248,7 @@ function SelectTreeBox($STBName)
 		$str = "select * from Mtbf_Tree where (Tree < 0 AND User ='".$_SESSION["USRID"]."') order by Number, Name";
 		$Result = QueryDb($str);
 		print "\n\t<Select name='".$STBName."'>";
+		$Row = [];
 		while($Row = $Result->fetch_object())
 		{
 			$tempname = $Row->Name;
@@ -1310,6 +1311,7 @@ function SelectUserTreeBox($STBName, $UserID)
 		$str = "select * from Mtbf_Tree where (Tree < 0 AND User ='".$UserID."') order by Number, Name";
 		$Result = QueryDb($str);
 		$Tree["Result"] .= "\n\t<Select name='".$STBName."'>";
+		$Row = [];
 		while($Row = $Result->fetch_object())
 		{
 			if($Row->Number != "" && $Row->Number != 0)$treename = " ( ".$Row->Number." )";
@@ -1869,15 +1871,16 @@ function SystemTreeView($STBName)
 				print "<th class='tdtree2'>Beklenen / Gerçekleşen</th>";
 				//print "<th class='td2'>".$_LANG['ShareProduct']."</th>";
 			print "</tr>";
+			$Row = []; 
 			while($Row = $Result->fetch_object())
 			{
 				if($Row->Number != "" && $Row->Number != 0)$treenumber = " ( ".$Row->Number." ) ";
 				else $treenumber = "";
 				print "<tr align='Center'>";
 				print "<td class='tdtree1' align='left'>".$Row->Name.$treenumber."</td>";
-				print "<td><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$_SESSION["USRID"]."&STRUCTURE=OK&TREENUMBER=".$Row->Node."#A".$Row->Node."'><img src='".$template."tree_view.gif' width='16' height='16' border='0' title='".$Row->Name." ".$_LANG['TreeStructure']."' alt='".$Row->Name." ".$_LANG['TreeStructure']."' ></a></td>";
-				print "<td><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$_SESSION["USRID"]."&COMPONENT=ALL&TREENUMBER=".$Row->Node."&NODENUMBER=".$Row->Node."#A".$Row->Node."'><img src='".$template."tree_component.gif' width='16' height='16' border='0' title='".$Row->Name." ".$_LANG['TreeComponents']."' alt='".$Row->Name." ".$_LANG['TreeComponents']."' ></a></td>";
-				print "<td><a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excel", $URLPE["PageId"])."&USERID=".$_SESSION["USRID"]."&COMPONENT=ALL&TREENUMBER=".$Row->Node."&NODENUMBER=".$Row->Node."'><img src='".$template."page_white_excel.gif' width='16' height='16' border='0' title='".$Row->Name." >> ".$_LANG['TreeComponents']."' alt='".$Row->Name." >> ".$_LANG['TreeComponents']."' ></a></td>";
+				print "<td><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$_SESSION["USRID"]."&amp;STRUCTURE=OK&amp;TREENUMBER=".$Row->Node."#A".$Row->Node."'><img src='".$template."tree_view.gif' width='16' height='16' border='0' title='".$Row->Name." ".$_LANG['TreeStructure']."' alt='".$Row->Name." ".$_LANG['TreeStructure']."' ></a></td>";
+				print "<td><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$_SESSION["USRID"]."&amp;COMPONENT=ALL&amp;TREENUMBER=".$Row->Node."&amp;NODENUMBER=".$Row->Node."#A".$Row->Node."'><img src='".$template."tree_component.gif' width='16' height='16' border='0' title='".$Row->Name." ".$_LANG['TreeComponents']."' alt='".$Row->Name." ".$_LANG['TreeComponents']."' ></a></td>";
+				print "<td><a target='_blank' href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "excel", $URLPE["PageId"])."&amp;USERID=".$_SESSION["USRID"]."&amp;COMPONENT=ALL&amp;TREENUMBER=".$Row->Node."&amp;NODENUMBER=".$Row->Node."'><img src='".$template."page_white_excel.gif' width='16' height='16' border='0' title='".$Row->Name." >> ".$_LANG['TreeComponents']."' alt='".$Row->Name." >> ".$_LANG['TreeComponents']."' ></a></td>";
 				if($Row->MTBF == "" || $Row->MTBF == "0.00 / 0.00")print "<td>0</td>";
 				else print "<td>".$Row->MTBF."</td>";
 				//print "<td><img src='img/comments_add.gif' width='16' height='16' border='0' title='".$_LANG['Notice']['50']."' alt='".$_LANG['Notice']['50']."' ></td>";
@@ -2340,7 +2343,7 @@ Polimore Team
 			
 			
 			$safe_mailmessage = $message;
-			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
 			$safe_subject = 'Transport: Üyelik Sistemi'; 
 			
 			$postmail = new PHPMailer(true);
@@ -2544,7 +2547,7 @@ function SendToFriend($mailu, $mail, $url)
 
 	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br />';
 	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16"  alt="'.$_LANG["Ok"].'" /><br />';
-	$returnlink = '<br /><br /><br /><a href="'.$HOSTNAME.'?Share=OK&LANGUAGE='.$_LANG["Lang"].'">'.$_LANG["Return"].'</a>';
+	$returnlink = '<br /><br /><br /><a href="'.$HOSTNAME.'?Share=OK&amp;LANGUAGE='.$_LANG["Lang"].'">'.$_LANG["Return"].'</a>';
 
 	$extra = $okicon.'<br/ >'.$_LANG['Notice']['27'];
 
@@ -2689,7 +2692,7 @@ Polimore Team\n
 
 			$safe_email = $mail; //$_POST['email'];
 			$safe_mailmessage = $message;
-			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
 			$safe_subject = $subject; //'Refund Üyelik Sistemi'; 
 		
 			$postmail = new PHPMailer(true);
@@ -2745,7 +2748,7 @@ function ChangeInformation($mail, $password, $passwordconfirm, $uname, $usirname
 	//$check = -1;
 	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
 	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
-	$returnlink = "<br><a href='change.info.php?LANGUAGE=".$_LANG["Lang"]."&CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
+	$returnlink = "<br><a href='change.info.php?LANGUAGE=".$_LANG["Lang"]."&amp;CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
 
 	//$str = "update Mtbf_User set UIP=password('$key') where (UIN='$mail')";
 
@@ -2818,7 +2821,7 @@ function ChangeInformation2($mail, $password, $passwordconfirm, $uname, $usirnam
 
 	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
 	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
-	$returnlink = "<br><a href='index.php?&".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
+	$returnlink = "<br><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
 
 	//$str = "update Mtbf_User set UIP=password('$key') where (UIN='$mail')";
 
@@ -2922,7 +2925,7 @@ function HelpLink($HelpString, $Extension)
 		$j = 1;
 		while ($j <= $Link[0]["count"])
 		{
-			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' class='table_a_ttext1lb' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' border='0' align='absmiddle' /></a> ";
+			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' class='table_a_ttext1lb' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' border='0' align='absmiddle' /></a> ";
 			$j++;
 		}
 	}
@@ -2941,7 +2944,7 @@ function HelpLink($HelpString, $Extension)
                   <td class=\"table_a_ttext1\">
 		";
 		echo '<table><tr><td><fieldset>';
-		echo '<legend><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&String='.$HelpString.'&Extension='.$Extension.'" class="table_a_ttext1lb"><img src="'.$template.'questionmark.16x16.2.gif" border="0" align="absmiddle" /> '.$_LANG["HelpBubbles"].'</a></legend>';
+		echo '<legend><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;String='.$HelpString.'&amp;Extension='.$Extension.'" class="table_a_ttext1lb"><img src="'.$template.'questionmark.16x16.2.gif" border="0" align="absmiddle" /> '.$_LANG["HelpBubbles"].'</a></legend>';
 
 		$j = 1;
 		while ($j <= $Link[0]["count"])

@@ -10,7 +10,7 @@
 			<table>
 				<tr>
 					<td>
-						<form action="index.php?<?php echo encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&SEARCH=OK" method="POST">
+						<form action="index.php?<?php echo encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;SEARCH=OK" method="POST">
 						  <input name="search" type="text" id="search" value="<?php if(isset($_POST["search"]))echo $_POST["search"]; ?>">
 						  <input type="submit" name="SearchButton" value="Ara">
 						</form>
@@ -98,7 +98,7 @@
 					if(isset($_GET["COMPONENTNAME"]))
 					{
 						$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-						$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+						$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 					}
 					else
 					{
@@ -134,17 +134,17 @@
 							$titlealt = $Row["OAddress"]." ".$Row["OState"].", ".$Row["OCity"].", ".$Row["OTelephone"].", ".$Row["OCRName"]." ".$Row["OCRSirname"].", ".$Row["OCRTelephone"];
 							print "\n\t\t\t<th class='".$temclass."'> <img src='".$template."page_white_text.gif' width='16' height='16' border='0' title='".$titlealt."' alt='".$titlealt."'> </th>";
 							print "\n\t\t\t<th class='".$temclass."'>Güzergah</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ALL&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ONE&COMPONENTNAME=".$NODELIST[$Row["Node"]]."&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&COA=OK&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Gelir/Gider &gt;&gt; ".$Row["OrganizationName"]."' alt='Gelir/Gider &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ALL&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ONE&amp;COMPONENTNAME=".$NODELIST[$Row["Node"]]."&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&amp;COA=OK&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Gelir/Gider &gt;&gt; ".$Row["OrganizationName"]."' alt='Gelir/Gider &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 201)."&MOVE=OK&ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["OrganizationName"]."' alt='Taşı &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 201)."&amp;MOVE=OK&amp;ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["OrganizationName"]."' alt='Taşı &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&EDIT=OK&COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["OrganizationName"]."' alt='Kopyala &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&amp;EDIT=OK&amp;COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["OrganizationName"]."' alt='Kopyala &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["OrganizationName"]."' alt='Düzenle &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";						
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 101)."&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["OrganizationName"]."' alt='Düzenle &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";						
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 							print "\n\t\t</tr>";
 							$recyclecount++;
@@ -159,7 +159,7 @@
 					if(isset($_GET["COMPONENTNAME"]))
 					{
 						$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-						$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+						$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 					}
 					else
 					{
@@ -192,17 +192,17 @@
 							$titlealt = $Row["VMark"]." ".$Row["VModel"].", ".$Row["VServiceNo"].", ".$Row["VCapacity1"]." + ".$Row["VCapacity2"].", ".$Row["VDName"]." ".$Row["VDSirname"].", ".$Row["VDTelephone"];
 							print "\n\t\t\t<th class='".$temclass."'> <img src='".$template."page_white_text.gif' width='16' height='16' border='0' title='".$titlealt."' alt='".$titlealt."'> </th>";
 							print "\n\t\t\t<th class='".$temclass."'>Araç</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ALL&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ONE&COMPONENTNAME=".$NODELIST[$Row["Node"]]."&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&COA=OK&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Masraflar &gt;&gt; ".$Row["VNumberPlate"]."' alt='Masraflar &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ALL&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ONE&amp;COMPONENTNAME=".$NODELIST[$Row["Node"]]."&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&amp;COA=OK&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Masraflar &gt;&gt; ".$Row["VNumberPlate"]."' alt='Masraflar &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 202)."&MOVE=OK&ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["VNumberPlate"]."' alt='Taşı &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 202)."&amp;MOVE=OK&amp;ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["VNumberPlate"]."' alt='Taşı &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["VNumberPlate"]."' alt='Kopyala &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&amp;EDIT=OK&amp;COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["VNumberPlate"]."' alt='Kopyala &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["VNumberPlate"]."' alt='Düzenle &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 102)."&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["VNumberPlate"]."' alt='Düzenle &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 							print "\n\t\t</tr>";
 							$recyclecount++;
@@ -218,7 +218,7 @@
 					if(isset($_GET["COMPONENTNAME"]))
 					{
 						$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-						$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+						$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 					}
 					else
 					{
@@ -251,17 +251,17 @@
 							$titlealt = $Row["RName"]." ".$Row["RSirname"].", ".$Row["PAddress"].", ".$Row["PProvince"].", ".$Row["PState"].", ".$Row["PCity"].", ".$Row["PTelephone"].", ".$Row["PStatus"].", ".$Row["PPrice"]."YTL ";
 							print "\n\t\t\t<th class='".$temclass."'> <img src='".$template."page_white_text.gif' width='16' height='16' border='0' title='".$titlealt."' alt='".$titlealt."'> </th>";
 							print "\n\t\t\t<th class='".$temclass."'>Yolcu</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ALL&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&COMPONENT=ONE&COMPONENTNAME=".$NODELIST[$Row["Node"]]."&TREENUMBER=".$Row["Tree"]."&NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
-							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&COA=OK&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Gelir &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Gelir &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ALL&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Tree"]."'>".$NODELIST[$Row["Tree"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;COMPONENT=ONE&amp;COMPONENTNAME=".$NODELIST[$Row["Node"]]."&amp;TREENUMBER=".$Row["Tree"]."&amp;NODENUMBER=".$Row["Node"]."'>".$NODELIST[$Row["Node"]]."</a></th>";
+							else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;COA=OK&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."table.gif' width='16' height='16' border='0' title='Gelir &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Gelir &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 203)."&MOVE=OK&ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Taşı &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 203)."&amp;MOVE=OK&amp;ID=".$Row["ID"]."'><img src='".$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Taşı &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&EDIT=OK&COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Kopyala &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;EDIT=OK&amp;COPYID=".$Row["ID"]."'><img src='".$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Kopyala &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Düzenle &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
+							if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."' alt='Düzenle &gt;&gt; ".$Row["PName"]." ".$Row["PSirname"]."'></a></td>";
 							else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 							print "\n\t\t</tr>";
 							$recyclecount++;
@@ -278,7 +278,7 @@
 				if(isset($_GET["COMPONENTNAME"]))
 				{
 					$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-					$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+					$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 				}
 				else
 				{
@@ -311,13 +311,13 @@
 						print "\n\t\t\t<th class='".$temclass."'> <img src='".$template."page_white_text.gif' width='16' height='16' border='0' title='".$titlealt."' alt='".$titlealt."'> </th>";
 						print "\n\t\t\t<th class='".$temclass."'>Organizasyon Tanımı</th>";
 						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."'>--</a></th>";
-						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
 						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."'>--</a></th>";
-						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 301)."&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["OrganizationName"]."' alt='Düzenle &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
+						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 301)."&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$Row["OrganizationName"]."' alt='Düzenle &gt;&gt; ".$Row["OrganizationName"]."'></a></td>";
 						else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t</tr>";
 						$recyclecount++;
@@ -331,7 +331,7 @@
 				if(isset($_GET["COMPONENTNAME"]))
 				{
 					$NODENAME = " &gt;&gt; ".$_GET["COMPONENTNAME"]." ";
-					$NODENAMELINK = "&COMPONENTNAME=".$_GET["COMPONENTNAME"];
+					$NODENAMELINK = "&amp;COMPONENTNAME=".$_GET["COMPONENTNAME"];
 				}
 				else
 				{
@@ -364,13 +364,13 @@
 						print "\n\t\t\t<th class='".$temclass."'> <img src='".$template."page_white_text.gif' width='16' height='16' border='0' title='".$titlealt."' alt='".$titlealt."'> </th>";
 						print "\n\t\t\t<th class='".$temclass."'>Araç Tanımı</th>";
 						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 402)."'>--</a></th>";
-						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
 						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 402)."'>--</a></th>";
-						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&USERID=".$Row["USERID"]."&RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
+						else print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;USERID=".$Row["USERID"]."&amp;RECYCLEBIN=OK'>Silinmiş Ögeler</a></th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
-						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 302)."&EDIT=OK&ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' alt='Duzenle &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
+						if($Row["Lock"] != -1)print "\n\t\t\t<th class='".$temclass."'><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 302)."&amp;EDIT=OK&amp;ID=".$Row["ID"]."'><img src='".$template."layout_edit.gif' width='16' height='16' border='0' alt='Duzenle &gt;&gt; ".$Row["VNumberPlate"]."'></a></td>";
 						else print "\n\t\t\t<th class='".$temclass."'>&nbsp;</th>";
 						print "\n\t\t</tr>";
 						$recyclecount++;

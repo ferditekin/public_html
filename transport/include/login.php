@@ -25,7 +25,7 @@
                 <tr>
                   <td class="FormBlueRight"><font size="3"><?php echo $_LANG["SecurityCode"]; ?></font></td>
                   <td> <input type="password" name="security_code" size="4" maxlength="4"  />
-                    <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=100&height=40&characters=4&language=<?php print 'tr'; /* $_SESSION["LANGUAGE"]; */ ?>" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" align="absmiddle" width="100" height="40" />
+                    <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=100&amp;height=40&amp;characters=4&amp;language=<?php print 'tr'; /* $_SESSION["LANGUAGE"]; */ ?>" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" align="absmiddle" width="100" height="40" />
 					<a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>">
                     <img src="<?php print $template; ?>action_refresh.gif" align="absmiddle" border="0" title="<?php echo $_LANG['Refresh']; ?>"/></a></td>
                 </tr>
@@ -57,18 +57,18 @@
             <td>
             <table><tr><td>
             <fieldset>
-              <legend><a title="<?php echo $_LANG["SignUp"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Register=OK"><img src="<?php print $template; ?>lock_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["SignUp"]; ?>" /></a></legend>
-              <a title="<?php echo $_LANG["SignUp"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Register=OK"><?php echo $_LANG["SignUp"]; ?></a>
+              <legend><a title="<?php echo $_LANG["SignUp"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Register=OK"><img src="<?php print $template; ?>lock_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["SignUp"]; ?>" /></a></legend>
+              <a title="<?php echo $_LANG["SignUp"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Register=OK"><?php echo $_LANG["SignUp"]; ?></a>
 			</fieldset>
 			<br/></td></tr>
 			<tr><td><fieldset>
-              <legend><a title="<?php echo $_LANG["ForgotPassword"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Passport=OK"><img src="<?php print $template; ?>lock_break.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["ForgotPassword"]; ?>" /></a></legend>
-              <a title="<?php echo $_LANG["ForgotPassword"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Passport=OK"><?php echo $_LANG["ForgotPassword"]; ?></a>
+              <legend><a title="<?php echo $_LANG["ForgotPassword"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK"><img src="<?php print $template; ?>lock_break.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["ForgotPassword"]; ?>" /></a></legend>
+              <a title="<?php echo $_LANG["ForgotPassword"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK"><?php echo $_LANG["ForgotPassword"]; ?></a>
               </fieldset>
 			<br/></td></tr>
 			<tr><td><fieldset>
-              <legend><a title="<?php echo $_LANG["Share"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Share=OK"><img src="<?php print $template; ?>group_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /><img src="<?php print $template; ?>comments_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /></a></legend>
-              <a title="<?php echo $_LANG["Share"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Share=OK"><?php echo $_LANG["Share"]; ?></a>
+              <legend><a title="<?php echo $_LANG["Share"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Share=OK"><img src="<?php print $template; ?>group_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /><img src="<?php print $template; ?>comments_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /></a></legend>
+              <a title="<?php echo $_LANG["Share"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Share=OK"><?php echo $_LANG["Share"]; ?></a>
               </fieldset>
               <br/></td></tr>
               </table>

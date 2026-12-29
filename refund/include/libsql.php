@@ -1640,7 +1640,7 @@ Polimore Team
 			
 			
 			$safe_mailmessage = $message;
-			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
 			$safe_subject = 'Refund: Üyelik Sistemi'; 
 			
 			$postmail = new PHPMailer(true);
@@ -1800,7 +1800,7 @@ Polimore Team\n
 
 			$safe_email = $mail; //$_POST['email'];
 			$safe_mailmessage = $message;
-			$safe_message = str_replace('\n', '<br />', $safe_mailmessage);
+			$safe_message = str_replace("\n", "<br />", $safe_mailmessage);
 			$safe_subject = $subject; //'Refund Üyelik Sistemi'; 
 		
 			$postmail = new PHPMailer(true);

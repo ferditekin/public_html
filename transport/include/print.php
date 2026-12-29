@@ -58,12 +58,15 @@ if(isset($_SESSION["USRID"]))
 	else if($result["ORGID"] != 0)
 	{ 
 		$companytaxslogo = $template."company.logo/taxs.logo.".$_SESSION["ORGID"].".gif";
+    $companyetaxslogo = $template."company.logo/e.taxs.logo.".$_SESSION["ORGID"].".gif";
 		if(file_exists($companytaxslogo))
 		{  
 			$query	= "select UCOMPANY, UCOMPANYSITE from Mtbf_User where UID='".$result["ORGID"]."'";
 			$result2 = FetchDb($query);
 			$taxslogo = '<img style="border: 0px solid;" src="'.$companytaxslogo.'" align="middle">';
-			$css_print_logo = '<div>'.$taxslogo.'<span style="float:right; text-align: right;" class="poli">'.date("d.m.Y").'</span></div><br/><div><span style="float:left; text-align: left;" class="printoutmore">'.$result2["UCOMPANYSITE"].'</span><span style="float:right; text-align: right;" class="printoutmore">'.$result["UNAME"].' '.$result["USIRNAME"].'</span></div><br/>';
+      $etaxslogo = '<img style="border: 0px solid;" src="'.$companyetaxslogo.'" align="middle">';
+      
+			$css_print_logo = '<div>'.$taxslogo.'<span style="float:right; text-align: right;" class="poli">'.$etaxslogo.'<br />'.date("d.m.Y").'<br />'.$result["UNAME"].' '.$result["USIRNAME"].'</span></div><br/><div><span style="float:left; text-align: left;" class="printoutmore">'.$result2["UCOMPANYSITE"].'</span><span style="float:right; text-align: right;" class="printoutmore"></span></div><br/>';
 		}
 		else
 		{

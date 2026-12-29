@@ -85,7 +85,7 @@
 		
 		echo '
 		<br/>
-		<a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&String=help.1&Extension=php">Taşımacılık Sistemi Kullanım Klavuzu.</a><br/><br/>
+		<a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;String=help.1&amp;Extension=php">Taşımacılık Sistemi Kullanım Klavuzu.</a><br/><br/>
 		'.$_LANG['Now'].', '.date("d M Y H:m:s").'
 		<br/>
 		<i>'.$_LANG['LastAccessYourAccount'].' '.$_SESSION["LASTACCESS"].' '.$_LANG['FromThisIp'].':'.$_SESSION["UIIP"].'</i>

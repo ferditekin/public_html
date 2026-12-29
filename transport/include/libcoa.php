@@ -771,7 +771,7 @@ if($coacontrol)
 						  <tr> 
                             <td valign="top" colspan="2">  
 							<fieldset> 
-                              <legend><strong>Gelir Bilgileri ( <a name='INCOME'>+</a> ) <a class="SectionLink2" href="<?php echo 'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&ID='.$_GET["ID"]; ?>">Listeyi Yenile <img src="<?php print $template; ?>arrow_rotate_clockwise.gif" border="0" align="absmiddle"/></a></strong></legend>
+                              <legend><strong>Gelir Bilgileri ( <a name='INCOME'>+</a> ) <a class="SectionLink2" href="<?php echo 'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;COA=OK&amp;ID='.$_GET["ID"]; ?>">Listeyi Yenile <img src="<?php print $template; ?>arrow_rotate_clockwise.gif" border="0" align="absmiddle"/></a></strong></legend>
                               <table border="0" width="100%">
                                 <tr class="td1"> 
                                   <td class="td1">Hesap Türü</td>
@@ -853,7 +853,7 @@ if($coacontrol)
 									echo "</td>";
 
 									echo "<td>";
-									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA1=OK" target="_blank" method="post">';
+									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&amp;COA1=OK" target="_blank" method="post">';
 									echo "<input type='hidden' name='expenseid' value='".$Row->{$inputname["ID"]}."' />";
 									echo "<input type='hidden' name='recordid' value='".$Row->{$inputname["ReferenceID"]}."' />";
 									echo "<input type='hidden' name='expensetype' value='1' />";
@@ -888,7 +888,7 @@ if($coacontrol)
 									echo "</td>";
 
 									echo "<td>";
-									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA1=OK" target="_blank" method="POST">';
+									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&amp;COA1=OK" target="_blank" method="POST">';
 									echo "<input type='hidden' name='expenseid' value='".$Row->{$inputname["ID"]}."' />";
 									echo "<input type='hidden' name='recordid' value='".$Row->{$inputname["ReferenceID"]}."' />";
 									echo "<input type='hidden' name='expensetype' value='2' />";
@@ -923,7 +923,7 @@ if($coacontrol)
 									echo "</td>";
 									
 									echo "<td>";
-									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA2=OK" target="_blank" method="post">';
+									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&amp;COA2=OK" target="_blank" method="post">';
 									echo "<input type='hidden' name='expenseid' value='".$Row->{$inputname["ID"]}."' />";
 									echo "<input type='hidden' name='recordid' value='".$Row->{$inputname["ReferenceID"]}."' />";
 									echo "<input type='hidden' name='expensetype' value='3' />";
@@ -1008,7 +1008,7 @@ if($coacontrol)
                           </tr>
                           <tr> 
                             <td valign="top" colspan="2">  
-							<fieldset> <legend><strong>Gider Bilgileri ( <a name='OUTCOME'>-</a> ) <a class="SectionLink2" href="<?php echo 'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&COA=OK&ID='.$_GET["ID"]; ?>">Listeyi Yenile <img src="<?php print $template; ?>arrow_rotate_clockwise.gif" border="0" align="absmiddle"/></a></strong></legend>
+							<fieldset> <legend><strong>Gider Bilgileri ( <a name='OUTCOME'>-</a> ) <a class="SectionLink2" href="<?php echo 'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;COA=OK&amp;ID='.$_GET["ID"]; ?>">Listeyi Yenile <img src="<?php print $template; ?>arrow_rotate_clockwise.gif" border="0" align="absmiddle"/></a></strong></legend>
                               
                               <table border="0" width="100%">
                                 <tr class="td1"> 
@@ -1088,7 +1088,7 @@ if($coacontrol)
 									echo "</td>";
 
 									echo "<td>";
-									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA1=OK" target="_blank" method="post">';
+									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&amp;COA1=OK" target="_blank" method="post">';
 									echo "<input type='hidden' name='expenseid' value='".$Row->{$inputname["ID"]}."' />";
 									echo "<input type='hidden' name='recordid' value='".$Row->{$inputname["ReferenceID"]}."' />";
 									echo "<input type='hidden' name='expensetype' value='1' />";
@@ -1118,7 +1118,7 @@ if($coacontrol)
 									echo "</td>";
 
 									echo "<td>";
-									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&COA1=OK" target="_blank" method="POST">';
+									echo '<form style="margin: 0px;" action="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "invoice", $URLPE["PageId"]).'&amp;COA1=OK" target="_blank" method="POST">';
 									echo "<input type='hidden' name='expenseid' value='".$Row->{$inputname["ID"]}."' />";
 									echo "<input type='hidden' name='recordid' value='".$Row->{$inputname["ReferenceID"]}."' />";
 									echo "<input type='hidden' name='expensetype' value='2' />";

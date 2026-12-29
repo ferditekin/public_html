@@ -271,6 +271,50 @@
 		ob_end_clean();
 		print $outputhtml;
 	}
+	else if($URLPE["FileType"] == "pdf")
+	{
+		ob_start();
+		require_once("include/pdf.php");
+		$outputhtml = ob_get_contents();
+		ob_end_clean();
+		//print $outputhtml;
+		//$outputhtml = str_replace('&amp;', '&', $outputhtml);
+		//$outputhtml = str_replace('&nbsp;', 'ÖÖÖÖ', $outputhtml);
+		//$outputhtml = str_replace('&', '&amp;', $outputhtml);
+		//$outputhtml = str_replace('ÖÖÖÖ', '&#160;', $outputhtml);
+
+		$basePath = '/home/ferditekin/public_html/transport/';
+		$autoloadPath = $basePath . 'include/dompdf/autoload.inc.php';
+
+		if (!file_exists($autoloadPath))
+		{
+			die("Hata: Hazır paket autoloader dosyası bulunamadı! Yol: " . $autoloadPath);
+		}
+
+		require_once ($autoloadPath);
+
+		$options = new \Dompdf\Options();
+		$options->set('isRemoteEnabled', true);
+		$options->set('defaultFont', 'DejaVu Sans');
+    	$options->set('isHtml5ParserEnabled', true);
+        $options->set('isPhpEnabled', true);		
+		$options->set('chroot', $basePath);
+
+		$dompdf = new \Dompdf\Dompdf($options);
+
+		$filenametemp = mb_convert_case($page['Title'], MB_CASE_LOWER, 'UTF-8');
+		$filenametemp = str_replace('polimore | ', 'polimore.', $filenametemp);
+		$filenametemp = strtr($filenametemp, array('ç'=>'c','ğ'=>'g','ı'=>'i','ö'=>'o','ş'=>'s','ü'=>'u'));
+        $filenametemp = str_replace(' ', '.', $filenametemp);
+		$filenametemp = str_replace('..', '.', $filenametemp).'.pdf';
+		$filenametemp = preg_replace('/[^a-z0-9\._\-]/', '', $filenametemp);
+		$filenametemp = str_replace('transport..', 'transport.', $filenametemp);
+
+		$dompdf->load_html($outputhtml);
+		$dompdf->setPaper('A4', 'portrait');
+		$dompdf->render();
+		$dompdf->stream($filenametemp, array("Attachment" => true));
+	}
 	else if($URLPE["FileType"] == "xhtml")
 	{
 		 //echo ' burası 0.26 '; //exit();

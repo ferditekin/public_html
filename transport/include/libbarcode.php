@@ -206,7 +206,7 @@ if(isset($_POST["keyboard"]))
 				'
 					<table>
 						<tr>
-							<td colspan="2"><img src="'.$template.'PolimoreBarcodeImage.php?code='.encodeBarcode($barcode["Application"], $barcode["Language"], $barcode["FileType"], $barcode["RecordType"], $barcode["Random"], $barcode["RID1"], $barcode["RID2"]).'&size=40" align="left" /></td>
+							<td colspan="2"><img src="'.$template.'PolimoreBarcodeImage.php?code='.encodeBarcode($barcode["Application"], $barcode["Language"], $barcode["FileType"], $barcode["RecordType"], $barcode["Random"], $barcode["RID1"], $barcode["RID2"]).'&amp;size=40" align="left" /></td>
 						</tr>
 						<tr>
 							<td class="td1"><strong>'.$name1.'</strong></td>

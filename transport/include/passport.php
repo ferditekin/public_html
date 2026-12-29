@@ -39,7 +39,7 @@ if( isset($_POST['submit']))
 		echo '<br/><table width="100%" border="0" align="center"><tr><td align="center">';
 		echo '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt"'.$_LANG['Warning'].'" align="absmiddle" /><br/>';
 		echo $_LANG['Error']['5']."<br/><br/><br/>";
-		echo '<a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&Passport=OK">'.$_LANG['ForgotPassword'].'</a>';
+		echo '<a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;Passport=OK">'.$_LANG['ForgotPassword'].'</a>';
 		echo '</td></tr></table>';
 		echo '</fieldset></td><tr></table>';
    }
@@ -92,8 +92,8 @@ else {
 						<?php echo $_LANG['Code']; ?>:<br />
 						<input id="security_code" name="security_code"  type="text"  alt="Security Code" size="10" maxlength="6"  />
 					</td>
-                <td valign="middle"> <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=160&height=40&characters=4" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" /> 
-                 <a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&Passport=OK" title="<?php echo $_LANG['Refresh']; ?>"> <img src="<?php print $template; ?>action_refresh.gif" align="absmiddle" border="0" alt="<?php echo $_LANG['Refresh']; ?>"/></a>
+                <td valign="middle"> <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=160&amp;height=40&amp;characters=4" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" /> 
+                 <a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK" title="<?php echo $_LANG['Refresh']; ?>"> <img src="<?php print $template; ?>action_refresh.gif" align="absmiddle" border="0" alt="<?php echo $_LANG['Refresh']; ?>"/></a>
                 </td>
 				</tr>
 				</table>

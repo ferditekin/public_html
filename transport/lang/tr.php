@@ -316,4 +316,5 @@ $_LANG['MonthText'][11] = "Kasım";
 $_LANG['MonthText'][12] = "Aralık";
 $_LANG['Canonical'] = "index.php";
 $_LANG["XHTML"] = 'Xhtml';
+$_LANG['PageNumber'] = 'Sayfa Sayısı';
 ?>
