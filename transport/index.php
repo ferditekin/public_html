@@ -448,4 +448,3 @@ XHTML;
 		print $outputhtml;
 	}
 ?>
-<!-- test senkronizasyon -->
