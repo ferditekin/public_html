@@ -247,7 +247,7 @@ if(isset($_SESSION["USRID"]))
 						{
 							$SEARCH = $_SESSION["SEARCH"];
 						}
-            else $SEARCH = '';
+            		else $SEARCH = '';
 
 						print  '<div>'.$_LANG["Search"].' <input type="text" name="search" value="'.$SEARCH.'" size="11" /> ';
 						print '<input type="image" id="SearchButtonimage" name="SearchButton" value="OK" alt="'.$_LANG["Search"].'" src="'.$HOSTNAME.$template.'search.gif" /></div>';

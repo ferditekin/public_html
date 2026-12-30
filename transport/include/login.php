@@ -5,38 +5,38 @@
 	global $URLPE, $template, $securityok;
 ?>
 <form method="post" name="loginid" id="loginid" action="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>" >
-        <table align="center" cellpadding="10" class="FormWhite">
+        <table style="margin: 0 auto; border-collapse: separate; border-spacing: 0;" cellpadding="10" class="FormWhite">
           <tr>
             <td> <fieldset>
-              <legend><strong><img title="<?php echo $_LANG["Authentication"]; ?>" src="<?php print $template; ?>card.gif" width="16" height="16" alt="<?php echo $_LANG["Authentication"]; ?>" align="absmiddle"/>
-              <font size="4"><?php echo $_LANG["Authentication"]; ?></font></strong></legend>
+              <legend><strong><img title="<?php echo $_LANG["Authentication"]; ?>" src="<?php print $template; ?>card.gif" width="16" height="16" alt="<?php echo $_LANG["Authentication"]; ?>" />
+              <?php echo $_LANG["Authentication"]; ?></strong></legend>
               <br/>
-              <table border="0" align="center">
+              <table style="margin: 0 auto; border-collapse: separate; border-spacing: 0;" >
                 <tr>
-                  <td class="FormBlueRight"><font size="3"><?php echo $_LANG["Username"]; ?></font></td>
+                  <td class="FormBlueRight"><?php echo $_LANG["Username"]; ?></td>
                   <td> <input type="text" name="UIN"  />
                   </td>
                 </tr>
                 <tr>
-                  <td class="FormBlueRight"><font size="3"><?php echo $_LANG["Password"]; ?></font></td>
+                  <td class="FormBlueRight"><?php echo $_LANG["Password"]; ?></td>
                   <td> <input type="password" name="UIP"  />
                   </td>
                 </tr>
                 <tr>
-                  <td class="FormBlueRight"><font size="3"><?php echo $_LANG["SecurityCode"]; ?></font></td>
+                  <td class="FormBlueRight"><?php echo $_LANG["SecurityCode"]; ?></td>
                   <td> <input type="password" name="security_code" size="4" maxlength="4"  />
-                    <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=100&amp;height=40&amp;characters=4&amp;language=<?php print 'tr'; /* $_SESSION["LANGUAGE"]; */ ?>" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" align="absmiddle" width="100" height="40" />
+                    <img src="<?php print $template; $timeblock = substr("".time()."",0,8);  $_SESSION["BASECONTROLCODE".$timeblock] = true; ?>PolimoreSecurityImages.php?width=100&amp;height=40&amp;characters=4&amp;language=<?php print 'tr'; /* $_SESSION["LANGUAGE"]; */ ?>" alt="<?php echo $_LANG['Code']; ?>" title="<?php echo $_LANG['Code']; ?>" width="100" height="40" />
 					<a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>">
-                    <img src="<?php print $template; ?>action_refresh.gif" align="absmiddle" border="0" title="<?php echo $_LANG['Refresh']; ?>"/></a></td>
+                    <img src="<?php print $template; ?>action_refresh.gif" alt="<?php echo $_LANG['Refresh']; ?>" title="<?php echo $_LANG['Refresh']; ?>"/></a></td>
                 </tr>
-                <tr align="right">
+                <tr >
                   <td class="" colspan="2"> <input type="submit" name="Submit" value="<?php echo $_LANG["Login"]; ?>"  />
                     <input type="reset" name="Submit2" value="<?php echo $_LANG["Clear"]; ?>"  />
                   </td>
                 </tr>
                 <tr>
                   <td colspan="2">
-						<font color="#FF0000"> ! </font>[ <font color="#FF9900">'</font><font color="#339900"><?php echo $_LANG["Guest"]; ?></font><font color="#FF9900">'</font>
+						<span style="color: red;"> ! </span>[ <span style="color: #FF9900;">'</span><span style="color: #339900;"><?php echo $_LANG["Guest"]; ?></span><span style="color: #FF9900;">'</span>
 					  <?php echo $_LANG["IsActive"]; ?> ]<br/>
 					  <?php echo $_LANG["Username"]; ?>: <?php echo $_LANG["GuestSmall"]; ?>,
 					  <?php echo $_LANG["Password"]; ?>: <?php echo $_LANG["GuestSmall"]; ?>
@@ -57,17 +57,17 @@
             <td>
             <table><tr><td>
             <fieldset>
-              <legend><a title="<?php echo $_LANG["SignUp"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Register=OK"><img src="<?php print $template; ?>lock_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["SignUp"]; ?>" /></a></legend>
+              <legend><a title="<?php echo $_LANG["SignUp"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Register=OK"><img src="<?php print $template; ?>lock_add.gif" width="16" height="16" alt="<?php echo $_LANG["SignUp"]; ?>" /></a></legend>
               <a title="<?php echo $_LANG["SignUp"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Register=OK"><?php echo $_LANG["SignUp"]; ?></a>
 			</fieldset>
 			<br/></td></tr>
 			<tr><td><fieldset>
-              <legend><a title="<?php echo $_LANG["ForgotPassword"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK"><img src="<?php print $template; ?>lock_break.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["ForgotPassword"]; ?>" /></a></legend>
+              <legend><a title="<?php echo $_LANG["ForgotPassword"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK"><img src="<?php print $template; ?>lock_break.gif" width="16" height="16" alt="<?php echo $_LANG["ForgotPassword"]; ?>" /></a></legend>
               <a title="<?php echo $_LANG["ForgotPassword"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Passport=OK"><?php echo $_LANG["ForgotPassword"]; ?></a>
               </fieldset>
 			<br/></td></tr>
 			<tr><td><fieldset>
-              <legend><a title="<?php echo $_LANG["Share"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Share=OK"><img src="<?php print $template; ?>group_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /><img src="<?php print $template; ?>comments_add.gif" width="16" height="16" border="0" alt="<?php echo $_LANG["Share"]; ?>" /></a></legend>
+              <legend><a title="<?php echo $_LANG["Share"]; ?>" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Share=OK"><img src="<?php print $template; ?>group_add.gif" width="16" height="16" alt="<?php echo $_LANG["Share"]; ?>" /><img src="<?php print $template; ?>comments_add.gif" width="16" height="16" alt="<?php echo $_LANG["Share"]; ?>" /></a></legend>
               <a title="<?php echo $_LANG["Share"]; ?>" class="SectionLink" href="?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;Share=OK"><?php echo $_LANG["Share"]; ?></a>
               </fieldset>
               <br/></td></tr>
@@ -78,7 +78,7 @@
 
 
 
-        <table align="center" width="500" cellpadding="10" class="FormWhite">
+        <table style="margin: 0 auto; border: 0px;" width="500" cellpadding="10" class="FormWhite">
           <tr>
             <td>
 <?php
@@ -90,11 +90,11 @@
  {
 ?>
 			<fieldset>
-              <legend><strong><img title="<?php echo $_LANG["Product"]; ?>" src="<?php print $template; ?>arac.<?php echo rand(1,4); ?>.32x32.gif" width="34" height="32" alt="<?php echo $_LANG["Product"]; ?>" align="absmiddle"/>
+              <legend><strong><img title="<?php echo $_LANG["Product"]; ?>" src="<?php print $template; ?>arac.<?php echo rand(1,4); ?>.32x32.gif" width="34" height="32" alt="<?php echo $_LANG["Product"]; ?>" />
               <?php echo $_LANG["Product"]; ?></strong></legend>
 
 
-<table border="0" align="center" width="500">
+<table style="margin: 0 auto; border: 0px;" width="500">
 <tr>
 <td>
 <?php echo $_LANG["LoginText1"]; ?>

@@ -37,22 +37,12 @@ xsi:schemaLocation="http://www.w3.org/1999/xhtml http://www.w3.org/MarkUp/SCHEMA
  
   <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
   <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8"/>
-  <title><?php print $page["Title"]; ?></title>
-  <meta name="keywords" content="<?php
-   $fromtemp = array('/  /', '/\t/', '/\n/');
-   $totemp = array('', '', '');
-   $pagekeys1 = (preg_replace($fromtemp, $totemp, $page["Key"]));
-   echo $pagekeys1;
-   ?>" />
-  <meta name="description" content="<?php
-   $fromtemp = array('/  /', '/\t/', '/\n/');
-   $totemp = array('', '', '');
-   $pagekeys2 = (preg_replace($fromtemp, $totemp, $page["Description"]));
-   echo $pagekeys2;
-  ?>" />
+  <title><?php echo $page["Title"]; ?></title>
+  <meta name="keywords" content="<?php echo $page["Title"]; ?>" />
+  <meta name="description" content="<?php echo $page["Title"]; ?>" />
   <meta name="copyright" content="&copy; <?php print date("Y"); ?> Polimore" />
-  <meta name="pragma" content="no-cache">
-  <meta http-equiv="cache-control" content="no-cache">
+  <meta name="pragma" content="no-cache" />
+  <meta http-equiv="cache-control" content="no-cache" />
   <meta http-equiv="expires" content="<?php echo date("D, d M Y H:m:s \G\M\T"); ?>" />
   <meta name="date" content="<?php echo date("Y-m-d\TH:m:s")."+0100"; ?>" />
   <link type="image/x-icon" href="<?php print $HOSTNAME.$template; ?>favicon.ico" rel="shortcut icon" />
@@ -100,7 +90,7 @@ if(isset($_SESSION["USRID"]))
 
 </head>
 <body>
-<table class="<?php print $css_table_rthv; ?>" align="center" cellpadding="0" cellspacing="0" >
+<table class="<?php print $css_table_rthv; ?>" style="margin: 0 auto; border-collapse: separate; border-spacing: 0;" cellpadding="0" cellspacing="0" >
   <tbody>
     <tr>
       <td class="table_a_rlt"></td>
@@ -117,7 +107,7 @@ if(isset($_SESSION["USRID"]))
       <td class="table_a_rhl"></td>
       <td rowspan="2" class="<?php print $css_table_a_rthvb; ?>"><span class="table_b_ttext2lb">
 		<?php
-			print "<img style='width: 17px; height: 16px; border: 0px' alt='".$WEB[$URLPE["Language"]][0]["Title"]."' title='".$WEB[$URLPE["Language"]][0]["Title"]."' align='absmiddle' src='".$HOSTNAME.$template."arac.".rand(1,4).".17x16.gif'/>";
+			print "<img style='width: 17px; height: 16px; border: 0px' alt='".$WEB[$URLPE["Language"]][0]["Title"]."' title='".$WEB[$URLPE["Language"]][0]["Title"]."' src='".$HOSTNAME.$template."arac.".rand(1,4).".17x16.gif'/>";
 			print $toplink; 
 			if(isset($_SESSION["USRID"]))print " <span class='table_a_ttext1'><font size='2'><strong>".$_SESSION["UCOMPANY"]."</strong></font></span> | ";
 			print getWebFlags($L);
@@ -145,7 +135,7 @@ if(isset($_SESSION["USRID"]))
       <table width="100%">
         <tbody>
           <tr>
-            <td valign="top" width="190">
+            <td valign="top" style="width: 190px;" >
             <table cellpadding="0" cellspacing="0" width="100%">
               <tbody>
                 <tr style="background-color: #e1e1e1;">
@@ -224,7 +214,7 @@ if(isset($_SESSION["USRID"]))
                   <?php
 					foreach($menu as $key => $value)
 					{
-						if($value["Icon"] != "")print "<img style='width: 17px; height: 16px;' border='0' alt='".$value["Name"]."' title='".$value["Name"]."' align='absmiddle' src='".$HOSTNAME.$template.$value["Icon"]."'/>";
+						if($value["Icon"] != "")print "<img style='width: 17px; height: 16px;' alt='".$value["Name"]."' title='".$value["Name"]."' src='".$HOSTNAME.$template.$value["Icon"]."'/>";
 						print "<a href='".$value["Link"]."' class='table_a_ttext1lb' title='".$value["Name"]."'>".$value["Name"]."</a><br/>";
 					}
                   ?>
@@ -251,12 +241,22 @@ if(isset($_SESSION["USRID"]))
                 <tr style="background-color: #efefef;">
                   <td class="table_a_rhl"></td>
                   <td class="table_a_ttext1">
-					<form method="post" action="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;SEARCH=OK">
-					<?php
-						print  $_LANG["Search"].' <input type="text" name="search" size="11" /> ';
-						print '<input type="image" name="SearchButton" value="OK" alt="'.$_LANG["Search"].'" title="'.$_LANG["Search"].'" border="0" src="'.$HOSTNAME.$template.'search.gif" />';
+					
+          <form method="post" action="index.php?<?php echo encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;SEARCH=OK">
+					<div>
+          <?php
+          	if(isset($_SESSION["SEARCH"]))
+						{
+							$SEARCH = $_SESSION["SEARCH"];
+						}
+            else $SEARCH = '';
+
+						print  $_LANG["Search"].' <input type="text" name="search" size="11" value="'.$SEARCH.'"/> ';
+						print '<input type="image" name="SearchButton" value="OK" alt="'.$_LANG["Search"].'" title="'.$_LANG["Search"].'" src="'.$HOSTNAME.$template.'search.gif" />';
 					?>
+          </div>
 					</form>
+          
                   </td>
                   <td class="table_a_rhr"></td>
                 </tr>
@@ -280,7 +280,7 @@ if(isset($_SESSION["USRID"]))
                 <tr style="background-color: #efefef;">
                   <td class="table_a_rhl"></td>
                   <td class="table_a_ttext1">
-					<a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;RECYCLEBIN=OK" class='table_a_ttext1lb' title="<?php print $_LANG["Recyclebin"]; ?>"> Silinmiş Öğeler <img src="<?php print $HOSTNAME.$template; ?>recyclebin.gif" align="absmiddle"  alt="<?php print $_LANG["Recyclebin"]; ?>" style="width: 24px; height: 24px; border: 0px;" /></a>
+					<a href="index.php?<?php print encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]); ?>&amp;RECYCLEBIN=OK" class='table_a_ttext1lb' title="<?php print $_LANG["Recyclebin"]; ?>"> Silinmiş Öğeler <img src="<?php print $HOSTNAME.$template; ?>recyclebin.gif" alt="<?php print $_LANG["Recyclebin"]; ?>" style="width: 24px; height: 24px; border: 0px;" /></a>
                   </td>
                   <td class="table_a_rhr"></td>
                 </tr>
@@ -305,8 +305,8 @@ if(isset($_SESSION["USRID"]))
                 </tr>
                 <tr style="background-color: #e1e1e1;">
                   <td class="table_a_rhl"></td>
-                  <td class="table_a_ttext1"><?php print $_LANG["SponsorLinks"]; ?><br />
-                  <?php print getSponsor(); ?><br/>
+                  <td class="table_a_ttext1"><?php echo $_LANG["SponsorLinks"]; ?><br />
+                  <?php echo getSponsor(); ?><br/>
                   </td>
                   <td class="table_a_rhr"></td>
                 </tr> 
@@ -351,7 +351,7 @@ if(isset($_SESSION["USRID"]))
  				  <a href='javascript:history.forward(1)'  title='<?php print $_LANG["Forward"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt="<?php print $_LANG["Forward"]; ?>" src="<?php echo $HOSTNAME; ?>img/template/design1/16-arrow-right-grey.gif" /></a>
 				  <?php $uplink = getWebUpLink($URLPE["Language"], $URLPE["PageId"]); ?>
 				  <a href='<?php print $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $uplink["Node"]); ?>' title='<?php print $uplink["Title"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["Up"]; ?>' src="<?php echo $HOSTNAME; ?>img/template/design1/16-em-open-grey.gif" /></a>
-          <a href="<?php print $url3.$tail; ?>" title="<?php print $_LANG["Rss"]; ?> | <?php print $page["Title"]; ?>"><img src="img/template/design1/feed-grey.gif" style="width: 16px; height: 16px; border: 0px;" /></a>
+          <a href="<?php print $url3.$tail; ?>" title="<?php print $_LANG["Rss"]; ?> | <?php print $page["Title"]; ?>"><img src="img/template/design1/feed-grey.gif" alt="RSS" style="width: 16px; height: 16px; border: 0px;" /></a>
  				  <a href="<?php print $url4.$tail; ?>" title="<?php print $_LANG["Print"]; ?> | <?php print $page["Title"]; ?>"><img style="width: 16px; height: 16px; border: 0px;" alt="<?php print $_LANG["Print"]; ?>" src="<?php echo $HOSTNAME; ?>img/template/design1/printer-grey.gif" /></a>
 				  <a href='<?php print $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;FUTURES=OK"; ?>' title='<?php print $_LANG["Futures"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["Futures"]; ?>' src="<?php print $HOSTNAME.$template; ?>polimore.16x16.grey.gif" /></a>
 				  <img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["SupportCenter"]; ?>' title='<?php print $_LANG["SupportCenter"]; ?>' src="<?php print $HOSTNAME.$template; ?>wrench_orange_grey.gif" />
@@ -371,7 +371,7 @@ if(isset($_SESSION["USRID"]))
             </table>
             </td>
             <td valign="top">
-            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <table cellpadding="0" cellspacing="0" width="100%">
               <tbody>
                 <tr>
                   <td class="table_b_rlt"></td>
@@ -419,7 +419,7 @@ if(isset($_SESSION["USRID"]))
     <tr class="table_a_rthvr">
       <td class="table_a_rhl"></td>
       <td class="copyright">
-        <table cellpadding="0" cellspacing="0" width="100%">
+        <table style="margin: 0 auto; border-collapse: separate; border-spacing: 0;" cellpadding="0" cellspacing="0" width="100%">
           <tr>
             <td><a href='<?php echo $BASENAME; ?>' title="<?php echo $BASENAME; ?>"><span class="poli">Poli</span><span class="more">more</span></a><span class="copyright"> &copy; <a href='<?php print $HOSTNAME; ?>' class='copyright'><?php print $_LANG["Product"]; ?></a> <?php print date("Y"); ?><br/></span><span class="copyright"><?php print $_LANG["AllRightsReserved"]; ?></span></td>
             <td style="text-align: right;">

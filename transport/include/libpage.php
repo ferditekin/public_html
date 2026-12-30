@@ -699,7 +699,7 @@ function getSponsor()
 			$height = $height * $ratio;
 		}
 
-		$resulttext .= "<img src='".$result["Image"]."' style='width: ".$width."px; height: ".$height."px; border: 0px;' alt='".$result["Name"]."' title='".$result["Name"]."' align='center' /><br/>";
+		$resulttext .= "<img src='".$result["Image"]."' style='width: ".$width."px; height: ".$height."px; border: 0px;' alt='".$result["Name"]."' title='".$result["Name"]."' /><br/>";
 	}
 	if($result["Description"])$resulttext .= $result["Description"]."<br/>";
 	$resulttext .= "</a>";
