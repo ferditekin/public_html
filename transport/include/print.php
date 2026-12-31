@@ -12,24 +12,18 @@ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 xsi:schemaLocation="http://www.w3.org/1999/xhtml http://www.w3.org/MarkUp/SCHEMA/xhtml11.xsd" 
 >
 <head>
-  <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
   <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
   <title><?php print $_LANG["Print"]." | ".$page["Title"]; ?></title>
   <meta name="keywords" content="<?php
-   $fromtemp = array('/  /', '/\t/', '/\n/');
-   $totemp = array('', '', '');
-   $pagekeys1 = (preg_replace($fromtemp, $totemp, $page["Key"]));
-   echo $pagekeys1;
+      echo $page["Title"];
    ?>" />
   <meta name="description" content="<?php
-   $fromtemp = array('/  /', '/\t/', '/\n/');
-   $totemp = array('', '', '');
-   $pagekeys2 = (preg_replace($fromtemp, $totemp, $page["Description"]));
-   echo $pagekeys2;
+      echo $page["Title"];
   ?>" />
   <meta name="copyright" content="&copy; <?php print date("Y"); ?> Polimore" />
-  <meta name="pragma" content="no-cache">
-  <meta http-equiv="cache-control" content="no-cache">
+  <meta name="pragma" content="no-cache" />
+  <meta http-equiv="cache-control" content="no-cache" />
   <meta http-equiv="expires" content="<?php echo date("D, d M Y H:m:s \G\M\T"); ?>" />
   <meta name="date" content="<?php echo date("Y-m-d\TH:m:s")."+0100"; ?>" />
   <link type="image/x-icon" href="<?php print $HOSTNAME.$template; ?>favicon.ico" rel="shortcut icon" />
@@ -80,11 +74,11 @@ if(isset($_SESSION["USRID"]))
 ?>
 </head>
 <body>
-<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" class="FormWhite">
+<table style="margin: 0 auto; border: 0px;" cellpadding="0" cellspacing="0" width="100%" class="FormWhite">
     <thead>
     <tr>
       <td></td>
-      <td><?php print $css_print_logo; ?><hr size='1' noshade='noshade' /></td>
+      <td><?php print $css_print_logo; ?><hr /></td>
       <td></td>
     </tr>
     </thead>
@@ -96,7 +90,7 @@ if(isset($_SESSION["USRID"]))
         <tbody>
           <tr>
             <td valign="top">
-            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <table style="margin: 0 auto; border: 0px;" cellpadding="0" cellspacing="0" width="100%">
               <tbody>
                 <tr>
                   <td></td>

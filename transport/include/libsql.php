@@ -1852,7 +1852,7 @@ function SystemTreeView($STBName)
 		echo '
 				<table width="100%"><tr><td>
 				<fieldset>
-	              <legend><strong><img src="'.$template.'tree_component_white.gif" width="16" height="16" border="0" title="Organizasyon Şemaları" alt="Organizasyon Şemaları" align="absmiddle"> Organizasyon Şemaları</strong></legend>';
+	              <legend><strong><img src="'.$template.'tree_component_white.gif" width="16" height="16" border="0" title="Organizasyon Şemaları" alt="Organizasyon Şemaları" /> Organizasyon Şemaları</strong></legend>';
 	
 		if($Row["count(*)"] <= 0)
 		{
@@ -1967,7 +1967,7 @@ function SystemTreeViewAll($UserID)
 			echo '
 					<table  width="100%"><tr><td>
 					<fieldset>
-					  <legend><strong><img src="'.$template.'tree_component_white.gif" width="16" height="16" border="0" title="Organizasyon Şemaları '.$userstr.'" alt="Organizasyon Şemaları '.$userstr.'" align="absmiddle"> Organizasyon Şemaları '.$userstr.'</strong></legend>';
+					  <legend><strong><img src="'.$template.'tree_component_white.gif" width="16" height="16" border="0" title="Organizasyon Şemaları '.$userstr.'" alt="Organizasyon Şemaları '.$userstr.'" /> Organizasyon Şemaları '.$userstr.'</strong></legend>';
 		
 			if($Row['count(*)'] <= 0 || $Row['count(*)'] == '' )
 			{
@@ -2397,8 +2397,8 @@ function ActivateNewAccount($key)
 
 	$check = -1;
 	$uname = "";
-	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
-	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
+	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br/>';
+	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br/>';
 	$udate = date("Y.m.d");
 	if($Row["UIA"] == "")
 	{
@@ -2746,8 +2746,8 @@ function ChangeInformation($mail, $password, $passwordconfirm, $uname, $usirname
 	//$str = "select UIN from Mtbf_User where (UIN='$mail')";
 	//$Row = FetchDb($str);
 	//$check = -1;
-	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
-	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
+	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br/>';
+	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br/>';
 	$returnlink = "<br><a href='change.info.php?LANGUAGE=".$_LANG["Lang"]."&amp;CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
 
 	//$str = "update Mtbf_User set UIP=password('$key') where (UIN='$mail')";
@@ -2819,8 +2819,8 @@ function ChangeInformation2($mail, $password, $passwordconfirm, $uname, $usirnam
 	//$Row = FetchDb($str);
 	//$check = -1;
 
-	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
-	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
+	$warningicon = '<img src="'.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br/>';
+	$okicon = '<img src="'.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br/>';
 	$returnlink = "<br><a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;CHANGEINFO=OK'><br/><br/>".$_LANG["Return"]."</a>";
 
 	//$str = "update Mtbf_User set UIP=password('$key') where (UIN='$mail')";
@@ -2925,7 +2925,7 @@ function HelpLink($HelpString, $Extension)
 		$j = 1;
 		while ($j <= $Link[0]["count"])
 		{
-			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' class='table_a_ttext1lb' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' border='0' align='absmiddle' /></a> ";
+			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' class='table_a_ttext1lb' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' alt='questionmark' /></a> ";
 			$j++;
 		}
 	}
@@ -2934,17 +2934,17 @@ function HelpLink($HelpString, $Extension)
 	{
 		print
 		"
-                <tr bgcolor=\"#e1e1e1\"> <!-- help bubbles -->
+                <tr style='background-color: #e1e1e1;'>
                   <td class=\"table_a_rlt\"></td>
                   <td class=\"table_a_rvt\"></td>
                   <td class=\"table_a_rrt\"></td>
                 </tr>
-                <tr bgcolor=\"#e1e1e1\">
+                <tr style='background-color: #e1e1e1;'>
                   <td class=\"table_a_rhl\"></td>
                   <td class=\"table_a_ttext1\">
 		";
 		echo '<table><tr><td><fieldset>';
-		echo '<legend><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;String='.$HelpString.'&amp;Extension='.$Extension.'" class="table_a_ttext1lb"><img src="'.$template.'questionmark.16x16.2.gif" border="0" align="absmiddle" /> '.$_LANG["HelpBubbles"].'</a></legend>';
+		echo '<legend><a href="index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"]).'&amp;String='.$HelpString.'&amp;Extension='.$Extension.'" class="table_a_ttext1lb"><img src="'.$template.'questionmark.16x16.2.gif" alt="questionmark" /> '.$_LANG["HelpBubbles"].'</a></legend>';
 
 		$j = 1;
 		while ($j <= $Link[0]["count"])
@@ -2958,12 +2958,12 @@ function HelpLink($HelpString, $Extension)
                   </td>
                   <td class=\"table_a_rhr\"></td>
                 </tr> 
-                <tr bgcolor=\"#e1e1e1\"> 
+                <tr style='background-color: #e1e1e1;'> 
                   <td class=\"table_a_rlb\"></td>
                   <td class=\"table_a_rvb\"></td>
                   <td class=\"table_a_rrb\"></td>
                 </tr>
-			    <tr height=\"1\">
+			    <tr style='height: 1px;'>
 			      <td></td>
 			      <td></td>
 			      <td></td>
@@ -2995,7 +2995,7 @@ function HelpBoard($HelpString, $Extension)
 		while ($j <= $Link[0]["count"])
 		{
 			$Link[$j]["File"] = $Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension;
-			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' border='0' align='absmiddle' /></a> ";
+			$Link[$j]["Link"] = "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&Filename=".$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."' title='".$Path.$HelpString.".".$j.".".$_LANG["Lang"].".".$Extension."'><img src='".$template."questionmark.16x16.gif' alt='questionmark' /></a> ";
 			$j++;
 		}
 	}
@@ -3011,7 +3011,7 @@ function HelpBoard($HelpString, $Extension)
 			$Link[$j]["File"];
 			$anew = str_replace("help/", "", $Link[$j]["File"]); 
 			require_once($Link[$j]["File"]);
-			$A .= "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&Filename=".$anew."' title='".$Title."' class='table_a_ttext1lb'><img src='".$template."questionmark.16x16.gif' border='0' align='absmiddle' /> ".$Title."</a><br/>";
+			$A .= "<a href='index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&Filename=".$anew."' title='".$Title."' class='table_a_ttext1lb'><img src='".$template."questionmark.16x16.gif' alt='questionmark'/> ".$Title."</a><br/>";
 			$j++;
 		}
 
@@ -3081,7 +3081,7 @@ function HelpFile($Filename)
 			<table width="100%">
 			  <tr>
 				<td> <fieldset>
-				  <legend><strong><img title="'.$Title.'" src="'.$template.'book_open.gif" width="16" height="16" alt="'.$Title.'" align="absmiddle" /> '.$Title.'</strong></legend>
+				  <legend><strong><img title="'.$Title.'" src="'.$template.'book_open.gif" width="16" height="16" alt="'.$Title.'" /> '.$Title.'</strong></legend>
 		';
 
 		$A["Text"] .= $Message;
@@ -3120,7 +3120,7 @@ function HelpFile($Filename)
 				<table width="100%">
 				  <tr>
 					<td> <fieldset>
-					  <legend><strong><img title="'.$Title.'" src="'.$template.'book_open.gif" width="16" height="16" alt="'.$Title.'" align="absmiddle" /> '.$Title.'</strong></legend>
+					  <legend><strong><img title="'.$Title.'" src="'.$template.'book_open.gif" width="16" height="16" alt="'.$Title.'" /> '.$Title.'</strong></legend>
 			';
 	
 			$A["Text"] .= $Message;
@@ -5224,8 +5224,8 @@ function SendToSupportMessage($supportkey, $ORGID, $UID, $date, $time, $organiza
 	global $_LANG, $template, $HOSTNAME, $mysqli;
 
 	$supporttext2 = str_replace(array("\r\n","\r","\n","\\r","\\n","\\r\\n"),"<br />", $supporttext);
-	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" align="absmiddle" /><br/>';
-	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" align="absmiddle" /><br/>';
+	$warningicon = '<img src="'.$HOSTNAME.$template.'16-message-warn.gif" width="16" height="16" alt="'.$_LANG["Warning"].'" /><br/>';
+	$okicon = '<img src="'.$HOSTNAME.$template.'16-em-check.gif" width="16" height="16" alt="'.$_LANG["Ok"].'" /><br/>';
 	//$returnlink = "<br><a href='".$HOSTNAME."?Register=OK&amp;email=".$mail."&amp;emailconfirm=".$emailconfirm."&amp;uname=".$uname."&amp;usirname=".$usirname."'><br /><br />".$_LANG["Return"]."</a>";
 
 	$mailtext = "Sayın ".$name." ".$sirname.",<br /><br />".ConvertMysqlToHtmlDate($date, ".")." tarihinde ".$supportkey." numarasıyla iletmiş olduğunuz mesajınız destek merkezimize ulaşmış bulunmaktadır. Gerekli görüldüğü takdirde size en kısa sürede bilgi verilecektir.<br /><br /> 

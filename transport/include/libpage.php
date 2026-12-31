@@ -539,7 +539,7 @@ function getWebPageRelated($language = "tr", $page = 0)
 		$RELATED = "";
 		$i = 0;
 
-		$RELATED = "<br/><hr size=1 no shade /><strong>".$_LANG["RelatedPages"].":</strong><br/>";
+		$RELATED = "<br/><hr /><strong>".$_LANG["RelatedPages"].":</strong><br/>";
 		while($i < $related[0]["_count"])
 		{
 			if($related[$i]["Node"] != $page)$RELATED .= "<a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $related[$i]["Node"])."' class='table_a_ttext1lb'>".$related[$i]["Name"]."</a> ";
