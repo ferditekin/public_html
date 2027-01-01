@@ -44,25 +44,25 @@
 		$style = 'class="attension1"';
 	}
  ?>	
-    <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+    <table width="100%" cellpadding="0" cellspacing="0" >
         <tr> 
           <td> 
               <fieldset>
               
             <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; ".RecordIDGeneratorDe("C", $_POST["recordid"]);  ?></strong></legend>
              
-            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+            <table width="100%" cellpadding="0" cellspacing="0">
               <tr> 
-                <td><table width="100%" border="0" cellspacing="0" cellpadding="5">
+                <td><table width="100%" cellspacing="0" cellpadding="5">
                     <tr align="center"> 
-                      <td> <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+                      <td> <table width="100%" cellspacing="0" cellpadding="0" >
                           <tr> 
                             <td <?php echo $style; ?>>
 							  <?php echo $message; ?>
                             </td>
                           </tr>
                         </table><br/>
-                        <table border="0" cellspacing="1" cellpadding="1">
+                        <table cellspacing="1" cellpadding="1">
                           <tr> 
                             <td>
 							
@@ -119,10 +119,10 @@
 												<td>Düzenle</td>
 											</tr>
 											<tr>
-												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&COA=OK&EDIT=OK&ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."table.gif' width='16' height='16' border='0' title='Gelir &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Gelir &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></td>
-												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 203)."&TREENUMBER=".$_POST['tree']."&NODENUMBER=".$_POST['node']."&MOVE=OK&ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."tree_node2.gif' width='16' height='16' border='0' title='Taşı &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Taşı &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></td>
-												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&EDIT=OK&COPYID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."copy.gif' width='16' height='16' border='0' title='Kopyala &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Kopyala &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></td>
-												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&EDIT=OK&ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."layout_edit.gif' width='16' height='16' border='0' title='Düzenle &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Düzenle &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></td>
+												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;COA=OK&amp;EDIT=OK&amp;ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."table.gif' width='16' height='16' title='Gelir &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Gelir &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></th>
+												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 203)."&amp;TREENUMBER=".$_POST['tree']."&amp;NODENUMBER=".$_POST['node']."&amp;MOVE=OK&amp;ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."tree_node2.gif' width='16' height='16' title='Taşı &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Taşı &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></th>
+												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;EDIT=OK&amp;COPYID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."copy.gif' width='16' height='16' title='Kopyala &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Kopyala &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></th>
+												<th><a href='".$HOSTNAME."index.php?".encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", 103)."&amp;EDIT=OK&amp;ID=".$QuickResult["ID"]."'><img src='".$HOSTNAME.$template."layout_edit.gif' width='16' height='16' title='Düzenle &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' alt='Düzenle &gt;&gt; ".$QuickResult["PName"]." ".$QuickResult["PSirname"]."' /></a></th>
 											</tr>
 										</table>
 										</fieldset>

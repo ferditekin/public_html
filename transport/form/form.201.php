@@ -11,15 +11,20 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
@@ -194,12 +199,12 @@ else $request_uri = "";
 							$record = "MoveAs";
 						  }
 						  ?>
-                              <form method="post">
-
+                              <form method="post" action="">
+                                <fieldset>
                               <?php SelectTreeBoxScript("tree"); ?>
 
                                 <select name="node">
-                                  <option value="0" selected >Bölüm seç...</option>
+                                  <option value="0" selected="selected" >Bölüm seç...</option>
                                 </select>
 
 								<input name="recordid" type="hidden" id="recordid" value="<?php echo $Result["ID"]; ?>" />
@@ -207,6 +212,7 @@ else $request_uri = "";
 								<input name="request_uri" type="hidden" id="request_uri" value="<?php echo $request_uri; ?>" />
 								<input name="SAVEAS" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
                                 <input name="Input" type="submit" value="<?php echo $kaydet; ?>" />
+                                </fieldset>
                               </form></td>
                             <?php } ?>
                           </tr>

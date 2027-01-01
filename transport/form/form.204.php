@@ -13,42 +13,49 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
 
 <?php
-	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" title="check1" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" title="check2" />';
 
 
 	
 ?>
-      <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+      <table width="100%" cellpadding="0" cellspacing="0" >
         <tr> 
           <td> 
               <fieldset>
               <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]."  (1. Aşama)"; ?></strong></legend> Öncelikle taşıyacağınız kayıtların bulunduğu şema alt bölümünü seçiniz.
-            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+            <table width="100%" cellpadding="0" cellspacing="0" >
                     <tr> 
-                      <td colspan="2" align="center"> 
-                        <br/> <table border="0" cellspacing="1" cellpadding="1">
-                          <tr></td> <form method="post">
+                      <td colspan="2" > 
+                        <br/> <table cellspacing="1" cellpadding="1">
+                          <tr><td> <form method="post" action="">
+                            <fieldset>
                                 <?php SelectTreeBoxScript("tree"); ?>
                                 <select name="node">
-                                  <option value="0" selected >Bölüm seç...</option>
+                                  <option value="0" selected="selected" >Bölüm seç...</option>
                                 </select>
                                 <input name="Input" type="submit" value="Sonraki aşamaya geç" />
                                 <input name="VALIDATE" type="hidden" id="VALIDATE" value="<?php print $URLPE["PageId"]; ?>" />
+                                </fieldset>
                               </form>
                               </td>
                           </tr>

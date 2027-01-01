@@ -11,15 +11,20 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
@@ -79,15 +84,15 @@ function setCities(chooser)
 	}
 	
 ?>
-      <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+      <table width="100%" cellpadding="0" cellspacing="0" >
         <tr> 
           <td> 
               <fieldset>
-              <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]."  (2. Aşama)"; ?></strong></legend> Kayıtların taşınacağı şema alt bölümünü seçiniz.
-            <table width="100%" border="0" cellpadding="0" cellspacing="0" >
+              <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]."  (3. Aşama)"; ?></strong></legend> Kayıtların taşınacağı şema alt bölümünü seçiniz.
+            <table width="100%" cellpadding="0" cellspacing="0" >
             <tr>
             <td><br/><br/>
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" >
+            <table width="100%" cellspacing="0" cellpadding="0" >
                           <tr> 
                             <td <?php echo $style; ?>>
 							  <?php echo $message; ?>
@@ -97,19 +102,22 @@ function setCities(chooser)
             </td>
             </tr>
                     <tr> 
-                      <td colspan="2" align="center"> 
-                        <br/> <table border="0" cellspacing="1" cellpadding="1">
+                      <td colspan="2" > 
+                        <br/> <table cellspacing="1" cellpadding="1">
                           <tr>
                           <td>
                           <?php if($error == 1){ ?>
-                          <form method="post">
+                          <form method="post" action="">
+							<fieldset>
                           		<input name="tree" type="hidden" value="<?php if(isset($_POST["tree0"]))echo $_POST["tree0"];  ?>" />
                                 <input name="node" type="hidden" value="<?php if(isset($_POST["node0"]))echo $_POST["node0"];  ?>" />
                                 <input name="VALIDATE" type="hidden" id="VALIDATE" value="<?php print $URLPE["PageId"]; ?>" />
                                 <input name="Input" type="submit" value="&lt;&lt; Geri" />
+							</fieldset>
                               </form>
-                          </td>
+                          
                            <?php } ?>
+						   </td>
                           <?php if($error == 0){ ?>
                           <td> 
                           

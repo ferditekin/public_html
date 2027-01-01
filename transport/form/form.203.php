@@ -11,15 +11,20 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
@@ -61,8 +66,8 @@ if((isset($_GET["MOVE"]) && isset($_GET["ID"])))
 ?>
 
 <?php
-	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" alt="check1" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" alt="check2" />';
 
 	$message = "Devam etmek için bir sonraki aşamaya geçebilirsiniz.";
 	$error = 0;
@@ -524,19 +529,21 @@ else $request_uri = "";
 							$record = "MoveAs";
 						  }
 						  ?>
-                              <form method="post">
+                              <form method="post" action="">
+                                <fieldset>
                           <?php 
 						  	//print $inputs;
 						  ?>
                                 <?php SelectTreeBoxScript("tree"); ?>
                                 <select name="node">
-                                  <option value="0" selected >Bölüm seç...</option>
+                                  <option value="0" selected="selected" >Bölüm seç...</option>
                                 </select>
 								 <input name="recordid" type="hidden" id="recordid" value="<?php echo $Result["ID"]; ?>" />
                                 <input name="record" type="hidden" id="record" value="<?php echo $record; ?>" />
 								<input name="request_uri" type="hidden" id="request_uri" value="<?php echo $request_uri; ?>" />
 								<input name="SAVEAS" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
                                 <input name="Input" type="submit" value="<?php echo $kaydet; ?>" />
+                                </fieldset>
                               </form></td>
                             <?php } ?>
                           </tr>
