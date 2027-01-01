@@ -1490,7 +1490,7 @@ function SelectTreeBoxScript($STBName, $Level=0)
 	}
 	else
 	{
-		print "\n\t<Select name='".$STBName."'  onchange='setCities(this)'>";
+		print "\n\t<select name='".$STBName."'  onchange='setCities(this)'>";
 		$jk = 0;
 		while($jk < $RowData[0]["_count"])
 		{

@@ -11,15 +11,20 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
@@ -39,8 +44,8 @@ if($_POST["name"] == "")
 	}
 }
 
-	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" alt="check1" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" alt="check2" />';
 
 	$message = "Devam etmek için bir sonraki aşamaya geçebilirsiniz.";
 	$error = 0;
@@ -541,8 +546,9 @@ if($_POST["name"] == "")
                         </table>
                         <br/> <table border="0" cellspacing="1" cellpadding="1">
                           <tr> 
-                            <td> <form name="validate102_1" id="validate102_1" method="post">
-                                <input name="record" type="hidden" id="record" value="Edit" />
+                            <td> <form name="validate102_1" id="validate102_1" method="post" action="">
+                              <fieldset>
+                                <input name="record" type="hidden" id="record1" value="Edit" />
                                 <?php 
                                   $inputs = '';
                                   foreach ($_POST as $k => $v) {
@@ -563,6 +569,7 @@ if($_POST["name"] == "")
                                   echo $inputs;
 						                    ?>
                                 <input name="Input" type="submit" value="&lt;&lt; Geri" />
+                              </fieldset>
                               </form></td>
                             <?php if($error == 0){ ?>
                             <td> 
@@ -578,7 +585,8 @@ if($_POST["name"] == "")
 							$_POST["record"] = "Edit";
 						  }
 						  ?>
-                              <form name="validate102_2" id="validate102_2" method="post">
+                              <form name="validate102_2" id="validate102_2" method="post" action="">
+                                <fieldset>
                                 <?php 
 						  	print $inputs;
 						  ?>
@@ -588,7 +596,7 @@ if($_POST["name"] == "")
                                   <option value="" >Bölüm seç...</option>
                               </select>   
 
-                                <input name="record" type="hidden" id="record" value="<?php echo $_POST["record"]; ?>" />
+                                <input name="record" type="hidden" id="record2" value="<?php echo $_POST["record"]; ?>" />
                                 <input name="numberplate" type="hidden" value="<?php echo $numberplate; ?>" />
                                 <input name="capacity1" type="hidden" value="<?php echo $capacity1; ?>" />
                                 <input name="capacity2" type="hidden" value="<?php echo $capacity2; ?>" />
@@ -598,14 +606,18 @@ if($_POST["name"] == "")
                                 <input name="SAVE" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
                                 <input name="dependent" type="hidden" value="<?php echo $dependent; ?>" />
                                 <input name="Input" type="submit" value="<?php echo $kaydet; ?>" />
+                              </fieldset>
                               </form></td>
                             <?php } ?>
                             <?php if($_POST["recordid"] != 0 && $error == 0){ ?>
-                            <td> <form name="validate102_3" id="validate102_3" method="post">
+                            <td>
+                              </fieldset>
+                               <form name="validate102_3" id="validate102_3" method="post" action="">
+                                <fieldset>
                                 <?php 
 						  	print $inputs;
 						  ?>
-                                <input name="record" type="hidden" id="record" value="Save" />
+                                <input name="record" type="hidden" id="record3" value="Save" />
                                 <input name="numberplate" type="hidden" value="<?php echo $numberplate; ?>" />
                                 <input name="capacity1" type="hidden" value="<?php echo $capacity1; ?>" />
                                 <input name="capacity2" type="hidden" value="<?php echo $capacity2; ?>" />
@@ -615,6 +627,7 @@ if($_POST["name"] == "")
                                 <input name="SAVEAS" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
                                 <input name="dependent" type="hidden" value="<?php echo $dependent; ?>" />
                                 <input name="Input" type="submit" value="Kaydet" />
+                                </fieldset>
                               </form></td>
                             <?php } ?>
                           </tr>

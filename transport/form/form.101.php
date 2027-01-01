@@ -4,7 +4,6 @@
 
 	require_once("include/libsql.php");
 ?>
-<link rel="stylesheet" type="text/css" href="javascript/epoch_styles.css" />
 <script type="text/javascript" src="javascript/epoch_classes.js"></script>
 <script type="text/javascript">
 var dp_cal,dp_cal2,dp_cal3,dp_cal3;
@@ -127,7 +126,7 @@ else $request_uri = "";
 
       <table width="100%" border="0" cellpadding="0" cellspacing="0" >
         <tr> 
-          <td> <form name="form101_1" id="form101_1"  method="post">
+          <td> <form name="form101_1" id="form101_1"  method="post" action="">
               <fieldset>
               <legend><strong>
 				<?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; "; 
@@ -240,7 +239,7 @@ else $request_uri = "";
                           yazınız.</td></tr>
                             <tr> 
                               <td>Açıklama</td>
-                              <td><textarea name="description" rows="8" id="description"><?php if(isset($description))echo $description; ?></textarea></td>
+                              <td><textarea name="description" rows="8" cols="40" id="description"><?php if(isset($description))echo $description; ?></textarea></td>
                             </tr>
                           </table>
                           </fieldset></td>

@@ -11,22 +11,27 @@ echo 'const regiondb = {};';
 SelectTreeNodeBoxScript();
 ?>
 
-function setCities(chooser)
-{
+function setCities(chooser) {
     const cityChooser = chooser.form.elements["node"];
     const choice = chooser.value;
     const db = regiondb[choice] || [];
-    cityChooser.innerHTML = '<option value="">Bölüm seç...</option>';
+
+    // Listeyi sıfırla
+    cityChooser.options.length = 0;
+
+    // Varsayılan seçeneği nesne olarak ekle (HTML etiketi yazmadan)
+    cityChooser.add(new Option("Bölüm seç...", ""));
+
+    // Yeni seçenekleri ekle
     db.forEach(item => {
-        const option = new Option(item.text, item.value);
-        cityChooser.add(option);
+        cityChooser.add(new Option(item.text, item.value));
     });
 }
 </script>
 
 <?php
-	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" align="absmiddle" />';
-	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" align="absmiddle" />';
+	$check0 = '<img src="'.$HOSTNAME.$template.'16-em-check-0.gif" width="16" height="16" alt="check" />';
+	$check1 = '<img src="'.$HOSTNAME.$template.'16-em-check-1.gif" width="16" height="16" alt="check" />';
 
 	$message = "Devam etmek için bir sonraki aşamaya geçebilirsiniz.";
 	$error = 0;
@@ -691,8 +696,9 @@ function setCities(chooser)
                         </table>
                         <br/> <table border="0" cellspacing="1" cellpadding="1">
                           <tr> 
-                            <td> <form name="validate103_1" id="validate103_1" method="post">
-                                <input name="record" type="hidden" id="record" value="Edit" />
+                            <td> <form name="validate103_1" id="validate103_1" method="post" action="">
+								<fieldset>
+                                <input name="record" type="hidden" id="record3" value="Edit" />
                                 <?php 
                                   $inputs = '';
                                   foreach ($_POST as $k => $v) {
@@ -713,6 +719,7 @@ function setCities(chooser)
                                   echo $inputs;
 						  ?>
                                  <input name="Input" type="submit" value="&lt;&lt; Geri" />
+							</fieldset>
                               </form></td>
                             <?php if($error == 0){ ?>
                             <td> 
@@ -728,27 +735,31 @@ function setCities(chooser)
 							$_POST["record"] = "Edit";
 						  }
 						  ?>
-                              <form name="validate103_2" id="validate103_2" method="post">
+                              <form name="validate103_2" id="validate103_2" method="post" action="" >
+								<fieldset>
                                 <?php 
 						  	print $inputs;
 						  ?>
                                 <?php SelectTreeBoxScript("tree"); ?>
                                 <select name="node">
-                                  <option value="0" selected >Bölüm seç...</option>
+                                  <option value="0" selected="selected" >Bölüm seç...</option>
                                 </select>
-                                <input name="record" type="hidden" id="record" value="<?php echo $_POST["record"]; ?>" />
+                                <input name="record" type="hidden" id="record1" value="<?php echo $_POST["record"]; ?>" />
                                 <input name="Input" type="submit" value="<?php echo $kaydet; ?>" />
                                 <input name="SAVE" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
+								</fieldset>
                               </form></td>
                             <?php } ?>
                             <?php if($_POST["recordid"] != 0 && $error == 0){ ?>
-                            <td> <form name="validate103_3" id="validate103_3" method="post">
+                            <td> <form name="validate103_3" id="validate103_3" method="post" action="" >
+								<fieldset>
                                 <?php 
 						  	print $inputs;
 						  ?>
-                                <input name="record" type="hidden" id="record" value="Save" />
+                                <input name="record" type="hidden" id="record2" value="Save" />
                                 <input name="Input" type="submit" value="Kaydet" />
                                 <input name="SAVEAS" type="hidden" value="<?php echo $URLPE["PageId"]; ?>" />
+								</fieldset>
                               </form></td>
                             <?php } ?>
                           </tr>

@@ -4,7 +4,6 @@
 
 	require_once("include/libsql.php");
 ?>
-<link rel="stylesheet" type="text/css" href="javascript/epoch_styles.css" />
 <script type="text/javascript" src="javascript/epoch_classes.js"></script>
 <script type="text/javascript">
 
@@ -156,7 +155,7 @@ else $request_uri = "";
 
       <table width="100%" border="0" cellpadding="0" cellspacing="0" >
         <tr> 
-          <td> <form name="form102_1" id="form102_1" method="post">
+          <td> <form name="form102_1" id="form102_1" method="post" action="">
               <fieldset>
               <legend><strong><?php echo $WEB[$URLPE["Language"]][$URLPE["PageId"]]["Title"]." &gt;&gt; "; if($EDIT == 1)echo "Düzenle ".RecordIDGeneratorDe("B", $RID); else echo "Yeni"; ?></strong></legend>
               
@@ -227,15 +226,15 @@ else $request_uri = "";
 									else $vatype = 1;
 								?>
                                 Günlük: 
-                                <input name="amounttype" type="radio" id="amounttype" value="1" <?php if($vatype == 1)echo "checked"; ?> />
+                                <input name="amounttype" type="radio" id="amounttype1" value="1" <?php if($vatype == 1)echo "checked='checked'"; ?> />
                                 Haftalık: 
-                                <input name="amounttype" type="radio" id="amounttype" value="2" <?php if($vatype == 2)echo "checked"; ?> />
+                                <input name="amounttype" type="radio" id="amounttype2" value="2" <?php if($vatype == 2)echo "checked='checked'"; ?> />
                                 <br/>Aylık: 
-                                <input name="amounttype" type="radio" id="amounttype" value="3" <?php if($vatype == 3)echo "checked"; ?> />
+                                <input name="amounttype" type="radio" id="amounttype3" value="3" <?php if($vatype == 3)echo "checked='checked'"; ?> />
                                 Yıllık: 
-                                <input name="amounttype" type="radio" id="amounttype" value="4" <?php if($vatype == 4)echo "checked"; ?> />
+                                <input name="amounttype" type="radio" id="amounttype4" value="4" <?php if($vatype == 4)echo "checked='checked'"; ?> />
                                 <br/>Dönemlik: 
-                                <input name="amounttype" type="radio" id="amounttype" value="5" <?php if($vatype == 5)echo "checked"; ?> />
+                                <input name="amounttype" type="radio" id="amounttype5" value="5" <?php if($vatype == 5)echo "checked='checked'"; ?> />
 								</td>
                             </tr>
                             <tr> 
@@ -258,8 +257,8 @@ else $request_uri = "";
 									}
 									else $vbdefault = 1;
 								?>
-							  	Tam sefer: <input name="voyagebegin" type="radio" id="voyagebegin" value="1" <?php if($vbdefault == 1)echo "checked"; ?> />
-								Yarım sefer: <input name="voyagebegin" type="radio" id="voyagebegin" value="0" <?php if($vbdefault == 0)echo "checked"; ?> />
+							  	Tam sefer: <input name="voyagebegin" type="radio" id="voyagebegin1" value="1" <?php if($vbdefault == 1)echo "checked='checked'"; ?> />
+								Yarım sefer: <input name="voyagebegin" type="radio" id="voyagebegin2" value="0" <?php if($vbdefault == 0)echo "checked='checked'"; ?> />
 							  </td>
                             </tr>
                             <tr>
@@ -274,13 +273,13 @@ else $request_uri = "";
 								?>
                               <td>Servis Bitiş Durumu</td>
                               <td>
-							  	Tam sefer: <input name="voyageend" type="radio" id="voyageend"  value="1" <?php if($vedefault == 1)echo "checked"; ?> />
-								Yarım sefer: <input name="voyageend" type="radio" id="voyageend" value="0" <?php if($vedefault == 0)echo "checked"; ?> />
+							  	Tam sefer: <input name="voyageend" type="radio" id="voyageend1"  value="1" <?php if($vedefault == 1)echo "checked='checked'"; ?> />
+								Yarım sefer: <input name="voyageend" type="radio" id="voyageend2" value="0" <?php if($vedefault == 0)echo "checked='checked'"; ?> />
 							  </td>
                             </tr>
                             <tr> 
                               <td>Açıklama</td>
-                              <td><textarea name="description" id="description"><?php if(isset($description))echo $description; ?></textarea></td>
+                              <td><textarea name="description" rows="8" cols="30" id="description"><?php if(isset($description))echo $description; ?></textarea></td>
                             </tr>
                           </table>
                           </fieldset></td>
@@ -337,7 +336,7 @@ else $request_uri = "";
 							  {
 							  	if($checklicense=="1")
 							  	{
-									$default = "checked";
+									$default = "checked='checked'";
 								}
 								else
 								{
@@ -353,7 +352,7 @@ else $request_uri = "";
                       <tr> 
                         <td><fieldset>
                           <legend><strong>Gidiş</strong>
-                          <input name="going" type="checkbox" id="going" value="1" <?php if(isset($going)){if($going == 1)echo "checked";} ?> />
+                          <input name="going" type="checkbox" id="going" value="1" <?php if(isset($going)){if($going == 1)echo "checked='checked'";} ?> />
                           </legend>
                            
                           <table width="100%" border="0" cellpadding="0" cellspacing="0" >
@@ -399,6 +398,7 @@ else $request_uri = "";
 	 	 						$QueryS = "select * from Transport_Values where Label='MINUTES' order by Name";
 	 							ComboBoxList($QueryS, "gstimeminutes", $gstimeminutes, "Value", "Name"); 
 	  							?>
+							</td>
                             </tr>
                             <tr> 
                               <td>Başlangıç Tarihi</td>
@@ -411,26 +411,26 @@ else $request_uri = "";
                             </tr>
                             <tr> 
                               <td colspan="2">Pts 
-                                <input name="gdaymon" type="checkbox" id="gdaymon" value="1" <?php if(isset($gdaymon)){if($gdaymon == 1)echo "checked";} ?> />
+                                <input name="gdaymon" type="checkbox" id="gdaymon" value="1" <?php if(isset($gdaymon)){if($gdaymon == 1)echo "checked='checked'";} ?> />
                                 Sal 
-                                <input name="gdaytue" type="checkbox" id="gdaytue" value="1" <?php if(isset($gdaytue)){if($gdaytue == 1)echo "checked";} ?> />
+                                <input name="gdaytue" type="checkbox" id="gdaytue" value="1" <?php if(isset($gdaytue)){if($gdaytue == 1)echo "checked='checked'";} ?> />
                                 Çar 
-                                <input name="gdaywed" type="checkbox" id="gdaywed" value="1" <?php if(isset($gdaywed)){if($gdaywed == 1)echo "checked";} ?> />
+                                <input name="gdaywed" type="checkbox" id="gdaywed" value="1" <?php if(isset($gdaywed)){if($gdaywed == 1)echo "checked='checked'";} ?> />
                                 Per 
-                                <input name="gdaythu" type="checkbox" id="gdaythu" value="1" <?php if(isset($gdaythu)){if($gdaythu == 1)echo "checked";} ?> />
+                                <input name="gdaythu" type="checkbox" id="gdaythu" value="1" <?php if(isset($gdaythu)){if($gdaythu == 1)echo "checked='checked'";} ?> />
                                 Cum 
-                                <input name="gdayfri" type="checkbox" id="gdayfri" value="1" <?php if(isset($gdayfri)){if($gdayfri == 1)echo "checked";} ?> />
+                                <input name="gdayfri" type="checkbox" id="gdayfri" value="1" <?php if(isset($gdayfri)){if($gdayfri == 1)echo "checked='checked'";} ?> />
                                 Cts 
-                                <input name="gdaysat" type="checkbox" id="gdaysat" value="1" <?php if(isset($gdaysat)){if($gdaysat == 1)echo "checked";} ?> />
+                                <input name="gdaysat" type="checkbox" id="gdaysat" value="1" <?php if(isset($gdaysat)){if($gdaysat == 1)echo "checked='checked'";} ?> />
                                 Pzr 
-                                <input name="gdaysun" type="checkbox" id="gdaysun" value="1" <?php if(isset($gdaysun)){if($gdaysun == 1)echo "checked";} ?> /> 
+                                <input name="gdaysun" type="checkbox" id="gdaysun" value="1" <?php if(isset($gdaysun)){if($gdaysun == 1)echo "checked='checked'";} ?> /> 
                               </td>
                             </tr>
                           </table>
                           </fieldset></td>
                         <td><fieldset>
                           <legend><strong>Dönüş</strong> 
-                          <input name="returning" type="checkbox" id="returning" value="1" <?php if(isset($returning)){if($returning == 1)echo "checked";} ?> />
+                          <input name="returning" type="checkbox" id="returning" value="1" <?php if(isset($returning)){if($returning == 1)echo "checked='checked'";} ?> />
                           </legend>
                           
                           <table width="100%" border="0" cellpadding="0" cellspacing="0" >
@@ -460,6 +460,7 @@ else $request_uri = "";
 	 	 						$QueryS = "select * from Transport_Values where Label='MINUTES' order by Name";
 	 							ComboBoxList($QueryS, "rftimeminutes", $rftimeminutes, "Value", "Name"); 
 	  							?>
+								</td>
                             </tr>
                             <tr> 
                               <td>Bitiş Saati</td>
@@ -475,6 +476,7 @@ else $request_uri = "";
 	 	 						$QueryS = "select * from Transport_Values where Label='MINUTES' order by Name";
 	 							ComboBoxList($QueryS, "rstimeminutes", $rstimeminutes, "Value", "Name"); 
 	  							?>
+								</td>
                             </tr>
                             <tr> 
                               <td>Başlangıç Tarihi</td>
@@ -486,19 +488,19 @@ else $request_uri = "";
                             </tr>
                             <tr> 
                               <td colspan="2">Pts 
-                                <input name="rdaymon" type="checkbox" id="rdaymon" value="1" <?php if(isset($rdaymon)){if($rdaymon == 1)echo "checked";} ?> />
+                                <input name="rdaymon" type="checkbox" id="rdaymon" value="1" <?php if(isset($rdaymon)){if($rdaymon == 1)echo "checked='checked'";} ?> />
                                 Sal 
-                                <input name="rdaytue" type="checkbox" id="rdaytue" value="1" <?php if(isset($rdaytue)){if($rdaytue == 1)echo "checked";} ?> />
+                                <input name="rdaytue" type="checkbox" id="rdaytue" value="1" <?php if(isset($rdaytue)){if($rdaytue == 1)echo "checked='checked'";} ?> />
                                 Çar 
-                                <input name="rdaywed" type="checkbox" id="rdaywed" value="1" <?php if(isset($rdaywed)){if($rdaywed == 1)echo "checked";} ?> />
+                                <input name="rdaywed" type="checkbox" id="rdaywed" value="1" <?php if(isset($rdaywed)){if($rdaywed == 1)echo "checked='checked'";} ?> />
                                 Per 
-                                <input name="rdaythu" type="checkbox" id="rdaythu" value="1" <?php if(isset($rdaythu)){if($rdaythu == 1)echo "checked";} ?> />
+                                <input name="rdaythu" type="checkbox" id="rdaythu" value="1" <?php if(isset($rdaythu)){if($rdaythu == 1)echo "checked='checked'";} ?> />
                                 Cum 
-                                <input name="rdayfri" type="checkbox" id="rdayfri" value="1" <?php if(isset($rdayfri)){if($rdayfri == 1)echo "checked";} ?> />
+                                <input name="rdayfri" type="checkbox" id="rdayfri" value="1" <?php if(isset($rdayfri)){if($rdayfri == 1)echo "checked='checked'";} ?> />
                                 Cts 
-                                <input name="rdaysat" type="checkbox" id="rdaysat" value="1" <?php if(isset($rdaysat)){if($rdaysat == 1)echo "checked";} ?> />
+                                <input name="rdaysat" type="checkbox" id="rdaysat" value="1" <?php if(isset($rdaysat)){if($rdaysat == 1)echo "checked='checked'";} ?> />
                                 Pzr 
-                                <input name="rdaysun" type="checkbox" id="rdaysun" value="1" <?php if(isset($rdaysun)){if($rdaysun == 1)echo "checked";} ?> /> 
+                                <input name="rdaysun" type="checkbox" id="rdaysun" value="1" <?php if(isset($rdaysun)){if($rdaysun == 1)echo "checked='checked'";} ?> /> 
                               </td>
                             </tr>
                           </table>

@@ -46,6 +46,7 @@ xsi:schemaLocation="http://www.w3.org/1999/xhtml http://www.w3.org/MarkUp/SCHEMA
   <meta http-equiv="expires" content="<?php echo date("D, d M Y H:m:s \G\M\T"); ?>" />
   <meta name="date" content="<?php echo date("Y-m-d\TH:m:s")."+0100"; ?>" />
   <link type="image/x-icon" href="<?php print $HOSTNAME.$template; ?>favicon.ico" rel="shortcut icon" />
+  <link rel="stylesheet" type="text/css" href="javascript/epoch_styles.css" />
   <link type="text/css" href="<?php print $HOSTNAME.$template; ?>polimore.css" rel="stylesheet" />
        <?php 
       $filenametemp = str_replace('.xhtml', '.xml', $url3);
@@ -109,7 +110,7 @@ if(isset($_SESSION["USRID"]))
 		<?php
 			print "<img style='width: 17px; height: 16px; border: 0px' alt='".$WEB[$URLPE["Language"]][0]["Title"]."' title='".$WEB[$URLPE["Language"]][0]["Title"]."' src='".$HOSTNAME.$template."arac.".rand(1,4).".17x16.gif'/>";
 			print $toplink; 
-			if(isset($_SESSION["USRID"]))print " <span class='table_a_ttext1'><font size='2'><strong>".$_SESSION["UCOMPANY"]."</strong></font></span> | ";
+			if(isset($_SESSION["USRID"]))print " <span class='table_a_ttext1'><strong>".$_SESSION["UCOMPANY"]."</strong></span> | ";
 			print getWebFlags($L);
 		?>
 		</span></td>
@@ -336,7 +337,7 @@ if(isset($_SESSION["USRID"]))
  				  <a href='javascript:history.forward(1)'  title='<?php print $_LANG["Forward"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt="<?php print $_LANG["Forward"]; ?>" src="<?php echo $HOSTNAME; ?>img/template/design1/16-arrow-right.gif" /></a>
 				  <?php $uplink = getWebUpLink($URLPE["Language"], $URLPE["PageId"]); ?>
 				  <a href='<?php print $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $uplink["Node"]); ?>' title='<?php print $uplink["Title"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["Up"]; ?>' src="<?php echo $HOSTNAME; ?>img/template/design1/16-em-open.gif" /></a>
-          <a href="<?php print $url3.$tail; ?>" title="<?php print $_LANG["Rss"]; ?> | <?php print $page["Title"]; ?>"><img src="<?php echo $HOSTNAME; ?>img/template/design1/feed.gif" style="width: 16px; height: 16px; border: 0px;" /></a>
+          <a href="<?php print $url3.$tail; ?>" title="<?php print $_LANG["Rss"]; ?> | <?php print $page["Title"]; ?>"><img src="<?php echo $HOSTNAME; ?>img/template/design1/feed.gif" style="width: 16px; height: 16px; border: 0px;" alt="RSS" /></a>
  				  <a href="<?php print $url4.$tail; ?>" title="<?php print $_LANG["Print"]; ?> | <?php print $page["Title"]; ?>"><img style="width: 16px; height: 16px; border: 0px;" alt="<?php print $_LANG["Print"]; ?>" src="<?php echo $HOSTNAME; ?>img/template/design1/printer.gif" /></a>
 				  <a href='<?php print $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;FUTURES=OK"; ?>' title='<?php print $_LANG["Futures"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["Futures"]; ?>' src="<?php print $HOSTNAME.$template; ?>polimore.16x16.gif" /></a>
 				  <a href='<?php print $HOSTNAME.'index.php?'.encodeUrlAttribute("P", $URLPE["Application"], $URLPE["Language"], "html", $URLPE["PageId"])."&amp;SUPPORT=OK"; ?>' title='<?php print $_LANG["SupportCenter"]; ?>'><img style="width: 16px; height: 16px; border: 0px;" alt='<?php print $_LANG["SupportCenter"]; ?>' src="<?php print $HOSTNAME.$template; ?>wrench_orange.gif" /></a>
